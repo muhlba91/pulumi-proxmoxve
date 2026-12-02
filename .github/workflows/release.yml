@@ -118,7 +118,7 @@ jobs:
       - uses: pulumi/actions@0ce33695f880624d4f27bd6db25e680c7df4d551 # v7
 
       # Node comes from mise; setup-node only writes the npm registry config.
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           registry-url: "https://registry.npmjs.org"
         if: matrix.language == 'nodejs'
