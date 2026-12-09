@@ -2875,6 +2875,8 @@ github.com/bpg/terraform-provider-proxmox v0.125.0 h1:5omV9VcJWQvE1ObDetJPuSfvkm
 github.com/bpg/terraform-provider-proxmox v0.125.0/go.mod h1:/DWepNG5ozhSeXG+LAKUw7o5meIaz13bfcfFUOls1Lw=
 github.com/bpg/terraform-provider-proxmox v0.125.1 h1:sMC+8maTJLJmNBQSwIwyXB1/bwfMZ3bFpYZ1FUjk95U=
 github.com/bpg/terraform-provider-proxmox v0.125.1/go.mod h1:/DWepNG5ozhSeXG+LAKUw7o5meIaz13bfcfFUOls1Lw=
+github.com/bpg/terraform-provider-proxmox v0.125.2 h1:uZXeAL57wgG3mIGtRMO5RqzwnTQxyJOaVqrsktwaaLE=
+github.com/bpg/terraform-provider-proxmox v0.125.2/go.mod h1:Tds3RjCDt0LpeIIapii3jMaHHDgqoEzOE+372N9XgjE=
 github.com/brianvoe/gofakeit/v7 v7.18.3 h1:SIBHYAFXJSynTU5aghITPyYdlrFaxA2rVGh5WtHSTUo=
 github.com/brianvoe/gofakeit/v7 v7.18.3/go.mod h1:QXuPeBw164PJCzCUZVmgpgHJ3Llj49jSLVkKPMtxtxA=
 github.com/bufbuild/protocompile v0.14.1 h1:iA73zAf/fyljNjQKwYzUHD6AD4R8KMasmwa/FBatYVw=
@@ -4370,6 +4372,8 @@ golang.org/x/crypto v0.47.0/go.mod h1:ff3Y9VzzKbwSSEzWqJsJVBnWmRwRSHt/6Op5n9bQc4
 golang.org/x/crypto v0.48.0/go.mod h1:r0kV5h3qnFPlQnBSrULhlsRfryS2pmewsg+XfMgkVos=
 golang.org/x/crypto v0.59.0 h1:xS2jhqYbzNrpvkWP2YTDf4TJwBy3ykR03i8vFDxEc7c=
 golang.org/x/crypto v0.59.0/go.mod h1:veDyUwATGs3c+vN3VfTbzViMGXeTBk3WyhBOkn+F/4U=
+golang.org/x/crypto v0.60.0 h1:ZZMKc4TJTB73XU6H3cfAlI5bOWTnn47DUwAop52Vv/I=
+golang.org/x/crypto v0.60.0/go.mod h1:NhOHI5RBk/SM9yMD4GtHS6kNo+dnvAWYDXffMinM6+U=
 golang.org/x/crypto/openpgp v0.1.0-deprecated h1:T+duersHJVuH6qLtQk22qtGKH5vZhxGSlL5SMFHclaQ=
 golang.org/x/crypto/openpgp v0.1.0-deprecated/go.mod h1:KQF17hRm+yCzhnZa+aRLbinf2TRZa+7G3TeEnHj6OoY=
 golang.org/x/exp v0.0.0-20180321215751-8460e604b9de/go.mod h1:CJ0aWSM057203Lf6IL+f9T1iT9GByDxfZKAQTCR3kQA=
