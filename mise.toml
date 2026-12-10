@@ -6,7 +6,7 @@ lockfile_platforms = ["macos-arm64", "linux-x64", "linux-arm64"]
 
 [tools]
 go = "1.27.5"
-golangci-lint = "2.15.0"
+golangci-lint = "2.16.0"
 actionlint = "1.7.12"
 rumdl = "v0.4.1"
 pulumi = "3.279.0"
