@@ -162,26 +162,26 @@ checksum = "sha256:1c65aaa7d4f1a86e3448f09c536ea45f6e23e2ef472390eee080e9a8deb9a
 url = "https://nodejs.org/dist/v26.14.0/node-v26.14.0-darwin-arm64.tar.gz"
 
 [[tools.pulumi]]
-version = "3.279.0"
+version = "3.280.0"
 backend = "aqua:pulumi/pulumi"
-specifiers = ["3.279.0"]
+specifiers = ["3.280.0"]
 
 [tools.pulumi."platforms.linux-arm64"]
-checksum = "sha256:b7072aee58e0310bcd71cd848f8d2340258199d07b4e65657aa2d22ab598fbd9"
-url = "https://github.com/pulumi/pulumi/releases/download/v3.279.0/pulumi-v3.279.0-linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/pulumi/pulumi/releases/assets/821681141"
+checksum = "sha256:8fb82055a68840ff14fa65360817a5b68985bec4c3b0019c1a2cacd0963141d9"
+url = "https://github.com/pulumi/pulumi/releases/download/v3.280.0/pulumi-v3.280.0-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/pulumi/pulumi/releases/assets/851626243"
 provenance = "cosign"
 
 [tools.pulumi."platforms.linux-x64"]
-checksum = "sha256:4aefe85aec249a7bfe6b6e49b89563cad2405b67eae91e2e45c6b1ce735d54b0"
-url = "https://github.com/pulumi/pulumi/releases/download/v3.279.0/pulumi-v3.279.0-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/pulumi/pulumi/releases/assets/821681345"
+checksum = "sha256:f964ca7f939b6a991ed69708f8635b873bcebdef5b0e4d01f7fcf50a87d89642"
+url = "https://github.com/pulumi/pulumi/releases/download/v3.280.0/pulumi-v3.280.0-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/pulumi/pulumi/releases/assets/851626531"
 provenance = "cosign"
 
 [tools.pulumi."platforms.macos-arm64"]
-checksum = "sha256:7d2f8818e50a16c746a661fd15687f883e3aa45a4121c2af972c37d2d9de3998"
-url = "https://github.com/pulumi/pulumi/releases/download/v3.279.0/pulumi-v3.279.0-darwin-arm64.tar.gz"
-url_api = "https://api.github.com/repos/pulumi/pulumi/releases/assets/821680735"
+checksum = "sha256:2c030e91da7ca666ba636063ec7f8bc7ad2d43281e4ed5594dc8609a54ad24a7"
+url = "https://github.com/pulumi/pulumi/releases/download/v3.280.0/pulumi-v3.280.0-darwin-arm64.tar.gz"
+url_api = "https://api.github.com/repos/pulumi/pulumi/releases/assets/851625703"
 provenance = "cosign"
 
 [[tools.python]]
