@@ -250,6 +250,102 @@ import (
 // container is node-local, so the same device should be expected to need to exist on the target node, but
 // this has not been tested — do not assume it behaves like a `shared` bind mount.
 //
+// ## Example: Shared data volumes
+//
+// In this example container `dataHolder` holds two data volumes, and is not used
+// as an actual container, but only as an owner of the volumes.
+// It is never started.
+//
+// Container `dataUser` mounts those volumes at `/mnt/data0` and `/mnt/data1`.
+// **Container `dataUser` can be *re-created/replaced* without losing data stored
+// on volumes owned by `dataHolder`.**
+//
+// > **Experimental** Please test your configuration first in an environment where you can tolerate the potential data loss.
+//
+// > Do *not* simultaneously run more than one container using the same volume.
+// For most filesystems, mounting one volume in multiple containers will cause
+// errors or even data corruption.
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/muhlba91/pulumi-proxmoxve/sdk/v8/go/proxmoxve"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			dataHolder, err := proxmoxve.NewContainerLegacy(ctx, "data_holder", &proxmoxve.ContainerLegacyArgs{
+//				NodeName:    pulumi.String("first-node"),
+//				Started:     pulumi.Bool(false),
+//				StartOnBoot: pulumi.Bool(false),
+//				MountPoints: proxmoxve.ContainerLegacyMountPointArray{
+//					&proxmoxve.ContainerLegacyMountPointArgs{
+//						Volume: pulumi.String("local-lvm"),
+//						Size:   pulumi.String("1G"),
+//						Path:   pulumi.String("/mnt/data0"),
+//					},
+//					&proxmoxve.ContainerLegacyMountPointArgs{
+//						Volume: pulumi.String("local-lvm"),
+//						Size:   pulumi.String("4G"),
+//						Path:   pulumi.String("/mnt/data1"),
+//					},
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = proxmoxve.NewContainerLegacy(ctx, "data_user", &proxmoxve.ContainerLegacyArgs{
+//				NodeName: pulumi.String("first-node"),
+//				MountPoints: proxmoxve.ContainerLegacyMountPointArray{
+//					&proxmoxve.ContainerLegacyMountPointArgs{
+//						Volume: dataHolder.MountPoints.ApplyT(func(mountPoints []proxmoxve.ContainerLegacyMountPoint) (*string, error) {
+//							return mountPoints[0].PathInDatastore, nil
+//						}).(pulumi.StringPtrOutput),
+//						Path: pulumi.String("/mnt/data0"),
+//					},
+//					&proxmoxve.ContainerLegacyMountPointArgs{
+//						Volume: dataHolder.MountPoints.ApplyT(func(mountPoints []proxmoxve.ContainerLegacyMountPoint) (*string, error) {
+//							return mountPoints[1].PathInDatastore, nil
+//						}).(pulumi.StringPtrOutput),
+//						Path: pulumi.String("/mnt/data1"),
+//					},
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// > Mount points are positional: `mount_point[0]` is `mp0`, `mount_point[1]` is
+// `mp1`, and so on. Always *append* new mount points at the end of the holder's
+// list. Inserting or removing a block before existing ones shifts the positions
+// and recreates the holder container and its volumes.
+//
+// > On the consumer, omit `size` on a borrowed mount point. The volume already
+// exists and Proxmox VE manages its real size. A `size` that stops matching it,
+// for example after the holder's volume has been grown, shows as a change on
+// every plan.
+//
+// > Stop the consumer before increasing the `size` of a holder mount point, and
+// apply that stop on its own first. While a running consumer has the volume
+// mounted, Proxmox VE grows the volume but cannot grow the filesystem on it: the
+// apply succeeds and the consumer keeps seeing the old size, even after a
+// restart.
+//
+// > Do *not* migrate the holder while a consumer uses its volumes: keep
+// `migrate = false` (the default) and do not change its `nodeName`. Migrating
+// the holder copies its volumes to the target node but cannot remove the source
+// copies that a running consumer still mounts, which leaves the live data
+// stranded on the source node.
+//
 // ## Import
 //
 // Instances can be imported using the `nodeName` and the `vmId`, e.g.,
@@ -311,9 +407,10 @@ type ContainerLegacy struct {
 	// second `mp1`, and so on. Appending a block, removing the last block, or
 	// reconfiguring an existing one is applied in place, and a running container
 	// is restarted. Removing or inserting a block before existing ones recreates
-	// the container, as does changing the `size` of a mount point whose `volume`
+	// the container, as does decreasing the `size` of a mount point whose `volume`
 	// is a datastore ID, or pointing its `volume` at a different datastore ID or
-	// host path. Changing `volume` to the ID of another existing volume is
+	// host path. Increasing the `size` of such a mount point resizes the volume
+	// in place. Changing `volume` to the ID of another existing volume is
 	// applied in place: the new volume is attached and the previous one stays on
 	// the datastore as an unused volume. Proxmox VE does not check that the new
 	// volume exists, and it keeps the real size of an existing volume: a `size`
@@ -460,9 +557,10 @@ type containerLegacyState struct {
 	// second `mp1`, and so on. Appending a block, removing the last block, or
 	// reconfiguring an existing one is applied in place, and a running container
 	// is restarted. Removing or inserting a block before existing ones recreates
-	// the container, as does changing the `size` of a mount point whose `volume`
+	// the container, as does decreasing the `size` of a mount point whose `volume`
 	// is a datastore ID, or pointing its `volume` at a different datastore ID or
-	// host path. Changing `volume` to the ID of another existing volume is
+	// host path. Increasing the `size` of such a mount point resizes the volume
+	// in place. Changing `volume` to the ID of another existing volume is
 	// applied in place: the new volume is attached and the previous one stays on
 	// the datastore as an unused volume. Proxmox VE does not check that the new
 	// volume exists, and it keeps the real size of an existing volume: a `size`
@@ -577,9 +675,10 @@ type ContainerLegacyState struct {
 	// second `mp1`, and so on. Appending a block, removing the last block, or
 	// reconfiguring an existing one is applied in place, and a running container
 	// is restarted. Removing or inserting a block before existing ones recreates
-	// the container, as does changing the `size` of a mount point whose `volume`
+	// the container, as does decreasing the `size` of a mount point whose `volume`
 	// is a datastore ID, or pointing its `volume` at a different datastore ID or
-	// host path. Changing `volume` to the ID of another existing volume is
+	// host path. Increasing the `size` of such a mount point resizes the volume
+	// in place. Changing `volume` to the ID of another existing volume is
 	// applied in place: the new volume is attached and the previous one stays on
 	// the datastore as an unused volume. Proxmox VE does not check that the new
 	// volume exists, and it keeps the real size of an existing volume: a `size`
@@ -700,9 +799,10 @@ type containerLegacyArgs struct {
 	// second `mp1`, and so on. Appending a block, removing the last block, or
 	// reconfiguring an existing one is applied in place, and a running container
 	// is restarted. Removing or inserting a block before existing ones recreates
-	// the container, as does changing the `size` of a mount point whose `volume`
+	// the container, as does decreasing the `size` of a mount point whose `volume`
 	// is a datastore ID, or pointing its `volume` at a different datastore ID or
-	// host path. Changing `volume` to the ID of another existing volume is
+	// host path. Increasing the `size` of such a mount point resizes the volume
+	// in place. Changing `volume` to the ID of another existing volume is
 	// applied in place: the new volume is attached and the previous one stays on
 	// the datastore as an unused volume. Proxmox VE does not check that the new
 	// volume exists, and it keeps the real size of an existing volume: a `size`
@@ -814,9 +914,10 @@ type ContainerLegacyArgs struct {
 	// second `mp1`, and so on. Appending a block, removing the last block, or
 	// reconfiguring an existing one is applied in place, and a running container
 	// is restarted. Removing or inserting a block before existing ones recreates
-	// the container, as does changing the `size` of a mount point whose `volume`
+	// the container, as does decreasing the `size` of a mount point whose `volume`
 	// is a datastore ID, or pointing its `volume` at a different datastore ID or
-	// host path. Changing `volume` to the ID of another existing volume is
+	// host path. Increasing the `size` of such a mount point resizes the volume
+	// in place. Changing `volume` to the ID of another existing volume is
 	// applied in place: the new volume is attached and the previous one stays on
 	// the datastore as an unused volume. Proxmox VE does not check that the new
 	// volume exists, and it keeps the real size of an existing volume: a `size`
@@ -1065,9 +1166,10 @@ func (o ContainerLegacyOutput) Migrate() pulumi.BoolPtrOutput {
 // second `mp1`, and so on. Appending a block, removing the last block, or
 // reconfiguring an existing one is applied in place, and a running container
 // is restarted. Removing or inserting a block before existing ones recreates
-// the container, as does changing the `size` of a mount point whose `volume`
+// the container, as does decreasing the `size` of a mount point whose `volume`
 // is a datastore ID, or pointing its `volume` at a different datastore ID or
-// host path. Changing `volume` to the ID of another existing volume is
+// host path. Increasing the `size` of such a mount point resizes the volume
+// in place. Changing `volume` to the ID of another existing volume is
 // applied in place: the new volume is attached and the previous one stays on
 // the datastore as an unused volume. Proxmox VE does not check that the new
 // volume exists, and it keeps the real size of an existing volume: a `size`

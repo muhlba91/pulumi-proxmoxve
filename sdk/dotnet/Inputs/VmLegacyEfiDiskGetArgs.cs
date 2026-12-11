@@ -14,7 +14,9 @@ namespace Pulumi.ProxmoxVE.Inputs
     {
         /// <summary>
         /// The identifier for the datastore to create
-        /// the disk in (defaults to `local-lvm`).
+        /// the disk in (defaults to `local-lvm`). Changing it moves the disk to the
+        /// new datastore. A running VM keeps running, unless another change in the
+        /// same apply needs a shutdown.
         /// </summary>
         [Input("datastoreId")]
         public Input<string>? DatastoreId { get; set; }

@@ -14,7 +14,9 @@ import javax.annotation.Nullable;
 public final class VmLegacyEfiDisk {
     /**
      * @return The identifier for the datastore to create
-     * the disk in (defaults to `local-lvm`).
+     * the disk in (defaults to `local-lvm`). Changing it moves the disk to the
+     * new datastore. A running VM keeps running, unless another change in the
+     * same apply needs a shutdown.
      * 
      */
     private @Nullable String datastoreId;
@@ -44,7 +46,9 @@ public final class VmLegacyEfiDisk {
     private VmLegacyEfiDisk() {}
     /**
      * @return The identifier for the datastore to create
-     * the disk in (defaults to `local-lvm`).
+     * the disk in (defaults to `local-lvm`). Changing it moves the disk to the
+     * new datastore. A running VM keeps running, unless another change in the
+     * same apply needs a shutdown.
      * 
      */
     public Optional<String> datastoreId() {

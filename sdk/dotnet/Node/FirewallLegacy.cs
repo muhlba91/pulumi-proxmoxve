@@ -89,6 +89,12 @@ namespace Pulumi.ProxmoxVE.Node
         public Output<bool> Ndp { get; private set; } = null!;
 
         /// <summary>
+        /// Allow invalid packets on connection tracking (defaults to `False`).
+        /// </summary>
+        [Output("nfConntrackAllowInvalid")]
+        public Output<bool> NfConntrackAllowInvalid { get; private set; } = null!;
+
+        /// <summary>
         /// Maximum number of tracked connections (defaults to `262144`). Minimum value is `32768`.
         /// </summary>
         [Output("nfConntrackMax")]
@@ -208,6 +214,12 @@ namespace Pulumi.ProxmoxVE.Node
         public Input<bool>? Ndp { get; set; }
 
         /// <summary>
+        /// Allow invalid packets on connection tracking (defaults to `False`).
+        /// </summary>
+        [Input("nfConntrackAllowInvalid")]
+        public Input<bool>? NfConntrackAllowInvalid { get; set; }
+
+        /// <summary>
         /// Maximum number of tracked connections (defaults to `262144`). Minimum value is `32768`.
         /// </summary>
         [Input("nfConntrackMax")]
@@ -286,6 +298,12 @@ namespace Pulumi.ProxmoxVE.Node
         /// </summary>
         [Input("ndp")]
         public Input<bool>? Ndp { get; set; }
+
+        /// <summary>
+        /// Allow invalid packets on connection tracking (defaults to `False`).
+        /// </summary>
+        [Input("nfConntrackAllowInvalid")]
+        public Input<bool>? NfConntrackAllowInvalid { get; set; }
 
         /// <summary>
         /// Maximum number of tracked connections (defaults to `262144`). Minimum value is `32768`.

@@ -137,7 +137,7 @@ export class PluginLegacy extends pulumi.CustomResource {
                 throw new Error("Missing required property 'plugin'");
             }
             resourceInputs["api"] = args?.api;
-            resourceInputs["data"] = args?.data;
+            resourceInputs["data"] = args?.data ? pulumi.secret(args.data) : undefined;
             resourceInputs["dataWo"] = args?.dataWo ? pulumi.secret(args.dataWo) : undefined;
             resourceInputs["dataWoVersion"] = args?.dataWoVersion;
             resourceInputs["digest"] = args?.digest;
@@ -146,7 +146,7 @@ export class PluginLegacy extends pulumi.CustomResource {
             resourceInputs["validationDelay"] = args?.validationDelay;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const secretOpts = { additionalSecretOutputs: ["dataWo"] };
+        const secretOpts = { additionalSecretOutputs: ["data", "dataWo"] };
         opts = pulumi.mergeOptions(opts, secretOpts);
         super(PluginLegacy.__pulumiType, name, resourceInputs, opts);
     }

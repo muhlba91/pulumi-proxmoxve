@@ -32,7 +32,14 @@ namespace Pulumi.ProxmoxVE.Inputs
 
         /// <summary>
         /// The identifier for the datastore to create
-        /// the disk in (defaults to `local-lvm`).
+        /// the disk in (defaults to `local-lvm`). Changing it moves the disk to the
+        /// new datastore. A running VM keeps running while the disk is moved. The
+        /// VM is shut down for the move, and started again, when other options of
+        /// the same disk change in the same apply, when the disk has a pending
+        /// change that waits for a reboot, or when Proxmox VE refuses to move the
+        /// disk of a running VM (a disk with `aio = "IoUring"`, the default, to an
+        /// LVM or CIFS datastore). With `RebootAfterUpdate = false` the apply
+        /// fails in these cases instead.
         /// </summary>
         [Input("datastoreId")]
         public Input<string>? DatastoreId { get; set; }

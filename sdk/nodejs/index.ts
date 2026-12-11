@@ -320,6 +320,7 @@ import * as apt from "./apt";
 import * as backup from "./backup";
 import * as ceph from "./ceph";
 import * as cloned from "./cloned";
+import * as cloudinit from "./cloudinit";
 import * as cluster from "./cluster";
 import * as config from "./config";
 import * as custom from "./custom";
@@ -343,6 +344,7 @@ export {
     backup,
     ceph,
     cloned,
+    cloudinit,
     cluster,
     config,
     custom,

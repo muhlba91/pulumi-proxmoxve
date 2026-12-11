@@ -1,0 +1,7 @@
+{
+  "name": "mise-npm-install",
+  "private": true,
+  "dependencies": {
+    "@yarnpkg/cli-dist": "4.19.0"
+  }
+}

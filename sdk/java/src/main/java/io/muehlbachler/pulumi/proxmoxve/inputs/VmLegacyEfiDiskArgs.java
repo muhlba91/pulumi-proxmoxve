@@ -18,7 +18,9 @@ public final class VmLegacyEfiDiskArgs extends com.pulumi.resources.ResourceArgs
 
     /**
      * The identifier for the datastore to create
-     * the disk in (defaults to `local-lvm`).
+     * the disk in (defaults to `local-lvm`). Changing it moves the disk to the
+     * new datastore. A running VM keeps running, unless another change in the
+     * same apply needs a shutdown.
      * 
      */
     @Import(name="datastoreId")
@@ -26,7 +28,9 @@ public final class VmLegacyEfiDiskArgs extends com.pulumi.resources.ResourceArgs
 
     /**
      * @return The identifier for the datastore to create
-     * the disk in (defaults to `local-lvm`).
+     * the disk in (defaults to `local-lvm`). Changing it moves the disk to the
+     * new datastore. A running VM keeps running, unless another change in the
+     * same apply needs a shutdown.
      * 
      */
     public Optional<Output<String>> datastoreId() {
@@ -121,7 +125,9 @@ public final class VmLegacyEfiDiskArgs extends com.pulumi.resources.ResourceArgs
 
         /**
          * @param datastoreId The identifier for the datastore to create
-         * the disk in (defaults to `local-lvm`).
+         * the disk in (defaults to `local-lvm`). Changing it moves the disk to the
+         * new datastore. A running VM keeps running, unless another change in the
+         * same apply needs a shutdown.
          * 
          * @return builder
          * 
@@ -133,7 +139,9 @@ public final class VmLegacyEfiDiskArgs extends com.pulumi.resources.ResourceArgs
 
         /**
          * @param datastoreId The identifier for the datastore to create
-         * the disk in (defaults to `local-lvm`).
+         * the disk in (defaults to `local-lvm`). Changing it moves the disk to the
+         * new datastore. A running VM keeps running, unless another change in the
+         * same apply needs a shutdown.
          * 
          * @return builder
          * 

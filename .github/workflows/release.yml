@@ -122,8 +122,6 @@ jobs:
         with:
           registry-url: "https://registry.npmjs.org"
         if: matrix.language == 'nodejs'
-      - run: corepack enable && corepack prepare yarn@stable --activate
-        if: matrix.language == 'nodejs'
       - uses: gradle/actions/setup-gradle@9de80aa3c95575db3e2f0b073e31fbed0151b9b6 # v6.5.0
         if: matrix.language == 'java'
 

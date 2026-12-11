@@ -4614,7 +4614,14 @@ class VmLegacyDiskArgsDict(TypedDict):
     datastore_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The identifier for the datastore to create
-    the disk in (defaults to `local-lvm`).
+    the disk in (defaults to `local-lvm`). Changing it moves the disk to the
+    new datastore. A running VM keeps running while the disk is moved. The
+    VM is shut down for the move, and started again, when other options of
+    the same disk change in the same apply, when the disk has a pending
+    change that waits for a reboot, or when Proxmox VE refuses to move the
+    disk of a running VM (a disk with `aio = "io_uring"`, the default, to an
+    LVM or CIFS datastore). With `reboot_after_update = false` the apply
+    fails in these cases instead.
     """
     discard: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -4715,7 +4722,14 @@ class VmLegacyDiskArgs:
         :param pulumi.Input[_builtins.bool] backup: Whether the drive should be included when making backups (defaults to `true`).
         :param pulumi.Input[_builtins.str] cache: The cache type (defaults to `none`).
         :param pulumi.Input[_builtins.str] datastore_id: The identifier for the datastore to create
-               the disk in (defaults to `local-lvm`).
+               the disk in (defaults to `local-lvm`). Changing it moves the disk to the
+               new datastore. A running VM keeps running while the disk is moved. The
+               VM is shut down for the move, and started again, when other options of
+               the same disk change in the same apply, when the disk has a pending
+               change that waits for a reboot, or when Proxmox VE refuses to move the
+               disk of a running VM (a disk with `aio = "io_uring"`, the default, to an
+               LVM or CIFS datastore). With `reboot_after_update = false` the apply
+               fails in these cases instead.
         :param pulumi.Input[_builtins.str] discard: Whether to pass discard/trim requests to the
                underlying storage. Supported values are `on`/`ignore` (defaults
                to `ignore`).
@@ -4840,7 +4854,14 @@ class VmLegacyDiskArgs:
     def datastore_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The identifier for the datastore to create
-        the disk in (defaults to `local-lvm`).
+        the disk in (defaults to `local-lvm`). Changing it moves the disk to the
+        new datastore. A running VM keeps running while the disk is moved. The
+        VM is shut down for the move, and started again, when other options of
+        the same disk change in the same apply, when the disk has a pending
+        change that waits for a reboot, or when Proxmox VE refuses to move the
+        disk of a running VM (a disk with `aio = "io_uring"`, the default, to an
+        LVM or CIFS datastore). With `reboot_after_update = false` the apply
+        fails in these cases instead.
         """
         return pulumi.get(self, "datastore_id")
 
@@ -5193,7 +5214,9 @@ class VmLegacyEfiDiskArgsDict(TypedDict):
     datastore_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The identifier for the datastore to create
-    the disk in (defaults to `local-lvm`).
+    the disk in (defaults to `local-lvm`). Changing it moves the disk to the
+    new datastore. A running VM keeps running, unless another change in the
+    same apply needs a shutdown.
     """
     file_format: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -5224,7 +5247,9 @@ class VmLegacyEfiDiskArgs:
                  type: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] datastore_id: The identifier for the datastore to create
-               the disk in (defaults to `local-lvm`).
+               the disk in (defaults to `local-lvm`). Changing it moves the disk to the
+               new datastore. A running VM keeps running, unless another change in the
+               same apply needs a shutdown.
         :param pulumi.Input[_builtins.str] file_format: The file format (defaults to `raw`).
         :param pulumi.Input[_builtins.bool] pre_enrolled_keys: Use an EFI vars template with
                distribution-specific and Microsoft Standard keys enrolled, if used with
@@ -5250,7 +5275,9 @@ class VmLegacyEfiDiskArgs:
     def datastore_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The identifier for the datastore to create
-        the disk in (defaults to `local-lvm`).
+        the disk in (defaults to `local-lvm`). Changing it moves the disk to the
+        new datastore. A running VM keeps running, unless another change in the
+        same apply needs a shutdown.
         """
         return pulumi.get(self, "datastore_id")
 

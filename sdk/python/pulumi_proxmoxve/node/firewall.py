@@ -25,6 +25,7 @@ class FirewallArgs:
                  log_level_in: pulumi.Input[Optional[_builtins.str]] = None,
                  log_level_out: pulumi.Input[Optional[_builtins.str]] = None,
                  ndp: pulumi.Input[Optional[_builtins.bool]] = None,
+                 nf_conntrack_allow_invalid: pulumi.Input[Optional[_builtins.bool]] = None,
                  nf_conntrack_max: pulumi.Input[Optional[_builtins.int]] = None,
                  nf_conntrack_tcp_timeout_established: pulumi.Input[Optional[_builtins.int]] = None,
                  nftables: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -40,6 +41,7 @@ class FirewallArgs:
         :param pulumi.Input[_builtins.str] log_level_in: Log level for incoming traffic. Must be one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog` (defaults to `nolog`).
         :param pulumi.Input[_builtins.str] log_level_out: Log level for outgoing traffic. Must be one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog` (defaults to `nolog`).
         :param pulumi.Input[_builtins.bool] ndp: Enable NDP - Neighbor Discovery Protocol (defaults to `true`).
+        :param pulumi.Input[_builtins.bool] nf_conntrack_allow_invalid: Allow invalid packets on connection tracking (defaults to `false`).
         :param pulumi.Input[_builtins.int] nf_conntrack_max: Maximum number of tracked connections (defaults to `262144`). Minimum value is `32768`.
         :param pulumi.Input[_builtins.int] nf_conntrack_tcp_timeout_established: Conntrack established timeout in seconds (defaults to `432000` - 5 days). Minimum value is `7875`.
         :param pulumi.Input[_builtins.bool] nftables: Enable nftables based firewall (tech preview, defaults to `false`).
@@ -58,6 +60,8 @@ class FirewallArgs:
             pulumi.set(__self__, "log_level_out", log_level_out)
         if ndp is not None:
             pulumi.set(__self__, "ndp", ndp)
+        if nf_conntrack_allow_invalid is not None:
+            pulumi.set(__self__, "nf_conntrack_allow_invalid", nf_conntrack_allow_invalid)
         if nf_conntrack_max is not None:
             pulumi.set(__self__, "nf_conntrack_max", nf_conntrack_max)
         if nf_conntrack_tcp_timeout_established is not None:
@@ -144,6 +148,18 @@ class FirewallArgs:
         pulumi.set(self, "ndp", value)
 
     @_builtins.property
+    @pulumi.getter(name="nfConntrackAllowInvalid")
+    def nf_conntrack_allow_invalid(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Allow invalid packets on connection tracking (defaults to `false`).
+        """
+        return pulumi.get(self, "nf_conntrack_allow_invalid")
+
+    @nf_conntrack_allow_invalid.setter
+    def nf_conntrack_allow_invalid(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "nf_conntrack_allow_invalid", value)
+
+    @_builtins.property
     @pulumi.getter(name="nfConntrackMax")
     def nf_conntrack_max(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
@@ -224,6 +240,7 @@ class _FirewallState:
                  log_level_in: pulumi.Input[Optional[_builtins.str]] = None,
                  log_level_out: pulumi.Input[Optional[_builtins.str]] = None,
                  ndp: pulumi.Input[Optional[_builtins.bool]] = None,
+                 nf_conntrack_allow_invalid: pulumi.Input[Optional[_builtins.bool]] = None,
                  nf_conntrack_max: pulumi.Input[Optional[_builtins.int]] = None,
                  nf_conntrack_tcp_timeout_established: pulumi.Input[Optional[_builtins.int]] = None,
                  nftables: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -239,6 +256,7 @@ class _FirewallState:
         :param pulumi.Input[_builtins.str] log_level_in: Log level for incoming traffic. Must be one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog` (defaults to `nolog`).
         :param pulumi.Input[_builtins.str] log_level_out: Log level for outgoing traffic. Must be one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog` (defaults to `nolog`).
         :param pulumi.Input[_builtins.bool] ndp: Enable NDP - Neighbor Discovery Protocol (defaults to `true`).
+        :param pulumi.Input[_builtins.bool] nf_conntrack_allow_invalid: Allow invalid packets on connection tracking (defaults to `false`).
         :param pulumi.Input[_builtins.int] nf_conntrack_max: Maximum number of tracked connections (defaults to `262144`). Minimum value is `32768`.
         :param pulumi.Input[_builtins.int] nf_conntrack_tcp_timeout_established: Conntrack established timeout in seconds (defaults to `432000` - 5 days). Minimum value is `7875`.
         :param pulumi.Input[_builtins.bool] nftables: Enable nftables based firewall (tech preview, defaults to `false`).
@@ -257,6 +275,8 @@ class _FirewallState:
             pulumi.set(__self__, "log_level_out", log_level_out)
         if ndp is not None:
             pulumi.set(__self__, "ndp", ndp)
+        if nf_conntrack_allow_invalid is not None:
+            pulumi.set(__self__, "nf_conntrack_allow_invalid", nf_conntrack_allow_invalid)
         if nf_conntrack_max is not None:
             pulumi.set(__self__, "nf_conntrack_max", nf_conntrack_max)
         if nf_conntrack_tcp_timeout_established is not None:
@@ -331,6 +351,18 @@ class _FirewallState:
     @ndp.setter
     def ndp(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "ndp", value)
+
+    @_builtins.property
+    @pulumi.getter(name="nfConntrackAllowInvalid")
+    def nf_conntrack_allow_invalid(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Allow invalid packets on connection tracking (defaults to `false`).
+        """
+        return pulumi.get(self, "nf_conntrack_allow_invalid")
+
+    @nf_conntrack_allow_invalid.setter
+    def nf_conntrack_allow_invalid(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "nf_conntrack_allow_invalid", value)
 
     @_builtins.property
     @pulumi.getter(name="nfConntrackMax")
@@ -428,6 +460,7 @@ class Firewall(pulumi.CustomResource):
                  log_level_in: pulumi.Input[Optional[_builtins.str]] = None,
                  log_level_out: pulumi.Input[Optional[_builtins.str]] = None,
                  ndp: pulumi.Input[Optional[_builtins.bool]] = None,
+                 nf_conntrack_allow_invalid: pulumi.Input[Optional[_builtins.bool]] = None,
                  nf_conntrack_max: pulumi.Input[Optional[_builtins.int]] = None,
                  nf_conntrack_tcp_timeout_established: pulumi.Input[Optional[_builtins.int]] = None,
                  nftables: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -477,6 +510,7 @@ class Firewall(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] log_level_in: Log level for incoming traffic. Must be one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog` (defaults to `nolog`).
         :param pulumi.Input[_builtins.str] log_level_out: Log level for outgoing traffic. Must be one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog` (defaults to `nolog`).
         :param pulumi.Input[_builtins.bool] ndp: Enable NDP - Neighbor Discovery Protocol (defaults to `true`).
+        :param pulumi.Input[_builtins.bool] nf_conntrack_allow_invalid: Allow invalid packets on connection tracking (defaults to `false`).
         :param pulumi.Input[_builtins.int] nf_conntrack_max: Maximum number of tracked connections (defaults to `262144`). Minimum value is `32768`.
         :param pulumi.Input[_builtins.int] nf_conntrack_tcp_timeout_established: Conntrack established timeout in seconds (defaults to `432000` - 5 days). Minimum value is `7875`.
         :param pulumi.Input[_builtins.bool] nftables: Enable nftables based firewall (tech preview, defaults to `false`).
@@ -545,6 +579,7 @@ class Firewall(pulumi.CustomResource):
                  log_level_in: pulumi.Input[Optional[_builtins.str]] = None,
                  log_level_out: pulumi.Input[Optional[_builtins.str]] = None,
                  ndp: pulumi.Input[Optional[_builtins.bool]] = None,
+                 nf_conntrack_allow_invalid: pulumi.Input[Optional[_builtins.bool]] = None,
                  nf_conntrack_max: pulumi.Input[Optional[_builtins.int]] = None,
                  nf_conntrack_tcp_timeout_established: pulumi.Input[Optional[_builtins.int]] = None,
                  nftables: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -566,6 +601,7 @@ class Firewall(pulumi.CustomResource):
             __props__.__dict__["log_level_in"] = log_level_in
             __props__.__dict__["log_level_out"] = log_level_out
             __props__.__dict__["ndp"] = ndp
+            __props__.__dict__["nf_conntrack_allow_invalid"] = nf_conntrack_allow_invalid
             __props__.__dict__["nf_conntrack_max"] = nf_conntrack_max
             __props__.__dict__["nf_conntrack_tcp_timeout_established"] = nf_conntrack_tcp_timeout_established
             __props__.__dict__["nftables"] = nftables
@@ -590,6 +626,7 @@ class Firewall(pulumi.CustomResource):
             log_level_in: pulumi.Input[Optional[_builtins.str]] = None,
             log_level_out: pulumi.Input[Optional[_builtins.str]] = None,
             ndp: pulumi.Input[Optional[_builtins.bool]] = None,
+            nf_conntrack_allow_invalid: pulumi.Input[Optional[_builtins.bool]] = None,
             nf_conntrack_max: pulumi.Input[Optional[_builtins.int]] = None,
             nf_conntrack_tcp_timeout_established: pulumi.Input[Optional[_builtins.int]] = None,
             nftables: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -609,6 +646,7 @@ class Firewall(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] log_level_in: Log level for incoming traffic. Must be one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog` (defaults to `nolog`).
         :param pulumi.Input[_builtins.str] log_level_out: Log level for outgoing traffic. Must be one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog` (defaults to `nolog`).
         :param pulumi.Input[_builtins.bool] ndp: Enable NDP - Neighbor Discovery Protocol (defaults to `true`).
+        :param pulumi.Input[_builtins.bool] nf_conntrack_allow_invalid: Allow invalid packets on connection tracking (defaults to `false`).
         :param pulumi.Input[_builtins.int] nf_conntrack_max: Maximum number of tracked connections (defaults to `262144`). Minimum value is `32768`.
         :param pulumi.Input[_builtins.int] nf_conntrack_tcp_timeout_established: Conntrack established timeout in seconds (defaults to `432000` - 5 days). Minimum value is `7875`.
         :param pulumi.Input[_builtins.bool] nftables: Enable nftables based firewall (tech preview, defaults to `false`).
@@ -626,6 +664,7 @@ class Firewall(pulumi.CustomResource):
         __props__.__dict__["log_level_in"] = log_level_in
         __props__.__dict__["log_level_out"] = log_level_out
         __props__.__dict__["ndp"] = ndp
+        __props__.__dict__["nf_conntrack_allow_invalid"] = nf_conntrack_allow_invalid
         __props__.__dict__["nf_conntrack_max"] = nf_conntrack_max
         __props__.__dict__["nf_conntrack_tcp_timeout_established"] = nf_conntrack_tcp_timeout_established
         __props__.__dict__["nftables"] = nftables
@@ -643,6 +682,7 @@ class Firewall(pulumi.CustomResource):
             log_level_in: pulumi.Input[Optional[_builtins.str]] = None,
             log_level_out: pulumi.Input[Optional[_builtins.str]] = None,
             ndp: pulumi.Input[Optional[_builtins.bool]] = None,
+            nf_conntrack_allow_invalid: pulumi.Input[Optional[_builtins.bool]] = None,
             nf_conntrack_max: pulumi.Input[Optional[_builtins.int]] = None,
             nf_conntrack_tcp_timeout_established: pulumi.Input[Optional[_builtins.int]] = None,
             nftables: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -656,6 +696,7 @@ class Firewall(pulumi.CustomResource):
         __props__["logLevelIn"] = log_level_in
         __props__["logLevelOut"] = log_level_out
         __props__["ndp"] = ndp
+        __props__["nfConntrackAllowInvalid"] = nf_conntrack_allow_invalid
         __props__["nfConntrackMax"] = nf_conntrack_max
         __props__["nfConntrackTcpTimeoutEstablished"] = nf_conntrack_tcp_timeout_established
         __props__["nftables"] = nftables
@@ -704,6 +745,14 @@ class Firewall(pulumi.CustomResource):
         Enable NDP - Neighbor Discovery Protocol (defaults to `true`).
         """
         return pulumi.get(self, "ndp")
+
+    @_builtins.property
+    @pulumi.getter(name="nfConntrackAllowInvalid")
+    def nf_conntrack_allow_invalid(self) -> pulumi.Output[_builtins.bool]:
+        """
+        Allow invalid packets on connection tracking (defaults to `false`).
+        """
+        return pulumi.get(self, "nf_conntrack_allow_invalid")
 
     @_builtins.property
     @pulumi.getter(name="nfConntrackMax")

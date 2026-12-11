@@ -1370,6 +1370,7 @@
                     }
                 }
             },
+            "proxmox_cloudinit_bootstrap": {},
             "proxmox_cluster_options": {},
             "proxmox_custom_cpu_model": {
                 "fields": {
@@ -1787,6 +1788,7 @@
             "proxmoxve:ceph/pool:Pool": 1,
             "proxmoxve:cloned/vm:Vm": 1,
             "proxmoxve:cloned/vmLegacy:VmLegacy": 1,
+            "proxmoxve:cloudinit/bootstrap:Bootstrap": 1,
             "proxmoxve:cluster/firewall/security/groupLegacy:GroupLegacy": 0,
             "proxmoxve:cluster/firewallLegacy:FirewallLegacy": 0,
             "proxmoxve:cluster/options:Options": 1,

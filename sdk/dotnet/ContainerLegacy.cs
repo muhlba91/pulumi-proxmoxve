@@ -249,6 +249,95 @@ namespace Pulumi.ProxmoxVE
     /// container is node-local, so the same device should be expected to need to exist on the target node, but
     /// this has not been tested — do not assume it behaves like a `Shared` bind mount.
     /// 
+    /// ## Example: Shared data volumes
+    /// 
+    /// In this example container `DataHolder` holds two data volumes, and is not used
+    /// as an actual container, but only as an owner of the volumes.
+    /// It is never started.
+    /// 
+    /// Container `DataUser` mounts those volumes at `/mnt/data0` and `/mnt/data1`.
+    /// **Container `DataUser` can be *re-created/replaced* without losing data stored
+    /// on volumes owned by `DataHolder`.**
+    /// 
+    /// &gt; **Experimental** Please test your configuration first in an environment where you can tolerate the potential data loss.
+    /// 
+    /// &gt; Do *not* simultaneously run more than one container using the same volume.
+    /// For most filesystems, mounting one volume in multiple containers will cause
+    /// errors or even data corruption.
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using ProxmoxVE = Pulumi.ProxmoxVE;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var dataHolder = new ProxmoxVE.ContainerLegacy("data_holder", new()
+    ///     {
+    ///         NodeName = "first-node",
+    ///         Started = false,
+    ///         StartOnBoot = false,
+    ///         MountPoints = new[]
+    ///         {
+    ///             new ProxmoxVE.Inputs.ContainerLegacyMountPointArgs
+    ///             {
+    ///                 Volume = "local-lvm",
+    ///                 Size = "1G",
+    ///                 Path = "/mnt/data0",
+    ///             },
+    ///             new ProxmoxVE.Inputs.ContainerLegacyMountPointArgs
+    ///             {
+    ///                 Volume = "local-lvm",
+    ///                 Size = "4G",
+    ///                 Path = "/mnt/data1",
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    ///     var dataUser = new ProxmoxVE.ContainerLegacy("data_user", new()
+    ///     {
+    ///         NodeName = "first-node",
+    ///         MountPoints = new[]
+    ///         {
+    ///             new ProxmoxVE.Inputs.ContainerLegacyMountPointArgs
+    ///             {
+    ///                 Volume = dataHolder.MountPoints.Apply(mountPoints =&gt; mountPoints[0]?.PathInDatastore),
+    ///                 Path = "/mnt/data0",
+    ///             },
+    ///             new ProxmoxVE.Inputs.ContainerLegacyMountPointArgs
+    ///             {
+    ///                 Volume = dataHolder.MountPoints.Apply(mountPoints =&gt; mountPoints[1]?.PathInDatastore),
+    ///                 Path = "/mnt/data1",
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// &gt; Mount points are positional: `mount_point[0]` is `Mp0`, `mount_point[1]` is
+    /// `Mp1`, and so on. Always *append* new mount points at the end of the holder's
+    /// list. Inserting or removing a block before existing ones shifts the positions
+    /// and recreates the holder container and its volumes.
+    /// 
+    /// &gt; On the consumer, omit `Size` on a borrowed mount point. The volume already
+    /// exists and Proxmox VE manages its real size. A `Size` that stops matching it,
+    /// for example after the holder's volume has been grown, shows as a change on
+    /// every plan.
+    /// 
+    /// &gt; Stop the consumer before increasing the `Size` of a holder mount point, and
+    /// apply that stop on its own first. While a running consumer has the volume
+    /// mounted, Proxmox VE grows the volume but cannot grow the filesystem on it: the
+    /// apply succeeds and the consumer keeps seeing the old size, even after a
+    /// restart.
+    /// 
+    /// &gt; Do *not* migrate the holder while a consumer uses its volumes: keep
+    /// `migrate = false` (the default) and do not change its `NodeName`. Migrating
+    /// the holder copies its volumes to the target node but cannot remove the source
+    /// copies that a running consumer still mounts, which leaves the live data
+    /// stranded on the source node.
+    /// 
     /// ## Import
     /// 
     /// Instances can be imported using the `NodeName` and the `VmId`, e.g.,
@@ -376,9 +465,10 @@ namespace Pulumi.ProxmoxVE
         /// second `Mp1`, and so on. Appending a block, removing the last block, or
         /// reconfiguring an existing one is applied in place, and a running container
         /// is restarted. Removing or inserting a block before existing ones recreates
-        /// the container, as does changing the `Size` of a mount point whose `Volume`
+        /// the container, as does decreasing the `Size` of a mount point whose `Volume`
         /// is a datastore ID, or pointing its `Volume` at a different datastore ID or
-        /// host path. Changing `Volume` to the ID of another existing volume is
+        /// host path. Increasing the `Size` of such a mount point resizes the volume
+        /// in place. Changing `Volume` to the ID of another existing volume is
         /// applied in place: the new volume is attached and the previous one stays on
         /// the datastore as an unused volume. Proxmox VE does not check that the new
         /// volume exists, and it keeps the real size of an existing volume: a `Size`
@@ -693,9 +783,10 @@ namespace Pulumi.ProxmoxVE
         /// second `Mp1`, and so on. Appending a block, removing the last block, or
         /// reconfiguring an existing one is applied in place, and a running container
         /// is restarted. Removing or inserting a block before existing ones recreates
-        /// the container, as does changing the `Size` of a mount point whose `Volume`
+        /// the container, as does decreasing the `Size` of a mount point whose `Volume`
         /// is a datastore ID, or pointing its `Volume` at a different datastore ID or
-        /// host path. Changing `Volume` to the ID of another existing volume is
+        /// host path. Increasing the `Size` of such a mount point resizes the volume
+        /// in place. Changing `Volume` to the ID of another existing volume is
         /// applied in place: the new volume is attached and the previous one stays on
         /// the datastore as an unused volume. Proxmox VE does not check that the new
         /// volume exists, and it keeps the real size of an existing volume: a `Size`
@@ -1010,9 +1101,10 @@ namespace Pulumi.ProxmoxVE
         /// second `Mp1`, and so on. Appending a block, removing the last block, or
         /// reconfiguring an existing one is applied in place, and a running container
         /// is restarted. Removing or inserting a block before existing ones recreates
-        /// the container, as does changing the `Size` of a mount point whose `Volume`
+        /// the container, as does decreasing the `Size` of a mount point whose `Volume`
         /// is a datastore ID, or pointing its `Volume` at a different datastore ID or
-        /// host path. Changing `Volume` to the ID of another existing volume is
+        /// host path. Increasing the `Size` of such a mount point resizes the volume
+        /// in place. Changing `Volume` to the ID of another existing volume is
         /// applied in place: the new volume is attached and the previous one stays on
         /// the datastore as an unused volume. Proxmox VE does not check that the new
         /// volume exists, and it keeps the real size of an existing volume: a `Size`

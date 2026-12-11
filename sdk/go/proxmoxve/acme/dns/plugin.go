@@ -88,10 +88,14 @@ func NewPlugin(ctx *pulumi.Context,
 	if args.Plugin == nil {
 		return nil, errors.New("invalid value for required argument 'Plugin'")
 	}
+	if args.Data != nil {
+		args.Data = pulumi.ToSecret(args.Data).(pulumi.StringMapInput)
+	}
 	if args.DataWo != nil {
 		args.DataWo = pulumi.ToSecret(args.DataWo).(pulumi.StringMapInput)
 	}
 	secrets := pulumi.AdditionalSecretOutputs([]string{
+		"data",
 		"dataWo",
 	})
 	opts = append(opts, secrets)

@@ -78,6 +78,8 @@ type FirewallLegacy struct {
 	LogLevelOut pulumi.StringOutput `pulumi:"logLevelOut"`
 	// Enable NDP - Neighbor Discovery Protocol (defaults to `true`).
 	Ndp pulumi.BoolOutput `pulumi:"ndp"`
+	// Allow invalid packets on connection tracking (defaults to `false`).
+	NfConntrackAllowInvalid pulumi.BoolOutput `pulumi:"nfConntrackAllowInvalid"`
 	// Maximum number of tracked connections (defaults to `262144`). Minimum value is `32768`.
 	NfConntrackMax pulumi.IntOutput `pulumi:"nfConntrackMax"`
 	// Conntrack established timeout in seconds (defaults to `432000` - 5 days). Minimum value is `7875`.
@@ -137,6 +139,8 @@ type firewallLegacyState struct {
 	LogLevelOut *string `pulumi:"logLevelOut"`
 	// Enable NDP - Neighbor Discovery Protocol (defaults to `true`).
 	Ndp *bool `pulumi:"ndp"`
+	// Allow invalid packets on connection tracking (defaults to `false`).
+	NfConntrackAllowInvalid *bool `pulumi:"nfConntrackAllowInvalid"`
 	// Maximum number of tracked connections (defaults to `262144`). Minimum value is `32768`.
 	NfConntrackMax *int `pulumi:"nfConntrackMax"`
 	// Conntrack established timeout in seconds (defaults to `432000` - 5 days). Minimum value is `7875`.
@@ -164,6 +168,8 @@ type FirewallLegacyState struct {
 	LogLevelOut pulumi.StringPtrInput
 	// Enable NDP - Neighbor Discovery Protocol (defaults to `true`).
 	Ndp pulumi.BoolPtrInput
+	// Allow invalid packets on connection tracking (defaults to `false`).
+	NfConntrackAllowInvalid pulumi.BoolPtrInput
 	// Maximum number of tracked connections (defaults to `262144`). Minimum value is `32768`.
 	NfConntrackMax pulumi.IntPtrInput
 	// Conntrack established timeout in seconds (defaults to `432000` - 5 days). Minimum value is `7875`.
@@ -201,6 +207,8 @@ type firewallLegacyArgs struct {
 	LogLevelOut *string `pulumi:"logLevelOut"`
 	// Enable NDP - Neighbor Discovery Protocol (defaults to `true`).
 	Ndp *bool `pulumi:"ndp"`
+	// Allow invalid packets on connection tracking (defaults to `false`).
+	NfConntrackAllowInvalid *bool `pulumi:"nfConntrackAllowInvalid"`
 	// Maximum number of tracked connections (defaults to `262144`). Minimum value is `32768`.
 	NfConntrackMax *int `pulumi:"nfConntrackMax"`
 	// Conntrack established timeout in seconds (defaults to `432000` - 5 days). Minimum value is `7875`.
@@ -229,6 +237,8 @@ type FirewallLegacyArgs struct {
 	LogLevelOut pulumi.StringPtrInput
 	// Enable NDP - Neighbor Discovery Protocol (defaults to `true`).
 	Ndp pulumi.BoolPtrInput
+	// Allow invalid packets on connection tracking (defaults to `false`).
+	NfConntrackAllowInvalid pulumi.BoolPtrInput
 	// Maximum number of tracked connections (defaults to `262144`). Minimum value is `32768`.
 	NfConntrackMax pulumi.IntPtrInput
 	// Conntrack established timeout in seconds (defaults to `432000` - 5 days). Minimum value is `7875`.
@@ -355,6 +365,11 @@ func (o FirewallLegacyOutput) LogLevelOut() pulumi.StringOutput {
 // Enable NDP - Neighbor Discovery Protocol (defaults to `true`).
 func (o FirewallLegacyOutput) Ndp() pulumi.BoolOutput {
 	return o.ApplyT(func(v *FirewallLegacy) pulumi.BoolOutput { return v.Ndp }).(pulumi.BoolOutput)
+}
+
+// Allow invalid packets on connection tracking (defaults to `false`).
+func (o FirewallLegacyOutput) NfConntrackAllowInvalid() pulumi.BoolOutput {
+	return o.ApplyT(func(v *FirewallLegacy) pulumi.BoolOutput { return v.NfConntrackAllowInvalid }).(pulumi.BoolOutput)
 }
 
 // Maximum number of tracked connections (defaults to `262144`). Minimum value is `32768`.

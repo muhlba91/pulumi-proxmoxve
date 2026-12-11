@@ -416,7 +416,7 @@ class Plugin(pulumi.CustomResource):
             if api is None and not opts.urn:
                 raise TypeError("Missing required property 'api'")
             __props__.__dict__["api"] = api
-            __props__.__dict__["data"] = data
+            __props__.__dict__["data"] = None if data is None else pulumi.Output.secret(data)
             __props__.__dict__["data_wo"] = None if data_wo is None else pulumi.Output.secret(data_wo)
             __props__.__dict__["data_wo_version"] = data_wo_version
             __props__.__dict__["digest"] = digest
@@ -425,7 +425,7 @@ class Plugin(pulumi.CustomResource):
                 raise TypeError("Missing required property 'plugin'")
             __props__.__dict__["plugin"] = plugin
             __props__.__dict__["validation_delay"] = validation_delay
-        secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["dataWo"])
+        secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["data", "dataWo"])
         opts = pulumi.ResourceOptions.merge(opts, secret_opts)
         super(Plugin, __self__).__init__(
             'proxmoxve:acme/dns/plugin:Plugin',

@@ -147,6 +147,20 @@ public class Firewall extends com.pulumi.resources.CustomResource {
         return this.ndp;
     }
     /**
+     * Allow invalid packets on connection tracking (defaults to `false`).
+     * 
+     */
+    @Export(name="nfConntrackAllowInvalid", refs={Boolean.class}, tree="[0]")
+    private Output<Boolean> nfConntrackAllowInvalid;
+
+    /**
+     * @return Allow invalid packets on connection tracking (defaults to `false`).
+     * 
+     */
+    public Output<Boolean> nfConntrackAllowInvalid() {
+        return this.nfConntrackAllowInvalid;
+    }
+    /**
      * Maximum number of tracked connections (defaults to `262144`). Minimum value is `32768`.
      * 
      */

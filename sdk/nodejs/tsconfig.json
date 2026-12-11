@@ -59,6 +59,8 @@
         "cloned/index.ts",
         "cloned/vm.ts",
         "cloned/vmLegacy.ts",
+        "cloudinit/bootstrap.ts",
+        "cloudinit/index.ts",
         "cluster/firewall/index.ts",
         "cluster/firewall/security/groupLegacy.ts",
         "cluster/firewall/security/index.ts",

@@ -17,6 +17,7 @@ const RAW_RUNTIME_STATE =
   ],\
   "enableTopLevelFallback": true,\
   "ignorePatternData": "(^(?:\\\\.yarn\\\\/sdks(?:\\\\/(?!\\\\.{1,2}(?:\\\\/|$))(?:(?:(?!(?:^|\\\\/)\\\\.{1,2}(?:\\\\/|$)).)*?)|$))$)",\
+  "pnpZipBackend": "libzip",\
   "fallbackExclusionList": [\
     ["@muhlba91/pulumi-proxmoxve", ["workspace:."]]\
   ],\
@@ -27,7 +28,8 @@ const RAW_RUNTIME_STATE =
       [null, {\
         "packageLocation": "./",\
         "packageDependencies": [\
-          ["@pulumi/pulumi", "virtual:e3ea5596057613f291e16aefd182df0dffbcd648afc59958478e10ea0ea51a3f83e06f13f67e87917b0e48034bc768eb4bbff7fe0fb77981a25950767a2254e6#npm:3.277.0"],\
+          ["@muhlba91/pulumi-proxmoxve", "workspace:."],\
+          ["@pulumi/pulumi", "virtual:e3ea5596057613f291e16aefd182df0dffbcd648afc59958478e10ea0ea51a3f83e06f13f67e87917b0e48034bc768eb4bbff7fe0fb77981a25950767a2254e6#npm:3.280.0"],\
           ["@types/node", "npm:20.19.43"],\
           ["typescript", "patch:typescript@npm%3A4.9.5#optional!builtin<compat/typescript>::version=4.9.5&hash=289587"]\
         ],\
@@ -81,7 +83,7 @@ const RAW_RUNTIME_STATE =
         "packageLocation": "./",\
         "packageDependencies": [\
           ["@muhlba91/pulumi-proxmoxve", "workspace:."],\
-          ["@pulumi/pulumi", "virtual:e3ea5596057613f291e16aefd182df0dffbcd648afc59958478e10ea0ea51a3f83e06f13f67e87917b0e48034bc768eb4bbff7fe0fb77981a25950767a2254e6#npm:3.277.0"],\
+          ["@pulumi/pulumi", "virtual:e3ea5596057613f291e16aefd182df0dffbcd648afc59958478e10ea0ea51a3f83e06f13f67e87917b0e48034bc768eb4bbff7fe0fb77981a25950767a2254e6#npm:3.280.0"],\
           ["@types/node", "npm:20.19.43"],\
           ["typescript", "patch:typescript@npm%3A4.9.5#optional!builtin<compat/typescript>::version=4.9.5&hash=289587"]\
         ],\
@@ -108,8 +110,8 @@ const RAW_RUNTIME_STATE =
       ["npm:0.220.0", {\
         "packageLocation": "../../../../.yarn/berry/cache/@opentelemetry-api-logs-npm-0.220.0-b105feb85e-10c0.zip/node_modules/@opentelemetry/api-logs/",\
         "packageDependencies": [\
-          ["@opentelemetry/api-logs", "npm:0.220.0"],\
-          ["@opentelemetry/api", "npm:1.10.0"]\
+          ["@opentelemetry/api", "npm:1.10.0"],\
+          ["@opentelemetry/api-logs", "npm:0.220.0"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -122,11 +124,11 @@ const RAW_RUNTIME_STATE =
         ],\
         "linkType": "SOFT"\
       }],\
-      ["virtual:1eb588ebf319d210cc6d356d08a743a0c45ea3b686aadb2f2b7bfd57c5f693069dbe8f3f8190a412732a3f72335e4f3c40af191bd6cec9409cfb8da12c312eab#npm:2.12.1", {\
-        "packageLocation": "./.yarn/__virtual__/@opentelemetry-context-async-hooks-virtual-8cfe03c672/5/.yarn/berry/cache/@opentelemetry-context-async-hooks-npm-2.12.1-fb48cdfae4-10c0.zip/node_modules/@opentelemetry/context-async-hooks/",\
+      ["virtual:339a273a36c000e313a5802bfd7cd6a7a8be307d509fe07656cd84b302a72c0f5c647184c27eb31e07958cf14ab7c619c9d66cab41e78bc7aa8c461b44d6519a#npm:2.12.1", {\
+        "packageLocation": "./.yarn/__virtual__/@opentelemetry-context-async-hooks-virtual-6aaeecfd4a/5/.yarn/berry/cache/@opentelemetry-context-async-hooks-npm-2.12.1-fb48cdfae4-10c0.zip/node_modules/@opentelemetry/context-async-hooks/",\
         "packageDependencies": [\
-          ["@opentelemetry/context-async-hooks", "virtual:1eb588ebf319d210cc6d356d08a743a0c45ea3b686aadb2f2b7bfd57c5f693069dbe8f3f8190a412732a3f72335e4f3c40af191bd6cec9409cfb8da12c312eab#npm:2.12.1"],\
           ["@opentelemetry/api", "npm:1.9.1"],\
+          ["@opentelemetry/context-async-hooks", "virtual:339a273a36c000e313a5802bfd7cd6a7a8be307d509fe07656cd84b302a72c0f5c647184c27eb31e07958cf14ab7c619c9d66cab41e78bc7aa8c461b44d6519a#npm:2.12.1"],\
           ["@types/opentelemetry__api", null]\
         ],\
         "packagePeers": [\
@@ -151,11 +153,11 @@ const RAW_RUNTIME_STATE =
         ],\
         "linkType": "SOFT"\
       }],\
-      ["virtual:d8e04552bd9d24217ba3ddbfefc4f2a5e1cc1e8859a6da411eb11580fe77cea04b46a27b5daf5e747da1c4775cc279ae3ef50de9e1120789f0fd8146d5203341#npm:2.9.0", {\
-        "packageLocation": "./.yarn/__virtual__/@opentelemetry-core-virtual-d8571b89c7/5/.yarn/berry/cache/@opentelemetry-core-npm-2.9.0-0599fdb933-10c0.zip/node_modules/@opentelemetry/core/",\
+      ["virtual:2218f629a05857b3a555ad84216902a656df500aef8ebbf84b3c147eaab71837efd5c9ed4370a30dd5235514d1aef8d0d42c516f6e93911f12b021cf292a8b33#npm:2.9.0", {\
+        "packageLocation": "./.yarn/__virtual__/@opentelemetry-core-virtual-ec29df92e1/5/.yarn/berry/cache/@opentelemetry-core-npm-2.9.0-0599fdb933-10c0.zip/node_modules/@opentelemetry/core/",\
         "packageDependencies": [\
-          ["@opentelemetry/core", "virtual:d8e04552bd9d24217ba3ddbfefc4f2a5e1cc1e8859a6da411eb11580fe77cea04b46a27b5daf5e747da1c4775cc279ae3ef50de9e1120789f0fd8146d5203341#npm:2.9.0"],\
           ["@opentelemetry/api", "npm:1.9.1"],\
+          ["@opentelemetry/core", "virtual:2218f629a05857b3a555ad84216902a656df500aef8ebbf84b3c147eaab71837efd5c9ed4370a30dd5235514d1aef8d0d42c516f6e93911f12b021cf292a8b33#npm:2.9.0"],\
           ["@opentelemetry/semantic-conventions", "npm:1.45.0"],\
           ["@types/opentelemetry__api", null]\
         ],\
@@ -165,11 +167,11 @@ const RAW_RUNTIME_STATE =
         ],\
         "linkType": "HARD"\
       }],\
-      ["virtual:fbdaa901e34397027c0bca12fee96d7f0c3f55f942d51e23b921ac6e409f42ecc48cc800636284262fed3227ccd8559e81823d198c1d326af4e2bfe553ac3318#npm:2.12.1", {\
-        "packageLocation": "./.yarn/__virtual__/@opentelemetry-core-virtual-306aa5e611/5/.yarn/berry/cache/@opentelemetry-core-npm-2.12.1-52bfcbc2e8-10c0.zip/node_modules/@opentelemetry/core/",\
+      ["virtual:aba31bbb11f352656bb06a18a252660f4bb612220beede941fd61e3860cbc3ec13e2b560b07e6715d42a9e9a90cbb75a739ab2599cf71560590fddb65e906afb#npm:2.12.1", {\
+        "packageLocation": "./.yarn/__virtual__/@opentelemetry-core-virtual-67be36fbc6/5/.yarn/berry/cache/@opentelemetry-core-npm-2.12.1-52bfcbc2e8-10c0.zip/node_modules/@opentelemetry/core/",\
         "packageDependencies": [\
-          ["@opentelemetry/core", "virtual:fbdaa901e34397027c0bca12fee96d7f0c3f55f942d51e23b921ac6e409f42ecc48cc800636284262fed3227ccd8559e81823d198c1d326af4e2bfe553ac3318#npm:2.12.1"],\
           ["@opentelemetry/api", "npm:1.9.1"],\
+          ["@opentelemetry/core", "virtual:aba31bbb11f352656bb06a18a252660f4bb612220beede941fd61e3860cbc3ec13e2b560b07e6715d42a9e9a90cbb75a739ab2599cf71560590fddb65e906afb#npm:2.12.1"],\
           ["@opentelemetry/semantic-conventions", "npm:1.45.0"],\
           ["@types/opentelemetry__api", null]\
         ],\
@@ -188,16 +190,16 @@ const RAW_RUNTIME_STATE =
         ],\
         "linkType": "SOFT"\
       }],\
-      ["virtual:fbdaa901e34397027c0bca12fee96d7f0c3f55f942d51e23b921ac6e409f42ecc48cc800636284262fed3227ccd8559e81823d198c1d326af4e2bfe553ac3318#npm:0.220.0", {\
-        "packageLocation": "./.yarn/__virtual__/@opentelemetry-exporter-trace-otlp-grpc-virtual-7d90822258/5/.yarn/berry/cache/@opentelemetry-exporter-trace-otlp-grpc-npm-0.220.0-39745e83d4-10c0.zip/node_modules/@opentelemetry/exporter-trace-otlp-grpc/",\
+      ["virtual:aba31bbb11f352656bb06a18a252660f4bb612220beede941fd61e3860cbc3ec13e2b560b07e6715d42a9e9a90cbb75a739ab2599cf71560590fddb65e906afb#npm:0.220.0", {\
+        "packageLocation": "./.yarn/__virtual__/@opentelemetry-exporter-trace-otlp-grpc-virtual-ac600dc072/5/.yarn/berry/cache/@opentelemetry-exporter-trace-otlp-grpc-npm-0.220.0-39745e83d4-10c0.zip/node_modules/@opentelemetry/exporter-trace-otlp-grpc/",\
         "packageDependencies": [\
-          ["@opentelemetry/exporter-trace-otlp-grpc", "virtual:fbdaa901e34397027c0bca12fee96d7f0c3f55f942d51e23b921ac6e409f42ecc48cc800636284262fed3227ccd8559e81823d198c1d326af4e2bfe553ac3318#npm:0.220.0"],\
           ["@grpc/grpc-js", "npm:1.14.7"],\
           ["@opentelemetry/api", "npm:1.9.1"],\
-          ["@opentelemetry/otlp-exporter-base", "virtual:7d90822258681342e33ec6ae02c3c620b5da94a2071c34b64d1073a0781131a1e145023367d49da227dbbc16a5b1b43cbdcbb28e4c9b32b271ba18ed826a1735#npm:0.220.0"],\
-          ["@opentelemetry/otlp-grpc-exporter-base", "virtual:7d90822258681342e33ec6ae02c3c620b5da94a2071c34b64d1073a0781131a1e145023367d49da227dbbc16a5b1b43cbdcbb28e4c9b32b271ba18ed826a1735#npm:0.220.0"],\
-          ["@opentelemetry/otlp-transformer", "virtual:7d90822258681342e33ec6ae02c3c620b5da94a2071c34b64d1073a0781131a1e145023367d49da227dbbc16a5b1b43cbdcbb28e4c9b32b271ba18ed826a1735#npm:0.220.0"],\
-          ["@opentelemetry/sdk-trace", "virtual:7d90822258681342e33ec6ae02c3c620b5da94a2071c34b64d1073a0781131a1e145023367d49da227dbbc16a5b1b43cbdcbb28e4c9b32b271ba18ed826a1735#npm:2.9.0"],\
+          ["@opentelemetry/exporter-trace-otlp-grpc", "virtual:aba31bbb11f352656bb06a18a252660f4bb612220beede941fd61e3860cbc3ec13e2b560b07e6715d42a9e9a90cbb75a739ab2599cf71560590fddb65e906afb#npm:0.220.0"],\
+          ["@opentelemetry/otlp-exporter-base", "virtual:ac600dc072d1a1b84d7b31f9d1569404bff8ce21e532dfb8a0c85ce3d10efa1afb86edf28d83f0f6fb6f5cc0b5bc88591a6da5d079b0e50f86afaf1da1554da2#npm:0.220.0"],\
+          ["@opentelemetry/otlp-grpc-exporter-base", "virtual:ac600dc072d1a1b84d7b31f9d1569404bff8ce21e532dfb8a0c85ce3d10efa1afb86edf28d83f0f6fb6f5cc0b5bc88591a6da5d079b0e50f86afaf1da1554da2#npm:0.220.0"],\
+          ["@opentelemetry/otlp-transformer", "virtual:ac600dc072d1a1b84d7b31f9d1569404bff8ce21e532dfb8a0c85ce3d10efa1afb86edf28d83f0f6fb6f5cc0b5bc88591a6da5d079b0e50f86afaf1da1554da2#npm:0.220.0"],\
+          ["@opentelemetry/sdk-trace", "virtual:ac600dc072d1a1b84d7b31f9d1569404bff8ce21e532dfb8a0c85ce3d10efa1afb86edf28d83f0f6fb6f5cc0b5bc88591a6da5d079b0e50f86afaf1da1554da2#npm:2.9.0"],\
           ["@types/opentelemetry__api", null]\
         ],\
         "packagePeers": [\
@@ -215,14 +217,14 @@ const RAW_RUNTIME_STATE =
         ],\
         "linkType": "SOFT"\
       }],\
-      ["virtual:fbdaa901e34397027c0bca12fee96d7f0c3f55f942d51e23b921ac6e409f42ecc48cc800636284262fed3227ccd8559e81823d198c1d326af4e2bfe553ac3318#npm:2.12.1", {\
-        "packageLocation": "./.yarn/__virtual__/@opentelemetry-exporter-zipkin-virtual-d4483d40b5/5/.yarn/berry/cache/@opentelemetry-exporter-zipkin-npm-2.12.1-0aee8743f9-10c0.zip/node_modules/@opentelemetry/exporter-zipkin/",\
+      ["virtual:aba31bbb11f352656bb06a18a252660f4bb612220beede941fd61e3860cbc3ec13e2b560b07e6715d42a9e9a90cbb75a739ab2599cf71560590fddb65e906afb#npm:2.12.1", {\
+        "packageLocation": "./.yarn/__virtual__/@opentelemetry-exporter-zipkin-virtual-eb3afc4407/5/.yarn/berry/cache/@opentelemetry-exporter-zipkin-npm-2.12.1-0aee8743f9-10c0.zip/node_modules/@opentelemetry/exporter-zipkin/",\
         "packageDependencies": [\
-          ["@opentelemetry/exporter-zipkin", "virtual:fbdaa901e34397027c0bca12fee96d7f0c3f55f942d51e23b921ac6e409f42ecc48cc800636284262fed3227ccd8559e81823d198c1d326af4e2bfe553ac3318#npm:2.12.1"],\
           ["@opentelemetry/api", "npm:1.9.1"],\
-          ["@opentelemetry/core", "virtual:fbdaa901e34397027c0bca12fee96d7f0c3f55f942d51e23b921ac6e409f42ecc48cc800636284262fed3227ccd8559e81823d198c1d326af4e2bfe553ac3318#npm:2.12.1"],\
-          ["@opentelemetry/resources", "virtual:fbdaa901e34397027c0bca12fee96d7f0c3f55f942d51e23b921ac6e409f42ecc48cc800636284262fed3227ccd8559e81823d198c1d326af4e2bfe553ac3318#npm:2.12.1"],\
-          ["@opentelemetry/sdk-trace", "virtual:d4483d40b5edf2d9558577ab469c5805c136b8014d792ded1af3b5b4d5a0ebc0fbfe51fcccc2d745ceed93bdfd3ed985835eecd51926acb332002cc284798e24#npm:2.12.1"],\
+          ["@opentelemetry/core", "virtual:aba31bbb11f352656bb06a18a252660f4bb612220beede941fd61e3860cbc3ec13e2b560b07e6715d42a9e9a90cbb75a739ab2599cf71560590fddb65e906afb#npm:2.12.1"],\
+          ["@opentelemetry/exporter-zipkin", "virtual:aba31bbb11f352656bb06a18a252660f4bb612220beede941fd61e3860cbc3ec13e2b560b07e6715d42a9e9a90cbb75a739ab2599cf71560590fddb65e906afb#npm:2.12.1"],\
+          ["@opentelemetry/resources", "virtual:aba31bbb11f352656bb06a18a252660f4bb612220beede941fd61e3860cbc3ec13e2b560b07e6715d42a9e9a90cbb75a739ab2599cf71560590fddb65e906afb#npm:2.12.1"],\
+          ["@opentelemetry/sdk-trace", "virtual:eb3afc44071b4e1cf9ecbb20a50896e1238bc0f75229321759a9c0485f2b5417e94f89046d86b307e4a3ae541b5313e8496cd0b91861164fbd6442eaaa45e023#npm:2.12.1"],\
           ["@opentelemetry/semantic-conventions", "npm:1.45.0"],\
           ["@types/opentelemetry__api", null]\
         ],\
@@ -241,14 +243,14 @@ const RAW_RUNTIME_STATE =
         ],\
         "linkType": "SOFT"\
       }],\
-      ["virtual:fbdaa901e34397027c0bca12fee96d7f0c3f55f942d51e23b921ac6e409f42ecc48cc800636284262fed3227ccd8559e81823d198c1d326af4e2bfe553ac3318#npm:0.220.0", {\
-        "packageLocation": "./.yarn/__virtual__/@opentelemetry-instrumentation-virtual-230da812d6/5/.yarn/berry/cache/@opentelemetry-instrumentation-npm-0.220.0-b921dbcc8b-10c0.zip/node_modules/@opentelemetry/instrumentation/",\
+      ["virtual:aba31bbb11f352656bb06a18a252660f4bb612220beede941fd61e3860cbc3ec13e2b560b07e6715d42a9e9a90cbb75a739ab2599cf71560590fddb65e906afb#npm:0.220.0", {\
+        "packageLocation": "./.yarn/__virtual__/@opentelemetry-instrumentation-virtual-d28de5c3df/5/.yarn/berry/cache/@opentelemetry-instrumentation-npm-0.220.0-b921dbcc8b-10c0.zip/node_modules/@opentelemetry/instrumentation/",\
         "packageDependencies": [\
-          ["@opentelemetry/instrumentation", "virtual:fbdaa901e34397027c0bca12fee96d7f0c3f55f942d51e23b921ac6e409f42ecc48cc800636284262fed3227ccd8559e81823d198c1d326af4e2bfe553ac3318#npm:0.220.0"],\
           ["@opentelemetry/api", "npm:1.9.1"],\
           ["@opentelemetry/api-logs", "npm:0.220.0"],\
+          ["@opentelemetry/instrumentation", "virtual:aba31bbb11f352656bb06a18a252660f4bb612220beede941fd61e3860cbc3ec13e2b560b07e6715d42a9e9a90cbb75a739ab2599cf71560590fddb65e906afb#npm:0.220.0"],\
           ["@types/opentelemetry__api", null],\
-          ["import-in-the-middle", "npm:3.6.0"],\
+          ["import-in-the-middle", "npm:3.7.1"],\
           ["require-in-the-middle", "npm:8.0.1"]\
         ],\
         "packagePeers": [\
@@ -266,12 +268,12 @@ const RAW_RUNTIME_STATE =
         ],\
         "linkType": "SOFT"\
       }],\
-      ["virtual:fbdaa901e34397027c0bca12fee96d7f0c3f55f942d51e23b921ac6e409f42ecc48cc800636284262fed3227ccd8559e81823d198c1d326af4e2bfe553ac3318#npm:0.220.0", {\
-        "packageLocation": "./.yarn/__virtual__/@opentelemetry-instrumentation-grpc-virtual-7b4e326e76/5/.yarn/berry/cache/@opentelemetry-instrumentation-grpc-npm-0.220.0-1b92bf41df-10c0.zip/node_modules/@opentelemetry/instrumentation-grpc/",\
+      ["virtual:aba31bbb11f352656bb06a18a252660f4bb612220beede941fd61e3860cbc3ec13e2b560b07e6715d42a9e9a90cbb75a739ab2599cf71560590fddb65e906afb#npm:0.220.0", {\
+        "packageLocation": "./.yarn/__virtual__/@opentelemetry-instrumentation-grpc-virtual-fc4165b998/5/.yarn/berry/cache/@opentelemetry-instrumentation-grpc-npm-0.220.0-1b92bf41df-10c0.zip/node_modules/@opentelemetry/instrumentation-grpc/",\
         "packageDependencies": [\
-          ["@opentelemetry/instrumentation-grpc", "virtual:fbdaa901e34397027c0bca12fee96d7f0c3f55f942d51e23b921ac6e409f42ecc48cc800636284262fed3227ccd8559e81823d198c1d326af4e2bfe553ac3318#npm:0.220.0"],\
           ["@opentelemetry/api", "npm:1.9.1"],\
-          ["@opentelemetry/instrumentation", "virtual:fbdaa901e34397027c0bca12fee96d7f0c3f55f942d51e23b921ac6e409f42ecc48cc800636284262fed3227ccd8559e81823d198c1d326af4e2bfe553ac3318#npm:0.220.0"],\
+          ["@opentelemetry/instrumentation", "virtual:aba31bbb11f352656bb06a18a252660f4bb612220beede941fd61e3860cbc3ec13e2b560b07e6715d42a9e9a90cbb75a739ab2599cf71560590fddb65e906afb#npm:0.220.0"],\
+          ["@opentelemetry/instrumentation-grpc", "virtual:aba31bbb11f352656bb06a18a252660f4bb612220beede941fd61e3860cbc3ec13e2b560b07e6715d42a9e9a90cbb75a739ab2599cf71560590fddb65e906afb#npm:0.220.0"],\
           ["@opentelemetry/semantic-conventions", "npm:1.45.0"],\
           ["@types/opentelemetry__api", null]\
         ],\
@@ -290,13 +292,13 @@ const RAW_RUNTIME_STATE =
         ],\
         "linkType": "SOFT"\
       }],\
-      ["virtual:7d90822258681342e33ec6ae02c3c620b5da94a2071c34b64d1073a0781131a1e145023367d49da227dbbc16a5b1b43cbdcbb28e4c9b32b271ba18ed826a1735#npm:0.220.0", {\
-        "packageLocation": "./.yarn/__virtual__/@opentelemetry-otlp-exporter-base-virtual-d8e04552bd/5/.yarn/berry/cache/@opentelemetry-otlp-exporter-base-npm-0.220.0-444bc1de86-10c0.zip/node_modules/@opentelemetry/otlp-exporter-base/",\
+      ["virtual:ac600dc072d1a1b84d7b31f9d1569404bff8ce21e532dfb8a0c85ce3d10efa1afb86edf28d83f0f6fb6f5cc0b5bc88591a6da5d079b0e50f86afaf1da1554da2#npm:0.220.0", {\
+        "packageLocation": "./.yarn/__virtual__/@opentelemetry-otlp-exporter-base-virtual-2218f629a0/5/.yarn/berry/cache/@opentelemetry-otlp-exporter-base-npm-0.220.0-444bc1de86-10c0.zip/node_modules/@opentelemetry/otlp-exporter-base/",\
         "packageDependencies": [\
-          ["@opentelemetry/otlp-exporter-base", "virtual:7d90822258681342e33ec6ae02c3c620b5da94a2071c34b64d1073a0781131a1e145023367d49da227dbbc16a5b1b43cbdcbb28e4c9b32b271ba18ed826a1735#npm:0.220.0"],\
           ["@opentelemetry/api", "npm:1.9.1"],\
-          ["@opentelemetry/core", "virtual:d8e04552bd9d24217ba3ddbfefc4f2a5e1cc1e8859a6da411eb11580fe77cea04b46a27b5daf5e747da1c4775cc279ae3ef50de9e1120789f0fd8146d5203341#npm:2.9.0"],\
-          ["@opentelemetry/otlp-transformer", "virtual:7d90822258681342e33ec6ae02c3c620b5da94a2071c34b64d1073a0781131a1e145023367d49da227dbbc16a5b1b43cbdcbb28e4c9b32b271ba18ed826a1735#npm:0.220.0"],\
+          ["@opentelemetry/core", "virtual:2218f629a05857b3a555ad84216902a656df500aef8ebbf84b3c147eaab71837efd5c9ed4370a30dd5235514d1aef8d0d42c516f6e93911f12b021cf292a8b33#npm:2.9.0"],\
+          ["@opentelemetry/otlp-exporter-base", "virtual:ac600dc072d1a1b84d7b31f9d1569404bff8ce21e532dfb8a0c85ce3d10efa1afb86edf28d83f0f6fb6f5cc0b5bc88591a6da5d079b0e50f86afaf1da1554da2#npm:0.220.0"],\
+          ["@opentelemetry/otlp-transformer", "virtual:ac600dc072d1a1b84d7b31f9d1569404bff8ce21e532dfb8a0c85ce3d10efa1afb86edf28d83f0f6fb6f5cc0b5bc88591a6da5d079b0e50f86afaf1da1554da2#npm:0.220.0"],\
           ["@types/opentelemetry__api", null]\
         ],\
         "packagePeers": [\
@@ -314,15 +316,15 @@ const RAW_RUNTIME_STATE =
         ],\
         "linkType": "SOFT"\
       }],\
-      ["virtual:7d90822258681342e33ec6ae02c3c620b5da94a2071c34b64d1073a0781131a1e145023367d49da227dbbc16a5b1b43cbdcbb28e4c9b32b271ba18ed826a1735#npm:0.220.0", {\
-        "packageLocation": "./.yarn/__virtual__/@opentelemetry-otlp-grpc-exporter-base-virtual-9a1dbe10ac/5/.yarn/berry/cache/@opentelemetry-otlp-grpc-exporter-base-npm-0.220.0-2a8e1fa3e1-10c0.zip/node_modules/@opentelemetry/otlp-grpc-exporter-base/",\
+      ["virtual:ac600dc072d1a1b84d7b31f9d1569404bff8ce21e532dfb8a0c85ce3d10efa1afb86edf28d83f0f6fb6f5cc0b5bc88591a6da5d079b0e50f86afaf1da1554da2#npm:0.220.0", {\
+        "packageLocation": "./.yarn/__virtual__/@opentelemetry-otlp-grpc-exporter-base-virtual-5494da64ba/5/.yarn/berry/cache/@opentelemetry-otlp-grpc-exporter-base-npm-0.220.0-2a8e1fa3e1-10c0.zip/node_modules/@opentelemetry/otlp-grpc-exporter-base/",\
         "packageDependencies": [\
-          ["@opentelemetry/otlp-grpc-exporter-base", "virtual:7d90822258681342e33ec6ae02c3c620b5da94a2071c34b64d1073a0781131a1e145023367d49da227dbbc16a5b1b43cbdcbb28e4c9b32b271ba18ed826a1735#npm:0.220.0"],\
           ["@grpc/grpc-js", "npm:1.14.7"],\
           ["@opentelemetry/api", "npm:1.9.1"],\
-          ["@opentelemetry/core", "virtual:d8e04552bd9d24217ba3ddbfefc4f2a5e1cc1e8859a6da411eb11580fe77cea04b46a27b5daf5e747da1c4775cc279ae3ef50de9e1120789f0fd8146d5203341#npm:2.9.0"],\
-          ["@opentelemetry/otlp-exporter-base", "virtual:7d90822258681342e33ec6ae02c3c620b5da94a2071c34b64d1073a0781131a1e145023367d49da227dbbc16a5b1b43cbdcbb28e4c9b32b271ba18ed826a1735#npm:0.220.0"],\
-          ["@opentelemetry/otlp-transformer", "virtual:7d90822258681342e33ec6ae02c3c620b5da94a2071c34b64d1073a0781131a1e145023367d49da227dbbc16a5b1b43cbdcbb28e4c9b32b271ba18ed826a1735#npm:0.220.0"],\
+          ["@opentelemetry/core", "virtual:2218f629a05857b3a555ad84216902a656df500aef8ebbf84b3c147eaab71837efd5c9ed4370a30dd5235514d1aef8d0d42c516f6e93911f12b021cf292a8b33#npm:2.9.0"],\
+          ["@opentelemetry/otlp-exporter-base", "virtual:ac600dc072d1a1b84d7b31f9d1569404bff8ce21e532dfb8a0c85ce3d10efa1afb86edf28d83f0f6fb6f5cc0b5bc88591a6da5d079b0e50f86afaf1da1554da2#npm:0.220.0"],\
+          ["@opentelemetry/otlp-grpc-exporter-base", "virtual:ac600dc072d1a1b84d7b31f9d1569404bff8ce21e532dfb8a0c85ce3d10efa1afb86edf28d83f0f6fb6f5cc0b5bc88591a6da5d079b0e50f86afaf1da1554da2#npm:0.220.0"],\
+          ["@opentelemetry/otlp-transformer", "virtual:ac600dc072d1a1b84d7b31f9d1569404bff8ce21e532dfb8a0c85ce3d10efa1afb86edf28d83f0f6fb6f5cc0b5bc88591a6da5d079b0e50f86afaf1da1554da2#npm:0.220.0"],\
           ["@types/opentelemetry__api", null]\
         ],\
         "packagePeers": [\
@@ -340,17 +342,17 @@ const RAW_RUNTIME_STATE =
         ],\
         "linkType": "SOFT"\
       }],\
-      ["virtual:7d90822258681342e33ec6ae02c3c620b5da94a2071c34b64d1073a0781131a1e145023367d49da227dbbc16a5b1b43cbdcbb28e4c9b32b271ba18ed826a1735#npm:0.220.0", {\
-        "packageLocation": "./.yarn/__virtual__/@opentelemetry-otlp-transformer-virtual-8db1508112/5/.yarn/berry/cache/@opentelemetry-otlp-transformer-npm-0.220.0-6d13e468b7-10c0.zip/node_modules/@opentelemetry/otlp-transformer/",\
+      ["virtual:ac600dc072d1a1b84d7b31f9d1569404bff8ce21e532dfb8a0c85ce3d10efa1afb86edf28d83f0f6fb6f5cc0b5bc88591a6da5d079b0e50f86afaf1da1554da2#npm:0.220.0", {\
+        "packageLocation": "./.yarn/__virtual__/@opentelemetry-otlp-transformer-virtual-560b9ce43d/5/.yarn/berry/cache/@opentelemetry-otlp-transformer-npm-0.220.0-6d13e468b7-10c0.zip/node_modules/@opentelemetry/otlp-transformer/",\
         "packageDependencies": [\
-          ["@opentelemetry/otlp-transformer", "virtual:7d90822258681342e33ec6ae02c3c620b5da94a2071c34b64d1073a0781131a1e145023367d49da227dbbc16a5b1b43cbdcbb28e4c9b32b271ba18ed826a1735#npm:0.220.0"],\
           ["@opentelemetry/api", "npm:1.9.1"],\
           ["@opentelemetry/api-logs", "npm:0.220.0"],\
-          ["@opentelemetry/core", "virtual:d8e04552bd9d24217ba3ddbfefc4f2a5e1cc1e8859a6da411eb11580fe77cea04b46a27b5daf5e747da1c4775cc279ae3ef50de9e1120789f0fd8146d5203341#npm:2.9.0"],\
-          ["@opentelemetry/resources", "virtual:8db1508112fbd04486d71eb58154d256b7900ac5f2319560b42b554e12d80bab323be1c43e0e1f80fe78d2d0b725d8b984fc77ee4d4c2193c672ae66995c939b#npm:2.9.0"],\
-          ["@opentelemetry/sdk-logs", "virtual:8db1508112fbd04486d71eb58154d256b7900ac5f2319560b42b554e12d80bab323be1c43e0e1f80fe78d2d0b725d8b984fc77ee4d4c2193c672ae66995c939b#npm:0.220.0"],\
-          ["@opentelemetry/sdk-metrics", "virtual:8db1508112fbd04486d71eb58154d256b7900ac5f2319560b42b554e12d80bab323be1c43e0e1f80fe78d2d0b725d8b984fc77ee4d4c2193c672ae66995c939b#npm:2.9.0"],\
-          ["@opentelemetry/sdk-trace", "virtual:7d90822258681342e33ec6ae02c3c620b5da94a2071c34b64d1073a0781131a1e145023367d49da227dbbc16a5b1b43cbdcbb28e4c9b32b271ba18ed826a1735#npm:2.9.0"],\
+          ["@opentelemetry/core", "virtual:2218f629a05857b3a555ad84216902a656df500aef8ebbf84b3c147eaab71837efd5c9ed4370a30dd5235514d1aef8d0d42c516f6e93911f12b021cf292a8b33#npm:2.9.0"],\
+          ["@opentelemetry/otlp-transformer", "virtual:ac600dc072d1a1b84d7b31f9d1569404bff8ce21e532dfb8a0c85ce3d10efa1afb86edf28d83f0f6fb6f5cc0b5bc88591a6da5d079b0e50f86afaf1da1554da2#npm:0.220.0"],\
+          ["@opentelemetry/resources", "virtual:560b9ce43d67931cd7d920253f52cce87815599afec446e21e4873e91176dba01c81fe46b0dab271b2d31e2c7f7fd5853ce36b10b91b5bd95249d974539f7ba2#npm:2.9.0"],\
+          ["@opentelemetry/sdk-logs", "virtual:560b9ce43d67931cd7d920253f52cce87815599afec446e21e4873e91176dba01c81fe46b0dab271b2d31e2c7f7fd5853ce36b10b91b5bd95249d974539f7ba2#npm:0.220.0"],\
+          ["@opentelemetry/sdk-metrics", "virtual:560b9ce43d67931cd7d920253f52cce87815599afec446e21e4873e91176dba01c81fe46b0dab271b2d31e2c7f7fd5853ce36b10b91b5bd95249d974539f7ba2#npm:2.9.0"],\
+          ["@opentelemetry/sdk-trace", "virtual:ac600dc072d1a1b84d7b31f9d1569404bff8ce21e532dfb8a0c85ce3d10efa1afb86edf28d83f0f6fb6f5cc0b5bc88591a6da5d079b0e50f86afaf1da1554da2#npm:2.9.0"],\
           ["@types/opentelemetry__api", null]\
         ],\
         "packagePeers": [\
@@ -375,12 +377,12 @@ const RAW_RUNTIME_STATE =
         ],\
         "linkType": "SOFT"\
       }],\
-      ["virtual:8db1508112fbd04486d71eb58154d256b7900ac5f2319560b42b554e12d80bab323be1c43e0e1f80fe78d2d0b725d8b984fc77ee4d4c2193c672ae66995c939b#npm:2.9.0", {\
-        "packageLocation": "./.yarn/__virtual__/@opentelemetry-resources-virtual-81169b4ec4/5/.yarn/berry/cache/@opentelemetry-resources-npm-2.9.0-06871bbec0-10c0.zip/node_modules/@opentelemetry/resources/",\
+      ["virtual:560b9ce43d67931cd7d920253f52cce87815599afec446e21e4873e91176dba01c81fe46b0dab271b2d31e2c7f7fd5853ce36b10b91b5bd95249d974539f7ba2#npm:2.9.0", {\
+        "packageLocation": "./.yarn/__virtual__/@opentelemetry-resources-virtual-2459d8284c/5/.yarn/berry/cache/@opentelemetry-resources-npm-2.9.0-06871bbec0-10c0.zip/node_modules/@opentelemetry/resources/",\
         "packageDependencies": [\
-          ["@opentelemetry/resources", "virtual:8db1508112fbd04486d71eb58154d256b7900ac5f2319560b42b554e12d80bab323be1c43e0e1f80fe78d2d0b725d8b984fc77ee4d4c2193c672ae66995c939b#npm:2.9.0"],\
           ["@opentelemetry/api", "npm:1.9.1"],\
-          ["@opentelemetry/core", "virtual:d8e04552bd9d24217ba3ddbfefc4f2a5e1cc1e8859a6da411eb11580fe77cea04b46a27b5daf5e747da1c4775cc279ae3ef50de9e1120789f0fd8146d5203341#npm:2.9.0"],\
+          ["@opentelemetry/core", "virtual:2218f629a05857b3a555ad84216902a656df500aef8ebbf84b3c147eaab71837efd5c9ed4370a30dd5235514d1aef8d0d42c516f6e93911f12b021cf292a8b33#npm:2.9.0"],\
+          ["@opentelemetry/resources", "virtual:560b9ce43d67931cd7d920253f52cce87815599afec446e21e4873e91176dba01c81fe46b0dab271b2d31e2c7f7fd5853ce36b10b91b5bd95249d974539f7ba2#npm:2.9.0"],\
           ["@opentelemetry/semantic-conventions", "npm:1.45.0"],\
           ["@types/opentelemetry__api", null]\
         ],\
@@ -390,12 +392,12 @@ const RAW_RUNTIME_STATE =
         ],\
         "linkType": "HARD"\
       }],\
-      ["virtual:fbdaa901e34397027c0bca12fee96d7f0c3f55f942d51e23b921ac6e409f42ecc48cc800636284262fed3227ccd8559e81823d198c1d326af4e2bfe553ac3318#npm:2.12.1", {\
-        "packageLocation": "./.yarn/__virtual__/@opentelemetry-resources-virtual-a63f1be474/5/.yarn/berry/cache/@opentelemetry-resources-npm-2.12.1-265e0e16f7-10c0.zip/node_modules/@opentelemetry/resources/",\
+      ["virtual:aba31bbb11f352656bb06a18a252660f4bb612220beede941fd61e3860cbc3ec13e2b560b07e6715d42a9e9a90cbb75a739ab2599cf71560590fddb65e906afb#npm:2.12.1", {\
+        "packageLocation": "./.yarn/__virtual__/@opentelemetry-resources-virtual-018730bccf/5/.yarn/berry/cache/@opentelemetry-resources-npm-2.12.1-265e0e16f7-10c0.zip/node_modules/@opentelemetry/resources/",\
         "packageDependencies": [\
-          ["@opentelemetry/resources", "virtual:fbdaa901e34397027c0bca12fee96d7f0c3f55f942d51e23b921ac6e409f42ecc48cc800636284262fed3227ccd8559e81823d198c1d326af4e2bfe553ac3318#npm:2.12.1"],\
           ["@opentelemetry/api", "npm:1.9.1"],\
-          ["@opentelemetry/core", "virtual:fbdaa901e34397027c0bca12fee96d7f0c3f55f942d51e23b921ac6e409f42ecc48cc800636284262fed3227ccd8559e81823d198c1d326af4e2bfe553ac3318#npm:2.12.1"],\
+          ["@opentelemetry/core", "virtual:aba31bbb11f352656bb06a18a252660f4bb612220beede941fd61e3860cbc3ec13e2b560b07e6715d42a9e9a90cbb75a739ab2599cf71560590fddb65e906afb#npm:2.12.1"],\
+          ["@opentelemetry/resources", "virtual:aba31bbb11f352656bb06a18a252660f4bb612220beede941fd61e3860cbc3ec13e2b560b07e6715d42a9e9a90cbb75a739ab2599cf71560590fddb65e906afb#npm:2.12.1"],\
           ["@opentelemetry/semantic-conventions", "npm:1.45.0"],\
           ["@types/opentelemetry__api", null]\
         ],\
@@ -414,14 +416,14 @@ const RAW_RUNTIME_STATE =
         ],\
         "linkType": "SOFT"\
       }],\
-      ["virtual:8db1508112fbd04486d71eb58154d256b7900ac5f2319560b42b554e12d80bab323be1c43e0e1f80fe78d2d0b725d8b984fc77ee4d4c2193c672ae66995c939b#npm:0.220.0", {\
-        "packageLocation": "./.yarn/__virtual__/@opentelemetry-sdk-logs-virtual-7d88d17a62/5/.yarn/berry/cache/@opentelemetry-sdk-logs-npm-0.220.0-6e350dfb49-10c0.zip/node_modules/@opentelemetry/sdk-logs/",\
+      ["virtual:560b9ce43d67931cd7d920253f52cce87815599afec446e21e4873e91176dba01c81fe46b0dab271b2d31e2c7f7fd5853ce36b10b91b5bd95249d974539f7ba2#npm:0.220.0", {\
+        "packageLocation": "./.yarn/__virtual__/@opentelemetry-sdk-logs-virtual-230e1ee5da/5/.yarn/berry/cache/@opentelemetry-sdk-logs-npm-0.220.0-6e350dfb49-10c0.zip/node_modules/@opentelemetry/sdk-logs/",\
         "packageDependencies": [\
-          ["@opentelemetry/sdk-logs", "virtual:8db1508112fbd04486d71eb58154d256b7900ac5f2319560b42b554e12d80bab323be1c43e0e1f80fe78d2d0b725d8b984fc77ee4d4c2193c672ae66995c939b#npm:0.220.0"],\
           ["@opentelemetry/api", "npm:1.9.1"],\
           ["@opentelemetry/api-logs", "npm:0.220.0"],\
-          ["@opentelemetry/core", "virtual:d8e04552bd9d24217ba3ddbfefc4f2a5e1cc1e8859a6da411eb11580fe77cea04b46a27b5daf5e747da1c4775cc279ae3ef50de9e1120789f0fd8146d5203341#npm:2.9.0"],\
-          ["@opentelemetry/resources", "virtual:8db1508112fbd04486d71eb58154d256b7900ac5f2319560b42b554e12d80bab323be1c43e0e1f80fe78d2d0b725d8b984fc77ee4d4c2193c672ae66995c939b#npm:2.9.0"],\
+          ["@opentelemetry/core", "virtual:2218f629a05857b3a555ad84216902a656df500aef8ebbf84b3c147eaab71837efd5c9ed4370a30dd5235514d1aef8d0d42c516f6e93911f12b021cf292a8b33#npm:2.9.0"],\
+          ["@opentelemetry/resources", "virtual:560b9ce43d67931cd7d920253f52cce87815599afec446e21e4873e91176dba01c81fe46b0dab271b2d31e2c7f7fd5853ce36b10b91b5bd95249d974539f7ba2#npm:2.9.0"],\
+          ["@opentelemetry/sdk-logs", "virtual:560b9ce43d67931cd7d920253f52cce87815599afec446e21e4873e91176dba01c81fe46b0dab271b2d31e2c7f7fd5853ce36b10b91b5bd95249d974539f7ba2#npm:0.220.0"],\
           ["@opentelemetry/semantic-conventions", "npm:1.45.0"],\
           ["@types/opentelemetry__api", null]\
         ],\
@@ -440,13 +442,13 @@ const RAW_RUNTIME_STATE =
         ],\
         "linkType": "SOFT"\
       }],\
-      ["virtual:8db1508112fbd04486d71eb58154d256b7900ac5f2319560b42b554e12d80bab323be1c43e0e1f80fe78d2d0b725d8b984fc77ee4d4c2193c672ae66995c939b#npm:2.9.0", {\
-        "packageLocation": "./.yarn/__virtual__/@opentelemetry-sdk-metrics-virtual-8489a3b988/5/.yarn/berry/cache/@opentelemetry-sdk-metrics-npm-2.9.0-382344cdda-10c0.zip/node_modules/@opentelemetry/sdk-metrics/",\
+      ["virtual:560b9ce43d67931cd7d920253f52cce87815599afec446e21e4873e91176dba01c81fe46b0dab271b2d31e2c7f7fd5853ce36b10b91b5bd95249d974539f7ba2#npm:2.9.0", {\
+        "packageLocation": "./.yarn/__virtual__/@opentelemetry-sdk-metrics-virtual-fd3dd6c96c/5/.yarn/berry/cache/@opentelemetry-sdk-metrics-npm-2.9.0-382344cdda-10c0.zip/node_modules/@opentelemetry/sdk-metrics/",\
         "packageDependencies": [\
-          ["@opentelemetry/sdk-metrics", "virtual:8db1508112fbd04486d71eb58154d256b7900ac5f2319560b42b554e12d80bab323be1c43e0e1f80fe78d2d0b725d8b984fc77ee4d4c2193c672ae66995c939b#npm:2.9.0"],\
           ["@opentelemetry/api", "npm:1.9.1"],\
-          ["@opentelemetry/core", "virtual:d8e04552bd9d24217ba3ddbfefc4f2a5e1cc1e8859a6da411eb11580fe77cea04b46a27b5daf5e747da1c4775cc279ae3ef50de9e1120789f0fd8146d5203341#npm:2.9.0"],\
-          ["@opentelemetry/resources", "virtual:8db1508112fbd04486d71eb58154d256b7900ac5f2319560b42b554e12d80bab323be1c43e0e1f80fe78d2d0b725d8b984fc77ee4d4c2193c672ae66995c939b#npm:2.9.0"],\
+          ["@opentelemetry/core", "virtual:2218f629a05857b3a555ad84216902a656df500aef8ebbf84b3c147eaab71837efd5c9ed4370a30dd5235514d1aef8d0d42c516f6e93911f12b021cf292a8b33#npm:2.9.0"],\
+          ["@opentelemetry/resources", "virtual:560b9ce43d67931cd7d920253f52cce87815599afec446e21e4873e91176dba01c81fe46b0dab271b2d31e2c7f7fd5853ce36b10b91b5bd95249d974539f7ba2#npm:2.9.0"],\
+          ["@opentelemetry/sdk-metrics", "virtual:560b9ce43d67931cd7d920253f52cce87815599afec446e21e4873e91176dba01c81fe46b0dab271b2d31e2c7f7fd5853ce36b10b91b5bd95249d974539f7ba2#npm:2.9.0"],\
           ["@types/opentelemetry__api", null]\
         ],\
         "packagePeers": [\
@@ -471,13 +473,13 @@ const RAW_RUNTIME_STATE =
         ],\
         "linkType": "SOFT"\
       }],\
-      ["virtual:7d90822258681342e33ec6ae02c3c620b5da94a2071c34b64d1073a0781131a1e145023367d49da227dbbc16a5b1b43cbdcbb28e4c9b32b271ba18ed826a1735#npm:2.9.0", {\
-        "packageLocation": "./.yarn/__virtual__/@opentelemetry-sdk-trace-virtual-0e75407813/5/.yarn/berry/cache/@opentelemetry-sdk-trace-npm-2.9.0-c3b4914aae-10c0.zip/node_modules/@opentelemetry/sdk-trace/",\
+      ["virtual:ac600dc072d1a1b84d7b31f9d1569404bff8ce21e532dfb8a0c85ce3d10efa1afb86edf28d83f0f6fb6f5cc0b5bc88591a6da5d079b0e50f86afaf1da1554da2#npm:2.9.0", {\
+        "packageLocation": "./.yarn/__virtual__/@opentelemetry-sdk-trace-virtual-d72fb22672/5/.yarn/berry/cache/@opentelemetry-sdk-trace-npm-2.9.0-c3b4914aae-10c0.zip/node_modules/@opentelemetry/sdk-trace/",\
         "packageDependencies": [\
-          ["@opentelemetry/sdk-trace", "virtual:7d90822258681342e33ec6ae02c3c620b5da94a2071c34b64d1073a0781131a1e145023367d49da227dbbc16a5b1b43cbdcbb28e4c9b32b271ba18ed826a1735#npm:2.9.0"],\
           ["@opentelemetry/api", "npm:1.9.1"],\
-          ["@opentelemetry/core", "virtual:d8e04552bd9d24217ba3ddbfefc4f2a5e1cc1e8859a6da411eb11580fe77cea04b46a27b5daf5e747da1c4775cc279ae3ef50de9e1120789f0fd8146d5203341#npm:2.9.0"],\
-          ["@opentelemetry/resources", "virtual:8db1508112fbd04486d71eb58154d256b7900ac5f2319560b42b554e12d80bab323be1c43e0e1f80fe78d2d0b725d8b984fc77ee4d4c2193c672ae66995c939b#npm:2.9.0"],\
+          ["@opentelemetry/core", "virtual:2218f629a05857b3a555ad84216902a656df500aef8ebbf84b3c147eaab71837efd5c9ed4370a30dd5235514d1aef8d0d42c516f6e93911f12b021cf292a8b33#npm:2.9.0"],\
+          ["@opentelemetry/resources", "virtual:560b9ce43d67931cd7d920253f52cce87815599afec446e21e4873e91176dba01c81fe46b0dab271b2d31e2c7f7fd5853ce36b10b91b5bd95249d974539f7ba2#npm:2.9.0"],\
+          ["@opentelemetry/sdk-trace", "virtual:ac600dc072d1a1b84d7b31f9d1569404bff8ce21e532dfb8a0c85ce3d10efa1afb86edf28d83f0f6fb6f5cc0b5bc88591a6da5d079b0e50f86afaf1da1554da2#npm:2.9.0"],\
           ["@opentelemetry/semantic-conventions", "npm:1.45.0"],\
           ["@types/opentelemetry__api", null]\
         ],\
@@ -487,13 +489,13 @@ const RAW_RUNTIME_STATE =
         ],\
         "linkType": "HARD"\
       }],\
-      ["virtual:d4483d40b5edf2d9558577ab469c5805c136b8014d792ded1af3b5b4d5a0ebc0fbfe51fcccc2d745ceed93bdfd3ed985835eecd51926acb332002cc284798e24#npm:2.12.1", {\
-        "packageLocation": "./.yarn/__virtual__/@opentelemetry-sdk-trace-virtual-a6e5adb43f/5/.yarn/berry/cache/@opentelemetry-sdk-trace-npm-2.12.1-8a644ed070-10c0.zip/node_modules/@opentelemetry/sdk-trace/",\
+      ["virtual:eb3afc44071b4e1cf9ecbb20a50896e1238bc0f75229321759a9c0485f2b5417e94f89046d86b307e4a3ae541b5313e8496cd0b91861164fbd6442eaaa45e023#npm:2.12.1", {\
+        "packageLocation": "./.yarn/__virtual__/@opentelemetry-sdk-trace-virtual-451f7fc1d1/5/.yarn/berry/cache/@opentelemetry-sdk-trace-npm-2.12.1-8a644ed070-10c0.zip/node_modules/@opentelemetry/sdk-trace/",\
         "packageDependencies": [\
-          ["@opentelemetry/sdk-trace", "virtual:d4483d40b5edf2d9558577ab469c5805c136b8014d792ded1af3b5b4d5a0ebc0fbfe51fcccc2d745ceed93bdfd3ed985835eecd51926acb332002cc284798e24#npm:2.12.1"],\
           ["@opentelemetry/api", "npm:1.9.1"],\
-          ["@opentelemetry/core", "virtual:fbdaa901e34397027c0bca12fee96d7f0c3f55f942d51e23b921ac6e409f42ecc48cc800636284262fed3227ccd8559e81823d198c1d326af4e2bfe553ac3318#npm:2.12.1"],\
-          ["@opentelemetry/resources", "virtual:fbdaa901e34397027c0bca12fee96d7f0c3f55f942d51e23b921ac6e409f42ecc48cc800636284262fed3227ccd8559e81823d198c1d326af4e2bfe553ac3318#npm:2.12.1"],\
+          ["@opentelemetry/core", "virtual:aba31bbb11f352656bb06a18a252660f4bb612220beede941fd61e3860cbc3ec13e2b560b07e6715d42a9e9a90cbb75a739ab2599cf71560590fddb65e906afb#npm:2.12.1"],\
+          ["@opentelemetry/resources", "virtual:aba31bbb11f352656bb06a18a252660f4bb612220beede941fd61e3860cbc3ec13e2b560b07e6715d42a9e9a90cbb75a739ab2599cf71560590fddb65e906afb#npm:2.12.1"],\
+          ["@opentelemetry/sdk-trace", "virtual:eb3afc44071b4e1cf9ecbb20a50896e1238bc0f75229321759a9c0485f2b5417e94f89046d86b307e4a3ae541b5313e8496cd0b91861164fbd6442eaaa45e023#npm:2.12.1"],\
           ["@opentelemetry/semantic-conventions", "npm:1.45.0"],\
           ["@types/opentelemetry__api", null]\
         ],\
@@ -512,14 +514,14 @@ const RAW_RUNTIME_STATE =
         ],\
         "linkType": "SOFT"\
       }],\
-      ["virtual:fbdaa901e34397027c0bca12fee96d7f0c3f55f942d51e23b921ac6e409f42ecc48cc800636284262fed3227ccd8559e81823d198c1d326af4e2bfe553ac3318#npm:2.12.1", {\
-        "packageLocation": "./.yarn/__virtual__/@opentelemetry-sdk-trace-base-virtual-a64e12317f/5/.yarn/berry/cache/@opentelemetry-sdk-trace-base-npm-2.12.1-e74a09a802-10c0.zip/node_modules/@opentelemetry/sdk-trace-base/",\
+      ["virtual:aba31bbb11f352656bb06a18a252660f4bb612220beede941fd61e3860cbc3ec13e2b560b07e6715d42a9e9a90cbb75a739ab2599cf71560590fddb65e906afb#npm:2.12.1", {\
+        "packageLocation": "./.yarn/__virtual__/@opentelemetry-sdk-trace-base-virtual-38c5353ff5/5/.yarn/berry/cache/@opentelemetry-sdk-trace-base-npm-2.12.1-e74a09a802-10c0.zip/node_modules/@opentelemetry/sdk-trace-base/",\
         "packageDependencies": [\
-          ["@opentelemetry/sdk-trace-base", "virtual:fbdaa901e34397027c0bca12fee96d7f0c3f55f942d51e23b921ac6e409f42ecc48cc800636284262fed3227ccd8559e81823d198c1d326af4e2bfe553ac3318#npm:2.12.1"],\
           ["@opentelemetry/api", "npm:1.9.1"],\
-          ["@opentelemetry/core", "virtual:fbdaa901e34397027c0bca12fee96d7f0c3f55f942d51e23b921ac6e409f42ecc48cc800636284262fed3227ccd8559e81823d198c1d326af4e2bfe553ac3318#npm:2.12.1"],\
-          ["@opentelemetry/resources", "virtual:fbdaa901e34397027c0bca12fee96d7f0c3f55f942d51e23b921ac6e409f42ecc48cc800636284262fed3227ccd8559e81823d198c1d326af4e2bfe553ac3318#npm:2.12.1"],\
-          ["@opentelemetry/sdk-trace", "virtual:d4483d40b5edf2d9558577ab469c5805c136b8014d792ded1af3b5b4d5a0ebc0fbfe51fcccc2d745ceed93bdfd3ed985835eecd51926acb332002cc284798e24#npm:2.12.1"],\
+          ["@opentelemetry/core", "virtual:aba31bbb11f352656bb06a18a252660f4bb612220beede941fd61e3860cbc3ec13e2b560b07e6715d42a9e9a90cbb75a739ab2599cf71560590fddb65e906afb#npm:2.12.1"],\
+          ["@opentelemetry/resources", "virtual:aba31bbb11f352656bb06a18a252660f4bb612220beede941fd61e3860cbc3ec13e2b560b07e6715d42a9e9a90cbb75a739ab2599cf71560590fddb65e906afb#npm:2.12.1"],\
+          ["@opentelemetry/sdk-trace", "virtual:eb3afc44071b4e1cf9ecbb20a50896e1238bc0f75229321759a9c0485f2b5417e94f89046d86b307e4a3ae541b5313e8496cd0b91861164fbd6442eaaa45e023#npm:2.12.1"],\
+          ["@opentelemetry/sdk-trace-base", "virtual:aba31bbb11f352656bb06a18a252660f4bb612220beede941fd61e3860cbc3ec13e2b560b07e6715d42a9e9a90cbb75a739ab2599cf71560590fddb65e906afb#npm:2.12.1"],\
           ["@opentelemetry/semantic-conventions", "npm:1.45.0"],\
           ["@types/opentelemetry__api", null]\
         ],\
@@ -538,14 +540,14 @@ const RAW_RUNTIME_STATE =
         ],\
         "linkType": "SOFT"\
       }],\
-      ["virtual:fbdaa901e34397027c0bca12fee96d7f0c3f55f942d51e23b921ac6e409f42ecc48cc800636284262fed3227ccd8559e81823d198c1d326af4e2bfe553ac3318#npm:2.12.1", {\
-        "packageLocation": "./.yarn/__virtual__/@opentelemetry-sdk-trace-node-virtual-1eb588ebf3/5/.yarn/berry/cache/@opentelemetry-sdk-trace-node-npm-2.12.1-ce0535eba2-10c0.zip/node_modules/@opentelemetry/sdk-trace-node/",\
+      ["virtual:aba31bbb11f352656bb06a18a252660f4bb612220beede941fd61e3860cbc3ec13e2b560b07e6715d42a9e9a90cbb75a739ab2599cf71560590fddb65e906afb#npm:2.12.1", {\
+        "packageLocation": "./.yarn/__virtual__/@opentelemetry-sdk-trace-node-virtual-339a273a36/5/.yarn/berry/cache/@opentelemetry-sdk-trace-node-npm-2.12.1-ce0535eba2-10c0.zip/node_modules/@opentelemetry/sdk-trace-node/",\
         "packageDependencies": [\
-          ["@opentelemetry/sdk-trace-node", "virtual:fbdaa901e34397027c0bca12fee96d7f0c3f55f942d51e23b921ac6e409f42ecc48cc800636284262fed3227ccd8559e81823d198c1d326af4e2bfe553ac3318#npm:2.12.1"],\
           ["@opentelemetry/api", "npm:1.9.1"],\
-          ["@opentelemetry/context-async-hooks", "virtual:1eb588ebf319d210cc6d356d08a743a0c45ea3b686aadb2f2b7bfd57c5f693069dbe8f3f8190a412732a3f72335e4f3c40af191bd6cec9409cfb8da12c312eab#npm:2.12.1"],\
-          ["@opentelemetry/core", "virtual:fbdaa901e34397027c0bca12fee96d7f0c3f55f942d51e23b921ac6e409f42ecc48cc800636284262fed3227ccd8559e81823d198c1d326af4e2bfe553ac3318#npm:2.12.1"],\
-          ["@opentelemetry/sdk-trace-base", "virtual:fbdaa901e34397027c0bca12fee96d7f0c3f55f942d51e23b921ac6e409f42ecc48cc800636284262fed3227ccd8559e81823d198c1d326af4e2bfe553ac3318#npm:2.12.1"],\
+          ["@opentelemetry/context-async-hooks", "virtual:339a273a36c000e313a5802bfd7cd6a7a8be307d509fe07656cd84b302a72c0f5c647184c27eb31e07958cf14ab7c619c9d66cab41e78bc7aa8c461b44d6519a#npm:2.12.1"],\
+          ["@opentelemetry/core", "virtual:aba31bbb11f352656bb06a18a252660f4bb612220beede941fd61e3860cbc3ec13e2b560b07e6715d42a9e9a90cbb75a739ab2599cf71560590fddb65e906afb#npm:2.12.1"],\
+          ["@opentelemetry/sdk-trace-base", "virtual:aba31bbb11f352656bb06a18a252660f4bb612220beede941fd61e3860cbc3ec13e2b560b07e6715d42a9e9a90cbb75a739ab2599cf71560590fddb65e906afb#npm:2.12.1"],\
+          ["@opentelemetry/sdk-trace-node", "virtual:aba31bbb11f352656bb06a18a252660f4bb612220beede941fd61e3860cbc3ec13e2b560b07e6715d42a9e9a90cbb75a739ab2599cf71560590fddb65e906afb#npm:2.12.1"],\
           ["@types/opentelemetry__api", null]\
         ],\
         "packagePeers": [\
@@ -604,8 +606,8 @@ const RAW_RUNTIME_STATE =
       ["npm:1.1.1", {\
         "packageLocation": "../../../../.yarn/berry/cache/@protobufjs-fetch-npm-1.1.1-b98d5396a8-10c0.zip/node_modules/@protobufjs/fetch/",\
         "packageDependencies": [\
-          ["@protobufjs/fetch", "npm:1.1.1"],\
-          ["@protobufjs/aspromise", "npm:1.1.2"]\
+          ["@protobufjs/aspromise", "npm:1.1.2"],\
+          ["@protobufjs/fetch", "npm:1.1.1"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -647,29 +649,29 @@ const RAW_RUNTIME_STATE =
       }]\
     ]],\
     ["@pulumi/pulumi", [\
-      ["npm:3.277.0", {\
-        "packageLocation": "../../../../.yarn/berry/cache/@pulumi-pulumi-npm-3.277.0-b3ed30e445-10c0.zip/node_modules/@pulumi/pulumi/",\
+      ["npm:3.280.0", {\
+        "packageLocation": "../../../../.yarn/berry/cache/@pulumi-pulumi-npm-3.280.0-7f3cde8666-10c0.zip/node_modules/@pulumi/pulumi/",\
         "packageDependencies": [\
-          ["@pulumi/pulumi", "npm:3.277.0"]\
+          ["@pulumi/pulumi", "npm:3.280.0"]\
         ],\
         "linkType": "SOFT"\
       }],\
-      ["virtual:e3ea5596057613f291e16aefd182df0dffbcd648afc59958478e10ea0ea51a3f83e06f13f67e87917b0e48034bc768eb4bbff7fe0fb77981a25950767a2254e6#npm:3.277.0", {\
-        "packageLocation": "./.yarn/__virtual__/@pulumi-pulumi-virtual-fbdaa901e3/5/.yarn/berry/cache/@pulumi-pulumi-npm-3.277.0-b3ed30e445-10c0.zip/node_modules/@pulumi/pulumi/",\
+      ["virtual:e3ea5596057613f291e16aefd182df0dffbcd648afc59958478e10ea0ea51a3f83e06f13f67e87917b0e48034bc768eb4bbff7fe0fb77981a25950767a2254e6#npm:3.280.0", {\
+        "packageLocation": "./.yarn/__virtual__/@pulumi-pulumi-virtual-aba31bbb11/5/.yarn/berry/cache/@pulumi-pulumi-npm-3.280.0-7f3cde8666-10c0.zip/node_modules/@pulumi/pulumi/",\
         "packageDependencies": [\
-          ["@pulumi/pulumi", "virtual:e3ea5596057613f291e16aefd182df0dffbcd648afc59958478e10ea0ea51a3f83e06f13f67e87917b0e48034bc768eb4bbff7fe0fb77981a25950767a2254e6#npm:3.277.0"],\
           ["@grpc/grpc-js", "npm:1.14.7"],\
           ["@logdna/tail-file", "npm:2.2.0"],\
           ["@opentelemetry/api", "npm:1.9.1"],\
-          ["@opentelemetry/core", "virtual:fbdaa901e34397027c0bca12fee96d7f0c3f55f942d51e23b921ac6e409f42ecc48cc800636284262fed3227ccd8559e81823d198c1d326af4e2bfe553ac3318#npm:2.12.1"],\
-          ["@opentelemetry/exporter-trace-otlp-grpc", "virtual:fbdaa901e34397027c0bca12fee96d7f0c3f55f942d51e23b921ac6e409f42ecc48cc800636284262fed3227ccd8559e81823d198c1d326af4e2bfe553ac3318#npm:0.220.0"],\
-          ["@opentelemetry/exporter-zipkin", "virtual:fbdaa901e34397027c0bca12fee96d7f0c3f55f942d51e23b921ac6e409f42ecc48cc800636284262fed3227ccd8559e81823d198c1d326af4e2bfe553ac3318#npm:2.12.1"],\
-          ["@opentelemetry/instrumentation", "virtual:fbdaa901e34397027c0bca12fee96d7f0c3f55f942d51e23b921ac6e409f42ecc48cc800636284262fed3227ccd8559e81823d198c1d326af4e2bfe553ac3318#npm:0.220.0"],\
-          ["@opentelemetry/instrumentation-grpc", "virtual:fbdaa901e34397027c0bca12fee96d7f0c3f55f942d51e23b921ac6e409f42ecc48cc800636284262fed3227ccd8559e81823d198c1d326af4e2bfe553ac3318#npm:0.220.0"],\
-          ["@opentelemetry/resources", "virtual:fbdaa901e34397027c0bca12fee96d7f0c3f55f942d51e23b921ac6e409f42ecc48cc800636284262fed3227ccd8559e81823d198c1d326af4e2bfe553ac3318#npm:2.12.1"],\
-          ["@opentelemetry/sdk-trace-base", "virtual:fbdaa901e34397027c0bca12fee96d7f0c3f55f942d51e23b921ac6e409f42ecc48cc800636284262fed3227ccd8559e81823d198c1d326af4e2bfe553ac3318#npm:2.12.1"],\
-          ["@opentelemetry/sdk-trace-node", "virtual:fbdaa901e34397027c0bca12fee96d7f0c3f55f942d51e23b921ac6e409f42ecc48cc800636284262fed3227ccd8559e81823d198c1d326af4e2bfe553ac3318#npm:2.12.1"],\
+          ["@opentelemetry/core", "virtual:aba31bbb11f352656bb06a18a252660f4bb612220beede941fd61e3860cbc3ec13e2b560b07e6715d42a9e9a90cbb75a739ab2599cf71560590fddb65e906afb#npm:2.12.1"],\
+          ["@opentelemetry/exporter-trace-otlp-grpc", "virtual:aba31bbb11f352656bb06a18a252660f4bb612220beede941fd61e3860cbc3ec13e2b560b07e6715d42a9e9a90cbb75a739ab2599cf71560590fddb65e906afb#npm:0.220.0"],\
+          ["@opentelemetry/exporter-zipkin", "virtual:aba31bbb11f352656bb06a18a252660f4bb612220beede941fd61e3860cbc3ec13e2b560b07e6715d42a9e9a90cbb75a739ab2599cf71560590fddb65e906afb#npm:2.12.1"],\
+          ["@opentelemetry/instrumentation", "virtual:aba31bbb11f352656bb06a18a252660f4bb612220beede941fd61e3860cbc3ec13e2b560b07e6715d42a9e9a90cbb75a739ab2599cf71560590fddb65e906afb#npm:0.220.0"],\
+          ["@opentelemetry/instrumentation-grpc", "virtual:aba31bbb11f352656bb06a18a252660f4bb612220beede941fd61e3860cbc3ec13e2b560b07e6715d42a9e9a90cbb75a739ab2599cf71560590fddb65e906afb#npm:0.220.0"],\
+          ["@opentelemetry/resources", "virtual:aba31bbb11f352656bb06a18a252660f4bb612220beede941fd61e3860cbc3ec13e2b560b07e6715d42a9e9a90cbb75a739ab2599cf71560590fddb65e906afb#npm:2.12.1"],\
+          ["@opentelemetry/sdk-trace-base", "virtual:aba31bbb11f352656bb06a18a252660f4bb612220beede941fd61e3860cbc3ec13e2b560b07e6715d42a9e9a90cbb75a739ab2599cf71560590fddb65e906afb#npm:2.12.1"],\
+          ["@opentelemetry/sdk-trace-node", "virtual:aba31bbb11f352656bb06a18a252660f4bb612220beede941fd61e3860cbc3ec13e2b560b07e6715d42a9e9a90cbb75a739ab2599cf71560590fddb65e906afb#npm:2.12.1"],\
           ["@opentelemetry/semantic-conventions", "npm:1.45.0"],\
+          ["@pulumi/pulumi", "virtual:e3ea5596057613f291e16aefd182df0dffbcd648afc59958478e10ea0ea51a3f83e06f13f67e87917b0e48034bc768eb4bbff7fe0fb77981a25950767a2254e6#npm:3.280.0"],\
           ["@types/google-protobuf", "npm:3.15.12"],\
           ["@types/semver", "npm:7.8.0"],\
           ["@types/ts-node", null],\
@@ -677,7 +679,7 @@ const RAW_RUNTIME_STATE =
           ["execa", "npm:5.1.1"],\
           ["google-protobuf", "npm:3.21.4"],\
           ["ini", "npm:2.0.0"],\
-          ["js-yaml", "npm:4.3.2"],\
+          ["js-yaml", "npm:4.3.3"],\
           ["minimist", "npm:1.2.8"],\
           ["normalize-package-data", "npm:6.0.2"],\
           ["require-from-string", "npm:2.0.2"],\
@@ -714,10 +716,10 @@ const RAW_RUNTIME_STATE =
         ],\
         "linkType": "HARD"\
       }],\
-      ["npm:26.6.6", {\
-        "packageLocation": "../../../../.yarn/berry/cache/@types-node-npm-26.6.6-a217a0974b-10c0.zip/node_modules/@types/node/",\
+      ["npm:26.6.11", {\
+        "packageLocation": "../../../../.yarn/berry/cache/@types-node-npm-26.6.11-4388d1c6bb-10c0.zip/node_modules/@types/node/",\
         "packageDependencies": [\
-          ["@types/node", "npm:26.6.6"],\
+          ["@types/node", "npm:26.6.11"],\
           ["undici-types", "npm:8.9.0"]\
         ],\
         "linkType": "HARD"\
@@ -810,10 +812,10 @@ const RAW_RUNTIME_STATE =
       }]\
     ]],\
     ["cross-spawn", [\
-      ["npm:7.0.6", {\
-        "packageLocation": "../../../../.yarn/berry/cache/cross-spawn-npm-7.0.6-264bddf921-10c0.zip/node_modules/cross-spawn/",\
+      ["npm:7.1.2", {\
+        "packageLocation": "../../../../.yarn/berry/cache/cross-spawn-npm-7.1.2-245e411f90-10c0.zip/node_modules/cross-spawn/",\
         "packageDependencies": [\
-          ["cross-spawn", "npm:7.0.6"],\
+          ["cross-spawn", "npm:7.1.2"],\
           ["path-key", "npm:3.1.1"],\
           ["shebang-command", "npm:2.0.0"],\
           ["which", "npm:2.0.2"]\
@@ -832,8 +834,8 @@ const RAW_RUNTIME_STATE =
       ["virtual:096af9b870a5e180ddb16cfa36c1dc97bc1ba878bc559221fe9184d27f738627139de407e4cc683ebeeaa875d8a403a7f02b4597de5cf2cca18231f15c7f74c8#npm:4.4.3", {\
         "packageLocation": "./.yarn/__virtual__/debug-virtual-8c370a824c/5/.yarn/berry/cache/debug-npm-4.4.3-0105c6123a-10c0.zip/node_modules/debug/",\
         "packageDependencies": [\
-          ["debug", "virtual:096af9b870a5e180ddb16cfa36c1dc97bc1ba878bc559221fe9184d27f738627139de407e4cc683ebeeaa875d8a403a7f02b4597de5cf2cca18231f15c7f74c8#npm:4.4.3"],\
           ["@types/supports-color", null],\
+          ["debug", "virtual:096af9b870a5e180ddb16cfa36c1dc97bc1ba878bc559221fe9184d27f738627139de407e4cc683ebeeaa875d8a403a7f02b4597de5cf2cca18231f15c7f74c8#npm:4.4.3"],\
           ["ms", "npm:2.1.3"],\
           ["supports-color", null]\
         ],\
@@ -875,8 +877,8 @@ const RAW_RUNTIME_STATE =
       ["npm:5.1.1", {\
         "packageLocation": "../../../../.yarn/berry/cache/execa-npm-5.1.1-191347acf5-10c0.zip/node_modules/execa/",\
         "packageDependencies": [\
+          ["cross-spawn", "npm:7.1.2"],\
           ["execa", "npm:5.1.1"],\
-          ["cross-spawn", "npm:7.0.6"],\
           ["get-stream", "npm:6.0.1"],\
           ["human-signals", "npm:2.1.0"],\
           ["is-stream", "npm:2.0.1"],\
@@ -936,12 +938,12 @@ const RAW_RUNTIME_STATE =
       }]\
     ]],\
     ["import-in-the-middle", [\
-      ["npm:3.6.0", {\
-        "packageLocation": "../../../../.yarn/berry/cache/import-in-the-middle-npm-3.6.0-d975c021d7-10c0.zip/node_modules/import-in-the-middle/",\
+      ["npm:3.7.1", {\
+        "packageLocation": "../../../../.yarn/berry/cache/import-in-the-middle-npm-3.7.1-c17b119000-10c0.zip/node_modules/import-in-the-middle/",\
         "packageDependencies": [\
-          ["import-in-the-middle", "npm:3.6.0"],\
           ["cjs-module-lexer", "npm:2.3.0"],\
           ["es-module-lexer", "npm:3.0.5"],\
+          ["import-in-the-middle", "npm:3.7.1"],\
           ["module-details-from-path", "npm:1.0.4"]\
         ],\
         "linkType": "HARD"\
@@ -984,11 +986,11 @@ const RAW_RUNTIME_STATE =
       }]\
     ]],\
     ["js-yaml", [\
-      ["npm:4.3.2", {\
-        "packageLocation": "../../../../.yarn/berry/cache/js-yaml-npm-4.3.2-d3b0efff68-10c0.zip/node_modules/js-yaml/",\
+      ["npm:4.3.3", {\
+        "packageLocation": "../../../../.yarn/berry/cache/js-yaml-npm-4.3.3-5e3c0c8d01-10c0.zip/node_modules/js-yaml/",\
         "packageDependencies": [\
-          ["js-yaml", "npm:4.3.2"],\
-          ["argparse", "npm:2.0.1"]\
+          ["argparse", "npm:2.0.1"],\
+          ["js-yaml", "npm:4.3.3"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -1069,8 +1071,8 @@ const RAW_RUNTIME_STATE =
       ["npm:6.0.2", {\
         "packageLocation": "../../../../.yarn/berry/cache/normalize-package-data-npm-6.0.2-dc1f732439-10c0.zip/node_modules/normalize-package-data/",\
         "packageDependencies": [\
-          ["normalize-package-data", "npm:6.0.2"],\
           ["hosted-git-info", "npm:7.0.2"],\
+          ["normalize-package-data", "npm:6.0.2"],\
           ["semver", "npm:7.8.6"],\
           ["validate-npm-package-license", "npm:3.0.4"]\
         ],\
@@ -1091,8 +1093,8 @@ const RAW_RUNTIME_STATE =
       ["npm:5.1.2", {\
         "packageLocation": "../../../../.yarn/berry/cache/onetime-npm-5.1.2-3ed148fa42-10c0.zip/node_modules/onetime/",\
         "packageDependencies": [\
-          ["onetime", "npm:5.1.2"],\
-          ["mimic-fn", "npm:2.1.0"]\
+          ["mimic-fn", "npm:2.1.0"],\
+          ["onetime", "npm:5.1.2"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -1108,9 +1110,8 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["protobufjs", [\
       ["npm:7.6.6", {\
-        "packageLocation": "./.yarn/unplugged/protobufjs-npm-7.6.6-a7cfb0c5d5/node_modules/protobufjs/",\
+        "packageLocation": "../../../../.yarn/berry/cache/protobufjs-npm-7.6.6-a7cfb0c5d5-10c0.zip/node_modules/protobufjs/",\
         "packageDependencies": [\
-          ["protobufjs", "npm:7.6.6"],\
           ["@protobufjs/aspromise", "npm:1.1.2"],\
           ["@protobufjs/base64", "npm:1.1.2"],\
           ["@protobufjs/codegen", "npm:2.0.5"],\
@@ -1120,8 +1121,9 @@ const RAW_RUNTIME_STATE =
           ["@protobufjs/path", "npm:1.1.2"],\
           ["@protobufjs/pool", "npm:1.1.0"],\
           ["@protobufjs/utf8", "npm:1.1.2"],\
-          ["@types/node", "npm:26.6.6"],\
-          ["long", "npm:5.3.2"]\
+          ["@types/node", "npm:26.6.11"],\
+          ["long", "npm:5.3.2"],\
+          ["protobufjs", "npm:7.6.6"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -1148,9 +1150,9 @@ const RAW_RUNTIME_STATE =
       ["npm:8.0.1", {\
         "packageLocation": "../../../../.yarn/berry/cache/require-in-the-middle-npm-8.0.1-096af9b870-10c0.zip/node_modules/require-in-the-middle/",\
         "packageDependencies": [\
-          ["require-in-the-middle", "npm:8.0.1"],\
           ["debug", "virtual:096af9b870a5e180ddb16cfa36c1dc97bc1ba878bc559221fe9184d27f738627139de407e4cc683ebeeaa875d8a403a7f02b4597de5cf2cca18231f15c7f74c8#npm:4.4.3"],\
-          ["module-details-from-path", "npm:1.0.4"]\
+          ["module-details-from-path", "npm:1.0.4"],\
+          ["require-in-the-middle", "npm:8.0.1"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -1205,9 +1207,9 @@ const RAW_RUNTIME_STATE =
       ["npm:0.5.21", {\
         "packageLocation": "../../../../.yarn/berry/cache/source-map-support-npm-0.5.21-09ca99e250-10c0.zip/node_modules/source-map-support/",\
         "packageDependencies": [\
-          ["source-map-support", "npm:0.5.21"],\
           ["buffer-from", "npm:1.1.2"],\
-          ["source-map", "npm:0.6.1"]\
+          ["source-map", "npm:0.6.1"],\
+          ["source-map-support", "npm:0.5.21"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -1236,8 +1238,8 @@ const RAW_RUNTIME_STATE =
       ["npm:3.0.1", {\
         "packageLocation": "../../../../.yarn/berry/cache/spdx-expression-parse-npm-3.0.1-b718cbb35a-10c0.zip/node_modules/spdx-expression-parse/",\
         "packageDependencies": [\
-          ["spdx-expression-parse", "npm:3.0.1"],\
           ["spdx-exceptions", "npm:2.5.0"],\
+          ["spdx-expression-parse", "npm:3.0.1"],\
           ["spdx-license-ids", "npm:3.0.24"]\
         ],\
         "linkType": "HARD"\
@@ -1256,9 +1258,9 @@ const RAW_RUNTIME_STATE =
       ["npm:4.2.3", {\
         "packageLocation": "../../../../.yarn/berry/cache/string-width-npm-4.2.3-2c27177bae-10c0.zip/node_modules/string-width/",\
         "packageDependencies": [\
-          ["string-width", "npm:4.2.3"],\
           ["emoji-regex", "npm:8.0.0"],\
           ["is-fullwidth-code-point", "npm:3.0.0"],\
+          ["string-width", "npm:4.2.3"],\
           ["strip-ansi", "npm:6.0.1"]\
         ],\
         "linkType": "HARD"\
@@ -1268,8 +1270,8 @@ const RAW_RUNTIME_STATE =
       ["npm:6.0.1", {\
         "packageLocation": "../../../../.yarn/berry/cache/strip-ansi-npm-6.0.1-caddc7cb40-10c0.zip/node_modules/strip-ansi/",\
         "packageDependencies": [\
-          ["strip-ansi", "npm:6.0.1"],\
-          ["ansi-regex", "npm:5.0.1"]\
+          ["ansi-regex", "npm:5.0.1"],\
+          ["strip-ansi", "npm:6.0.1"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -1321,9 +1323,9 @@ const RAW_RUNTIME_STATE =
       ["npm:3.0.4", {\
         "packageLocation": "../../../../.yarn/berry/cache/validate-npm-package-license-npm-3.0.4-7af8adc7a8-10c0.zip/node_modules/validate-npm-package-license/",\
         "packageDependencies": [\
-          ["validate-npm-package-license", "npm:3.0.4"],\
           ["spdx-correct", "npm:3.2.0"],\
-          ["spdx-expression-parse", "npm:3.0.1"]\
+          ["spdx-expression-parse", "npm:3.0.1"],\
+          ["validate-npm-package-license", "npm:3.0.4"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -1332,8 +1334,8 @@ const RAW_RUNTIME_STATE =
       ["npm:2.0.2", {\
         "packageLocation": "../../../../.yarn/berry/cache/which-npm-2.0.2-320ddf72f7-10c0.zip/node_modules/which/",\
         "packageDependencies": [\
-          ["which", "npm:2.0.2"],\
-          ["isexe", "npm:2.0.0"]\
+          ["isexe", "npm:2.0.0"],\
+          ["which", "npm:2.0.2"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -1342,10 +1344,10 @@ const RAW_RUNTIME_STATE =
       ["npm:7.0.0", {\
         "packageLocation": "../../../../.yarn/berry/cache/wrap-ansi-npm-7.0.0-ad6e1a0554-10c0.zip/node_modules/wrap-ansi/",\
         "packageDependencies": [\
-          ["wrap-ansi", "npm:7.0.0"],\
           ["ansi-styles", "npm:4.3.0"],\
           ["string-width", "npm:4.2.3"],\
-          ["strip-ansi", "npm:6.0.1"]\
+          ["strip-ansi", "npm:6.0.1"],\
+          ["wrap-ansi", "npm:7.0.0"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -1363,13 +1365,13 @@ const RAW_RUNTIME_STATE =
       ["npm:17.7.3", {\
         "packageLocation": "../../../../.yarn/berry/cache/yargs-npm-17.7.3-01dd9c59ec-10c0.zip/node_modules/yargs/",\
         "packageDependencies": [\
-          ["yargs", "npm:17.7.3"],\
           ["cliui", "npm:8.0.1"],\
           ["escalade", "npm:3.2.0"],\
           ["get-caller-file", "npm:2.0.5"],\
           ["require-directory", "npm:2.1.1"],\
           ["string-width", "npm:4.2.3"],\
           ["y18n", "npm:5.0.8"],\
+          ["yargs", "npm:17.7.3"],\
           ["yargs-parser", "npm:21.1.1"]\
         ],\
         "linkType": "HARD"\
@@ -1592,16 +1594,16 @@ function convertToBigIntStats(stats) {
     if (Object.hasOwn(stats, key)) {
       const element = stats[key];
       if (typeof element === `number`) {
-        bigintStats[key] = BigInt(element);
+        bigintStats[key] = BigInt(Math.floor(element));
       } else if (nodeUtils__namespace.types.isDate(element)) {
         bigintStats[key] = new Date(element);
       }
     }
   }
-  bigintStats.atimeNs = bigintStats.atimeMs * BigInt(1e6);
-  bigintStats.mtimeNs = bigintStats.mtimeMs * BigInt(1e6);
-  bigintStats.ctimeNs = bigintStats.ctimeMs * BigInt(1e6);
-  bigintStats.birthtimeNs = bigintStats.birthtimeMs * BigInt(1e6);
+  bigintStats.atimeNs = bigintStats.atimeMs * BigInt(1e6) + BigInt(Math.floor(stats.atimeMs % 1 * 1e3)) * BigInt(1e3);
+  bigintStats.mtimeNs = bigintStats.mtimeMs * BigInt(1e6) + BigInt(Math.floor(stats.mtimeMs % 1 * 1e3)) * BigInt(1e3);
+  bigintStats.ctimeNs = bigintStats.ctimeMs * BigInt(1e6) + BigInt(Math.floor(stats.ctimeMs % 1 * 1e3)) * BigInt(1e3);
+  bigintStats.birthtimeNs = bigintStats.birthtimeMs * BigInt(1e6) + BigInt(Math.floor(stats.birthtimeMs % 1 * 1e3)) * BigInt(1e3);
   return bigintStats;
 }
 function areStatsEqual(a, b) {
@@ -1796,7 +1798,7 @@ async function copyImpl(prelayout, postlayout, destinationFs, destination, sourc
 async function maybeLStat(baseFs, p) {
   try {
     return await baseFs.lstatPromise(p);
-  } catch (e) {
+  } catch {
     return null;
   }
 }
@@ -2055,7 +2057,7 @@ class CustomStatWatcher extends events.EventEmitter {
   stat() {
     try {
       return this.fakeFs.statSync(this.path, { bigint: this.bigint });
-    } catch (error) {
+    } catch {
       const statInstance = this.bigint ? new BigIntStatsEntry() : new StatEntry();
       return clearStats(statInstance);
     }
@@ -2381,7 +2383,7 @@ class FakeFS {
     let current = Buffer.alloc(0);
     try {
       current = await this.readFilePromise(p);
-    } catch (error) {
+    } catch {
     }
     if (Buffer.compare(current, content) === 0)
       return;
@@ -2391,7 +2393,7 @@ class FakeFS {
     let current = ``;
     try {
       current = await this.readFilePromise(p, `utf8`);
-    } catch (error) {
+    } catch {
     }
     const normalizedContent = automaticNewlines ? normalizeLineEndings(current, content) : content;
     if (current === normalizedContent)
@@ -2409,7 +2411,7 @@ class FakeFS {
     let current = Buffer.alloc(0);
     try {
       current = this.readFileSync(p);
-    } catch (error) {
+    } catch {
     }
     if (Buffer.compare(current, content) === 0)
       return;
@@ -2419,7 +2421,7 @@ class FakeFS {
     let current = ``;
     try {
       current = this.readFileSync(p, `utf8`);
-    } catch (error) {
+    } catch {
     }
     const normalizedContent = automaticNewlines ? normalizeLineEndings(current, content) : content;
     if (current === normalizedContent)
@@ -2459,13 +2461,13 @@ class FakeFS {
       let pid;
       try {
         [pid] = await this.readJsonPromise(lockPath);
-      } catch (error) {
+      } catch {
         return Date.now() - startTime < 500;
       }
       try {
         process.kill(pid, 0);
         return true;
-      } catch (error) {
+      } catch {
         return false;
       }
     };
@@ -2478,7 +2480,7 @@ class FakeFS {
             try {
               await this.unlinkPromise(lockPath);
               continue;
-            } catch (error2) {
+            } catch {
             }
           }
           if (Date.now() - startTime < 60 * 1e3) {
@@ -2498,7 +2500,7 @@ class FakeFS {
       try {
         await this.closePromise(fd);
         await this.unlinkPromise(lockPath);
-      } catch (error) {
+      } catch {
       }
     }
   }
@@ -2794,7 +2796,7 @@ class ProxiedFS extends FakeFS {
   watch(p, a, b) {
     return this.baseFs.watch(
       this.mapToBase(p),
-      // @ts-expect-error
+      // @ts-expect-error - reason TBS
       a,
       b
     );
@@ -2802,7 +2804,7 @@ class ProxiedFS extends FakeFS {
   watchFile(p, a, b) {
     return this.baseFs.watchFile(
       this.mapToBase(p),
-      // @ts-expect-error
+      // @ts-expect-error - reason TBS
       a,
       b
     );
@@ -3222,7 +3224,7 @@ class NodeFS extends BasePortableFakeFS {
   watch(p, a, b) {
     return this.realFs.watch(
       npath.fromPortablePath(p),
-      // @ts-expect-error
+      // @ts-expect-error - reason TBS
       a,
       b
     );
@@ -3230,7 +3232,7 @@ class NodeFS extends BasePortableFakeFS {
   watchFile(p, a, b) {
     return this.realFs.watchFile(
       npath.fromPortablePath(p),
-      // @ts-expect-error
+      // @ts-expect-error - reason TBS
       a,
       b
     );
@@ -3648,7 +3650,7 @@ class MountFS extends BasePortableFakeFS {
       let content;
       try {
         content = await sourceFs.readFilePromise(sourceP2);
-      } catch (error) {
+      } catch {
         throw Object.assign(new Error(`EINVAL: invalid argument, copyfile '${sourceP2}' -> '${destP2}'`), { code: `EINVAL` });
       }
       await destFs.writeFilePromise(destP2, content);
@@ -3680,7 +3682,7 @@ class MountFS extends BasePortableFakeFS {
       let content;
       try {
         content = sourceFs.readFileSync(sourceP2);
-      } catch (error) {
+      } catch {
         throw Object.assign(new Error(`EINVAL: invalid argument, copyfile '${sourceP2}' -> '${destP2}'`), { code: `EINVAL` });
       }
       destFs.writeFileSync(destP2, content);
@@ -3925,14 +3927,14 @@ class MountFS extends BasePortableFakeFS {
     return this.makeCallSync(p, () => {
       return this.baseFs.watch(
         p,
-        // @ts-expect-error
+        // @ts-expect-error - reason TBS
         a,
         b
       );
     }, (mountFs, { subPath }) => {
       return mountFs.watch(
         subPath,
-        // @ts-expect-error
+        // @ts-expect-error - reason TBS
         a,
         b
       );
@@ -3942,7 +3944,7 @@ class MountFS extends BasePortableFakeFS {
     return this.makeCallSync(p, () => {
       return this.baseFs.watchFile(
         p,
-        // @ts-expect-error
+        // @ts-expect-error - reason TBS
         a,
         b
       );
@@ -3993,7 +3995,7 @@ class MountFS extends BasePortableFakeFS {
         if (this.notMount.has(filePath))
           continue;
         try {
-          if (this.typeCheck !== null && (this.baseFs.lstatSync(filePath).mode & fs.constants.S_IFMT) !== this.typeCheck) {
+          if (this.typeCheck !== null && (this.baseFs.statSync(filePath).mode & fs.constants.S_IFMT) !== this.typeCheck) {
             this.notMount.add(filePath);
             continue;
           }
@@ -4279,28 +4281,40 @@ class FileHandle {
   sync() {
     throw new Error(`Method not implemented.`);
   }
-  async read(bufferOrOptions, offset, length, position) {
+  async read(bufferOrOptions, offsetOrOptions, length, position) {
     try {
       this[kRef](this.read);
       let buffer;
-      if (!Buffer.isBuffer(bufferOrOptions)) {
-        bufferOrOptions ??= {};
-        buffer = bufferOrOptions.buffer ?? Buffer.alloc(16384);
-        offset = bufferOrOptions.offset || 0;
-        length = bufferOrOptions.length ?? buffer.byteLength;
-        position = bufferOrOptions.position ?? null;
+      let offset;
+      if (!ArrayBuffer.isView(bufferOrOptions)) {
+        buffer = bufferOrOptions?.buffer ?? Buffer.alloc(16384);
+        offset = bufferOrOptions?.offset ?? 0;
+        length = bufferOrOptions?.length ?? buffer.byteLength - offset;
+        position = bufferOrOptions?.position ?? null;
+      } else if (typeof offsetOrOptions === `object` && offsetOrOptions !== null) {
+        buffer = bufferOrOptions;
+        offset = offsetOrOptions?.offset ?? 0;
+        length = offsetOrOptions?.length ?? buffer.byteLength - offset;
+        position = offsetOrOptions?.position ?? null;
       } else {
         buffer = bufferOrOptions;
+        offset = offsetOrOptions ?? 0;
+        length ??= 0;
       }
-      offset ??= 0;
-      length ??= 0;
       if (length === 0) {
         return {
           bytesRead: length,
           buffer
         };
       }
-      const bytesRead = await this[kBaseFs].readPromise(this.fd, buffer, offset, length, position);
+      const bytesRead = await this[kBaseFs].readPromise(
+        this.fd,
+        // FIXME: FakeFS should support ArrayBufferViews directly
+        Buffer.isBuffer(buffer) ? buffer : Buffer.from(buffer.buffer, buffer.byteOffset, buffer.byteLength),
+        offset,
+        length,
+        position
+      );
       return {
         bytesRead,
         buffer
@@ -4595,7 +4609,7 @@ function patchFs(patchedFs, fakeFs) {
     setupFn(patchedFs, `existsSync`, (p) => {
       try {
         return fakeFs.existsSync(p);
-      } catch (error) {
+      } catch {
         return false;
       }
     });
@@ -5534,14 +5548,16 @@ class ZipOpenFS extends MountFS {
       return new ZipFS(p, {
         baseFs,
         readOnly: readOnlyArchives,
-        stats: baseFs.statSync(p)
+        stats: baseFs.statSync(p),
+        customZipImplementation: opts.customZipImplementation
       });
     };
     const factoryPromise = async (baseFs, p) => {
       const zipOptions = {
         baseFs,
         readOnly: readOnlyArchives,
-        stats: await baseFs.statPromise(p)
+        stats: await baseFs.statPromise(p),
+        customZipImplementation: opts.customZipImplementation
       };
       return () => {
         return new ZipFS(p, zipOptions);
@@ -5556,6 +5572,236 @@ class ZipOpenFS extends MountFS {
   }
 }
 
+class LibzipError extends Error {
+  code;
+  constructor(message, code) {
+    super(message);
+    this.name = `Libzip Error`;
+    this.code = code;
+  }
+}
+class LibZipImpl {
+  libzip;
+  lzSource;
+  zip;
+  listings;
+  symlinkCount;
+  filesShouldBeCached = true;
+  constructor(opts) {
+    const buffer = `buffer` in opts ? opts.buffer : opts.baseFs.readFileSync(opts.path);
+    this.libzip = getInstance();
+    const errPtr = this.libzip.malloc(4);
+    try {
+      let flags = 0;
+      if (opts.readOnly)
+        flags |= this.libzip.ZIP_RDONLY;
+      const lzSource = this.allocateUnattachedSource(buffer);
+      try {
+        this.zip = this.libzip.openFromSource(lzSource, flags, errPtr);
+        this.lzSource = lzSource;
+      } catch (error) {
+        this.libzip.source.free(lzSource);
+        throw error;
+      }
+      if (this.zip === 0) {
+        const error = this.libzip.struct.errorS();
+        this.libzip.error.initWithCode(error, this.libzip.getValue(errPtr, `i32`));
+        throw this.makeLibzipError(error);
+      }
+    } finally {
+      this.libzip.free(errPtr);
+    }
+    const entryCount = this.libzip.getNumEntries(this.zip, 0);
+    const listings = new Array(entryCount);
+    for (let t = 0; t < entryCount; ++t)
+      listings[t] = this.libzip.getName(this.zip, t, 0);
+    this.listings = listings;
+    this.symlinkCount = this.libzip.ext.countSymlinks(this.zip);
+    if (this.symlinkCount === -1) {
+      throw this.makeLibzipError(this.libzip.getError(this.zip));
+    }
+  }
+  getSymlinkCount() {
+    return this.symlinkCount;
+  }
+  getListings() {
+    return this.listings;
+  }
+  stat(entry) {
+    const stat = this.libzip.struct.statS();
+    const rc = this.libzip.statIndex(this.zip, entry, 0, 0, stat);
+    if (rc === -1)
+      throw this.makeLibzipError(this.libzip.getError(this.zip));
+    const size = this.libzip.struct.statSize(stat) >>> 0;
+    const mtime = this.libzip.struct.statMtime(stat) >>> 0;
+    const crc = this.libzip.struct.statCrc(stat) >>> 0;
+    return { size, mtime, crc };
+  }
+  makeLibzipError(error) {
+    const errorCode = this.libzip.struct.errorCodeZip(error);
+    const strerror = this.libzip.error.strerror(error);
+    const libzipError = new LibzipError(strerror, this.libzip.errors[errorCode]);
+    if (errorCode === this.libzip.errors.ZIP_ER_CHANGED)
+      throw new Error(`Assertion failed: Unexpected libzip error: ${libzipError.message}`);
+    return libzipError;
+  }
+  setFileSource(target, compression, buffer) {
+    const lzSource = this.allocateSource(buffer);
+    try {
+      const newIndex = this.libzip.file.add(this.zip, target, lzSource, this.libzip.ZIP_FL_OVERWRITE);
+      if (newIndex === -1)
+        throw this.makeLibzipError(this.libzip.getError(this.zip));
+      if (compression !== null) {
+        const rc = this.libzip.file.setCompression(this.zip, newIndex, 0, compression[0], compression[1]);
+        if (rc === -1) {
+          throw this.makeLibzipError(this.libzip.getError(this.zip));
+        }
+      }
+      return newIndex;
+    } catch (error) {
+      this.libzip.source.free(lzSource);
+      throw error;
+    }
+  }
+  setMtime(entry, mtime) {
+    const rc = this.libzip.file.setMtime(this.zip, entry, 0, mtime, 0);
+    if (rc === -1) {
+      throw this.makeLibzipError(this.libzip.getError(this.zip));
+    }
+  }
+  getExternalAttributes(index) {
+    const attrs = this.libzip.file.getExternalAttributes(this.zip, index, 0, 0, this.libzip.uint08S, this.libzip.uint32S);
+    if (attrs === -1)
+      throw this.makeLibzipError(this.libzip.getError(this.zip));
+    const opsys = this.libzip.getValue(this.libzip.uint08S, `i8`) >>> 0;
+    const attributes = this.libzip.getValue(this.libzip.uint32S, `i32`) >>> 0;
+    return [opsys, attributes];
+  }
+  setExternalAttributes(index, opsys, attributes) {
+    const rc = this.libzip.file.setExternalAttributes(this.zip, index, 0, 0, opsys, attributes);
+    if (rc === -1) {
+      throw this.makeLibzipError(this.libzip.getError(this.zip));
+    }
+  }
+  locate(name) {
+    return this.libzip.name.locate(this.zip, name, 0);
+  }
+  getFileSource(index) {
+    const stat = this.libzip.struct.statS();
+    const rc = this.libzip.statIndex(this.zip, index, 0, 0, stat);
+    if (rc === -1)
+      throw this.makeLibzipError(this.libzip.getError(this.zip));
+    const size = this.libzip.struct.statCompSize(stat);
+    const compressionMethod = this.libzip.struct.statCompMethod(stat);
+    const buffer = this.libzip.malloc(size);
+    try {
+      const file = this.libzip.fopenIndex(this.zip, index, 0, this.libzip.ZIP_FL_COMPRESSED);
+      if (file === 0)
+        throw this.makeLibzipError(this.libzip.getError(this.zip));
+      try {
+        const rc2 = this.libzip.fread(file, buffer, size, 0);
+        if (rc2 === -1)
+          throw this.makeLibzipError(this.libzip.file.getError(file));
+        else if (rc2 < size)
+          throw new Error(`Incomplete read`);
+        else if (rc2 > size)
+          throw new Error(`Overread`);
+        const memory = this.libzip.HEAPU8.subarray(buffer, buffer + size);
+        const data = Buffer.from(memory);
+        return { data, compressionMethod };
+      } finally {
+        this.libzip.fclose(file);
+      }
+    } finally {
+      this.libzip.free(buffer);
+    }
+  }
+  deleteEntry(index) {
+    const rc = this.libzip.delete(this.zip, index);
+    if (rc === -1) {
+      throw this.makeLibzipError(this.libzip.getError(this.zip));
+    }
+  }
+  addDirectory(path) {
+    const index = this.libzip.dir.add(this.zip, path);
+    if (index === -1)
+      throw this.makeLibzipError(this.libzip.getError(this.zip));
+    return index;
+  }
+  getBufferAndClose() {
+    try {
+      this.libzip.source.keep(this.lzSource);
+      if (this.libzip.close(this.zip) === -1)
+        throw this.makeLibzipError(this.libzip.getError(this.zip));
+      if (this.libzip.source.open(this.lzSource) === -1)
+        throw this.makeLibzipError(this.libzip.source.error(this.lzSource));
+      if (this.libzip.source.seek(this.lzSource, 0, 0, this.libzip.SEEK_END) === -1)
+        throw this.makeLibzipError(this.libzip.source.error(this.lzSource));
+      const size = this.libzip.source.tell(this.lzSource);
+      if (size === -1)
+        throw this.makeLibzipError(this.libzip.source.error(this.lzSource));
+      if (this.libzip.source.seek(this.lzSource, 0, 0, this.libzip.SEEK_SET) === -1)
+        throw this.makeLibzipError(this.libzip.source.error(this.lzSource));
+      const buffer = this.libzip.malloc(size);
+      if (!buffer)
+        throw new Error(`Couldn't allocate enough memory`);
+      try {
+        const rc = this.libzip.source.read(this.lzSource, buffer, size);
+        if (rc === -1)
+          throw this.makeLibzipError(this.libzip.source.error(this.lzSource));
+        else if (rc < size)
+          throw new Error(`Incomplete read`);
+        else if (rc > size)
+          throw new Error(`Overread`);
+        let result = Buffer.from(this.libzip.HEAPU8.subarray(buffer, buffer + size));
+        if (process.env.YARN_IS_TEST_ENV && process.env.YARN_ZIP_DATA_EPILOGUE)
+          result = Buffer.concat([result, Buffer.from(process.env.YARN_ZIP_DATA_EPILOGUE)]);
+        return result;
+      } finally {
+        this.libzip.free(buffer);
+      }
+    } finally {
+      this.libzip.source.close(this.lzSource);
+      this.libzip.source.free(this.lzSource);
+    }
+  }
+  allocateBuffer(content) {
+    if (!Buffer.isBuffer(content))
+      content = Buffer.from(content);
+    const buffer = this.libzip.malloc(content.byteLength);
+    if (!buffer)
+      throw new Error(`Couldn't allocate enough memory`);
+    const heap = new Uint8Array(this.libzip.HEAPU8.buffer, buffer, content.byteLength);
+    heap.set(content);
+    return { buffer, byteLength: content.byteLength };
+  }
+  allocateUnattachedSource(content) {
+    const error = this.libzip.struct.errorS();
+    const { buffer, byteLength } = this.allocateBuffer(content);
+    const source = this.libzip.source.fromUnattachedBuffer(buffer, byteLength, 0, 1, error);
+    if (source === 0) {
+      this.libzip.free(error);
+      throw this.makeLibzipError(error);
+    }
+    return source;
+  }
+  allocateSource(content) {
+    const { buffer, byteLength } = this.allocateBuffer(content);
+    const source = this.libzip.source.fromBuffer(this.zip, buffer, byteLength, 0, 1);
+    if (source === 0) {
+      this.libzip.free(buffer);
+      throw this.makeLibzipError(this.libzip.getError(this.zip));
+    }
+    return source;
+  }
+  discard() {
+    this.libzip.discard(this.zip);
+  }
+}
+
+const ZIP_UNIX = 3;
+const STORE = 0;
+const DEFLATE = 8;
 const DEFAULT_COMPRESSION_LEVEL = `mixed`;
 function toUnixTimestamp(time) {
   if (typeof time === `string` && String(+time) === time)
@@ -5597,22 +5843,12 @@ function makeEmptyArchive() {
     0
   ]);
 }
-class LibzipError extends Error {
-  code;
-  constructor(message, code) {
-    super(message);
-    this.name = `Libzip Error`;
-    this.code = code;
-  }
-}
 class ZipFS extends BasePortableFakeFS {
-  libzip;
   baseFs;
   path;
   stats;
-  zip;
-  lzSource;
   level;
+  zipImpl;
   listings = /* @__PURE__ */ new Map();
   entries = /* @__PURE__ */ new Map();
   /**
@@ -5628,9 +5864,11 @@ class ZipFS extends BasePortableFakeFS {
   readOnly = false;
   constructor(source, opts = {}) {
     super();
+    if (opts.readOnly)
+      this.readOnly = true;
     const pathOptions = opts;
     this.level = typeof pathOptions.level !== `undefined` ? pathOptions.level : DEFAULT_COMPRESSION_LEVEL;
-    source ??= makeEmptyArchive();
+    const ZipImplCls = opts.customZipImplementation ?? LibZipImpl;
     if (typeof source === `string`) {
       const { baseFs = new NodeFS() } = pathOptions;
       this.baseFs = baseFs;
@@ -5656,36 +5894,19 @@ class ZipFS extends BasePortableFakeFS {
         this.stats = makeDefaultStats();
       }
     }
-    this.libzip = getInstance();
-    const errPtr = this.libzip.malloc(4);
-    try {
-      let flags = 0;
-      if (opts.readOnly) {
-        flags |= this.libzip.ZIP_RDONLY;
-        this.readOnly = true;
+    if (typeof source === `string`) {
+      if (opts.create) {
+        this.zipImpl = new ZipImplCls({ buffer: makeEmptyArchive(), readOnly: this.readOnly });
+      } else {
+        this.zipImpl = new ZipImplCls({ path: source, baseFs: this.baseFs, readOnly: this.readOnly, size: this.stats.size });
       }
-      if (typeof source === `string`)
-        source = pathOptions.create ? makeEmptyArchive() : this.baseFs.readFileSync(source);
-      const lzSource = this.allocateUnattachedSource(source);
-      try {
-        this.zip = this.libzip.openFromSource(lzSource, flags, errPtr);
-        this.lzSource = lzSource;
-      } catch (error) {
-        this.libzip.source.free(lzSource);
-        throw error;
-      }
-      if (this.zip === 0) {
-        const error = this.libzip.struct.errorS();
-        this.libzip.error.initWithCode(error, this.libzip.getValue(errPtr, `i32`));
-        throw this.makeLibzipError(error);
-      }
-    } finally {
-      this.libzip.free(errPtr);
+    } else {
+      this.zipImpl = new ZipImplCls({ buffer: source ?? makeEmptyArchive(), readOnly: this.readOnly });
     }
     this.listings.set(PortablePath.root, /* @__PURE__ */ new Set());
-    const entryCount = this.libzip.getNumEntries(this.zip, 0);
-    for (let t = 0; t < entryCount; ++t) {
-      const raw = this.libzip.getName(this.zip, t, 0);
+    const listings = this.zipImpl.getListings();
+    for (let t = 0; t < listings.length; t++) {
+      const raw = listings[t];
       if (ppath.isAbsolute(raw))
         continue;
       const p = ppath.resolve(PortablePath.root, raw);
@@ -5694,18 +5915,8 @@ class ZipFS extends BasePortableFakeFS {
         this.registerListing(p);
       }
     }
-    this.symlinkCount = this.libzip.ext.countSymlinks(this.zip);
-    if (this.symlinkCount === -1)
-      throw this.makeLibzipError(this.libzip.getError(this.zip));
+    this.symlinkCount = this.zipImpl.getSymlinkCount();
     this.ready = true;
-  }
-  makeLibzipError(error) {
-    const errorCode = this.libzip.struct.errorCodeZip(error);
-    const strerror = this.libzip.error.strerror(error);
-    const libzipError = new LibzipError(strerror, this.libzip.errors[errorCode]);
-    if (errorCode === this.libzip.errors.ZIP_ER_CHANGED)
-      throw new Error(`Assertion failed: Unexpected libzip error: ${libzipError.message}`);
-    return libzipError;
   }
   getExtractHint(hints) {
     for (const fileName of this.entries.keys()) {
@@ -5736,45 +5947,14 @@ class ZipFS extends BasePortableFakeFS {
       return makeEmptyArchive();
     }
     try {
-      this.libzip.source.keep(this.lzSource);
-      if (this.libzip.close(this.zip) === -1)
-        throw this.makeLibzipError(this.libzip.getError(this.zip));
-      if (this.libzip.source.open(this.lzSource) === -1)
-        throw this.makeLibzipError(this.libzip.source.error(this.lzSource));
-      if (this.libzip.source.seek(this.lzSource, 0, 0, this.libzip.SEEK_END) === -1)
-        throw this.makeLibzipError(this.libzip.source.error(this.lzSource));
-      const size = this.libzip.source.tell(this.lzSource);
-      if (size === -1)
-        throw this.makeLibzipError(this.libzip.source.error(this.lzSource));
-      if (this.libzip.source.seek(this.lzSource, 0, 0, this.libzip.SEEK_SET) === -1)
-        throw this.makeLibzipError(this.libzip.source.error(this.lzSource));
-      const buffer = this.libzip.malloc(size);
-      if (!buffer)
-        throw new Error(`Couldn't allocate enough memory`);
-      try {
-        const rc = this.libzip.source.read(this.lzSource, buffer, size);
-        if (rc === -1)
-          throw this.makeLibzipError(this.libzip.source.error(this.lzSource));
-        else if (rc < size)
-          throw new Error(`Incomplete read`);
-        else if (rc > size)
-          throw new Error(`Overread`);
-        let result = Buffer.from(this.libzip.HEAPU8.subarray(buffer, buffer + size));
-        if (process.env.YARN_IS_TEST_ENV && process.env.YARN_ZIP_DATA_EPILOGUE)
-          result = Buffer.concat([result, Buffer.from(process.env.YARN_ZIP_DATA_EPILOGUE)]);
-        return result;
-      } finally {
-        this.libzip.free(buffer);
-      }
+      return this.zipImpl.getBufferAndClose();
     } finally {
-      this.libzip.source.close(this.lzSource);
-      this.libzip.source.free(this.lzSource);
       this.ready = false;
     }
   }
   discardAndClose() {
     this.prepareClose();
-    this.libzip.discard(this.zip);
+    this.zipImpl.discard();
     this.ready = false;
   }
   saveAndClose() {
@@ -5956,7 +6136,7 @@ class ZipFS extends BasePortableFakeFS {
     let resolvedP;
     try {
       resolvedP = this.resolveFilename(`stat '${p}'`, p, void 0, false);
-    } catch (error) {
+    } catch {
       return false;
     }
     if (resolvedP === void 0)
@@ -6028,16 +6208,14 @@ class ZipFS extends BasePortableFakeFS {
   statImpl(reason, p, opts = {}) {
     const entry = this.entries.get(p);
     if (typeof entry !== `undefined`) {
-      const stat = this.libzip.struct.statS();
-      const rc = this.libzip.statIndex(this.zip, entry, 0, 0, stat);
-      if (rc === -1)
-        throw this.makeLibzipError(this.libzip.getError(this.zip));
+      const stat = this.zipImpl.stat(entry);
+      const crc = stat.crc;
+      const size = stat.size;
+      const mtimeMs = stat.mtime * 1e3;
       const uid = this.stats.uid;
       const gid = this.stats.gid;
-      const size = this.libzip.struct.statSize(stat) >>> 0;
       const blksize = 512;
-      const blocks = Math.ceil(size / blksize);
-      const mtimeMs = (this.libzip.struct.statMtime(stat) >>> 0) * 1e3;
+      const blocks = Math.ceil(stat.size / blksize);
       const atimeMs = mtimeMs;
       const birthtimeMs = mtimeMs;
       const ctimeMs = mtimeMs;
@@ -6048,7 +6226,6 @@ class ZipFS extends BasePortableFakeFS {
       const type = this.listings.has(p) ? fs.constants.S_IFDIR : this.isSymbolicLink(entry) ? fs.constants.S_IFLNK : fs.constants.S_IFREG;
       const defaultMode = type === fs.constants.S_IFDIR ? 493 : 420;
       const mode = type | this.getUnixMode(entry, defaultMode) & 511;
-      const crc = this.libzip.struct.statCrc(stat);
       const statInstance = Object.assign(new StatEntry(), { uid, gid, size, blksize, blocks, atime, birthtime, ctime, mtime, atimeMs, birthtimeMs, ctimeMs, mtimeMs, mode, crc });
       return opts.bigint === true ? convertToBigIntStats(statInstance) : statInstance;
     }
@@ -6074,13 +6251,10 @@ class ZipFS extends BasePortableFakeFS {
     throw new Error(`Unreachable`);
   }
   getUnixMode(index, defaultMode) {
-    const rc = this.libzip.file.getExternalAttributes(this.zip, index, 0, 0, this.libzip.uint08S, this.libzip.uint32S);
-    if (rc === -1)
-      throw this.makeLibzipError(this.libzip.getError(this.zip));
-    const opsys = this.libzip.getValue(this.libzip.uint08S, `i8`) >>> 0;
-    if (opsys !== this.libzip.ZIP_OPSYS_UNIX)
+    const [opsys, attributes] = this.zipImpl.getExternalAttributes(index);
+    if (opsys !== ZIP_UNIX)
       return defaultMode;
-    return this.libzip.getValue(this.libzip.uint32S, `i32`) >>> 16;
+    return attributes >>> 16;
   }
   registerListing(p) {
     const existingListing = this.listings.get(p);
@@ -6115,10 +6289,7 @@ class ZipFS extends BasePortableFakeFS {
   }
   deleteEntry(p, index) {
     this.unregisterEntry(p);
-    const rc = this.libzip.delete(this.zip, index);
-    if (rc === -1) {
-      throw this.makeLibzipError(this.libzip.getError(this.zip));
-    }
+    this.zipImpl.deleteEntry(index);
   }
   resolveFilename(reason, p, resolveLastComponent = true, throwIfNoEntry = true) {
     if (!this.ready)
@@ -6151,7 +6322,7 @@ class ZipFS extends BasePortableFakeFS {
       resolvedP = ppath.resolve(parentP, ppath.basename(resolvedP));
       if (!resolveLastComponent || this.symlinkCount === 0)
         break;
-      const index = this.libzip.name.locate(this.zip, resolvedP.slice(1), 0);
+      const index = this.zipImpl.locate(resolvedP.slice(1));
       if (index === -1)
         break;
       if (this.isSymbolicLink(index)) {
@@ -6163,118 +6334,57 @@ class ZipFS extends BasePortableFakeFS {
     }
     return resolvedP;
   }
-  allocateBuffer(content) {
-    if (!Buffer.isBuffer(content))
-      content = Buffer.from(content);
-    const buffer = this.libzip.malloc(content.byteLength);
-    if (!buffer)
-      throw new Error(`Couldn't allocate enough memory`);
-    const heap = new Uint8Array(this.libzip.HEAPU8.buffer, buffer, content.byteLength);
-    heap.set(content);
-    return { buffer, byteLength: content.byteLength };
-  }
-  allocateUnattachedSource(content) {
-    const error = this.libzip.struct.errorS();
-    const { buffer, byteLength } = this.allocateBuffer(content);
-    const source = this.libzip.source.fromUnattachedBuffer(buffer, byteLength, 0, 1, error);
-    if (source === 0) {
-      this.libzip.free(error);
-      throw this.makeLibzipError(error);
-    }
-    return source;
-  }
-  allocateSource(content) {
-    const { buffer, byteLength } = this.allocateBuffer(content);
-    const source = this.libzip.source.fromBuffer(this.zip, buffer, byteLength, 0, 1);
-    if (source === 0) {
-      this.libzip.free(buffer);
-      throw this.makeLibzipError(this.libzip.getError(this.zip));
-    }
-    return source;
-  }
   setFileSource(p, content) {
     const buffer = Buffer.isBuffer(content) ? content : Buffer.from(content);
     const target = ppath.relative(PortablePath.root, p);
-    const lzSource = this.allocateSource(content);
-    try {
-      const newIndex = this.libzip.file.add(this.zip, target, lzSource, this.libzip.ZIP_FL_OVERWRITE);
-      if (newIndex === -1)
-        throw this.makeLibzipError(this.libzip.getError(this.zip));
-      if (this.level !== `mixed`) {
-        const method = this.level === 0 ? this.libzip.ZIP_CM_STORE : this.libzip.ZIP_CM_DEFLATE;
-        const rc = this.libzip.file.setCompression(this.zip, newIndex, 0, method, this.level);
-        if (rc === -1) {
-          throw this.makeLibzipError(this.libzip.getError(this.zip));
-        }
-      }
-      this.fileSources.set(newIndex, buffer);
-      return newIndex;
-    } catch (error) {
-      this.libzip.source.free(lzSource);
-      throw error;
+    let compression = null;
+    if (this.level !== `mixed`) {
+      const method = this.level === 0 ? STORE : DEFLATE;
+      compression = [method, this.level];
     }
+    const newIndex = this.zipImpl.setFileSource(target, compression, buffer);
+    this.fileSources.set(newIndex, buffer);
+    return newIndex;
   }
   isSymbolicLink(index) {
     if (this.symlinkCount === 0)
       return false;
-    const attrs = this.libzip.file.getExternalAttributes(this.zip, index, 0, 0, this.libzip.uint08S, this.libzip.uint32S);
-    if (attrs === -1)
-      throw this.makeLibzipError(this.libzip.getError(this.zip));
-    const opsys = this.libzip.getValue(this.libzip.uint08S, `i8`) >>> 0;
-    if (opsys !== this.libzip.ZIP_OPSYS_UNIX)
+    const [opsys, attrs] = this.zipImpl.getExternalAttributes(index);
+    if (opsys !== ZIP_UNIX)
       return false;
-    const attributes = this.libzip.getValue(this.libzip.uint32S, `i32`) >>> 16;
+    const attributes = attrs >>> 16;
     return (attributes & fs.constants.S_IFMT) === fs.constants.S_IFLNK;
   }
   getFileSource(index, opts = { asyncDecompress: false }) {
     const cachedFileSource = this.fileSources.get(index);
     if (typeof cachedFileSource !== `undefined`)
       return cachedFileSource;
-    const stat = this.libzip.struct.statS();
-    const rc = this.libzip.statIndex(this.zip, index, 0, 0, stat);
-    if (rc === -1)
-      throw this.makeLibzipError(this.libzip.getError(this.zip));
-    const size = this.libzip.struct.statCompSize(stat);
-    const compressionMethod = this.libzip.struct.statCompMethod(stat);
-    const buffer = this.libzip.malloc(size);
-    try {
-      const file = this.libzip.fopenIndex(this.zip, index, 0, this.libzip.ZIP_FL_COMPRESSED);
-      if (file === 0)
-        throw this.makeLibzipError(this.libzip.getError(this.zip));
-      try {
-        const rc2 = this.libzip.fread(file, buffer, size, 0);
-        if (rc2 === -1)
-          throw this.makeLibzipError(this.libzip.file.getError(file));
-        else if (rc2 < size)
-          throw new Error(`Incomplete read`);
-        else if (rc2 > size)
-          throw new Error(`Overread`);
-        const memory = this.libzip.HEAPU8.subarray(buffer, buffer + size);
-        const data = Buffer.from(memory);
-        if (compressionMethod === 0) {
-          this.fileSources.set(index, data);
-          return data;
-        } else if (opts.asyncDecompress) {
-          return new Promise((resolve, reject) => {
-            zlib__default.default.inflateRaw(data, (error, result) => {
-              if (error) {
-                reject(error);
-              } else {
+    const { data, compressionMethod } = this.zipImpl.getFileSource(index);
+    if (compressionMethod === STORE) {
+      if (this.zipImpl.filesShouldBeCached)
+        this.fileSources.set(index, data);
+      return data;
+    } else if (compressionMethod === DEFLATE) {
+      if (opts.asyncDecompress) {
+        return new Promise((resolve, reject) => {
+          zlib__default.default.inflateRaw(data, (error, result) => {
+            if (error) {
+              reject(error);
+            } else {
+              if (this.zipImpl.filesShouldBeCached)
                 this.fileSources.set(index, result);
-                resolve(result);
-              }
-            });
+              resolve(result);
+            }
           });
-        } else {
-          const decompressedData = zlib__default.default.inflateRawSync(data);
+        });
+      } else {
+        const decompressedData = zlib__default.default.inflateRawSync(data);
+        if (this.zipImpl.filesShouldBeCached)
           this.fileSources.set(index, decompressedData);
-          return decompressedData;
-        }
-      } finally {
-        this.libzip.fclose(file);
+        return decompressedData;
       }
-    } finally {
-      this.libzip.free(buffer);
+    } else {
+      throw new Error(`Unsupported compression method: ${compressionMethod}`);
     }
   }
   async fchmodPromise(fd, mask) {
@@ -6296,10 +6406,7 @@ class ZipFS extends BasePortableFakeFS {
       throw new Error(`Assertion failed: The entry should have been registered (${resolvedP})`);
     const oldMod = this.getUnixMode(entry, fs.constants.S_IFREG | 0);
     const newMod = oldMod & ~511 | mask;
-    const rc = this.libzip.file.setExternalAttributes(this.zip, entry, 0, 0, this.libzip.ZIP_OPSYS_UNIX, newMod << 16);
-    if (rc === -1) {
-      throw this.makeLibzipError(this.libzip.getError(this.zip));
-    }
+    this.zipImpl.setExternalAttributes(entry, ZIP_UNIX, newMod << 16);
   }
   async fchownPromise(fd, uid, gid) {
     return this.chownPromise(this.fdToPath(fd, `fchown`), uid, gid);
@@ -6473,10 +6580,7 @@ class ZipFS extends BasePortableFakeFS {
     const entry = this.entries.get(resolvedP);
     if (entry === void 0)
       throw new Error(`Unreachable`);
-    const rc = this.libzip.file.setMtime(this.zip, entry, 0, toUnixTimestamp(mtime), 0);
-    if (rc === -1) {
-      throw this.makeLibzipError(this.libzip.getError(this.zip));
-    }
+    this.zipImpl.setMtime(entry, toUnixTimestamp(mtime));
   }
   async mkdirPromise(p, opts) {
     return this.mkdirSync(p, opts);
@@ -6536,9 +6640,7 @@ class ZipFS extends BasePortableFakeFS {
     this.deleteEntry(p, index);
   }
   hydrateDirectory(resolvedP) {
-    const index = this.libzip.dir.add(this.zip, ppath.relative(PortablePath.root, resolvedP));
-    if (index === -1)
-      throw this.makeLibzipError(this.libzip.getError(this.zip));
+    const index = this.zipImpl.addDirectory(ppath.relative(PortablePath.root, resolvedP));
     this.registerListing(resolvedP);
     this.registerEntry(resolvedP, index);
     return index;
@@ -6562,9 +6664,7 @@ class ZipFS extends BasePortableFakeFS {
       throw EEXIST(`symlink '${target}' -> '${p}'`);
     const index = this.setFileSource(resolvedP, target);
     this.registerEntry(resolvedP, index);
-    const rc = this.libzip.file.setExternalAttributes(this.zip, index, 0, 0, this.libzip.ZIP_OPSYS_UNIX, (fs.constants.S_IFLNK | 511) << 16);
-    if (rc === -1)
-      throw this.makeLibzipError(this.libzip.getError(this.zip));
+    this.zipImpl.setExternalAttributes(index, ZIP_UNIX, (fs.constants.S_IFLNK | 511) << 16);
     this.symlinkCount += 1;
   }
   async readFilePromise(p, encoding) {
@@ -6609,7 +6709,8 @@ class ZipFS extends BasePortableFakeFS {
         const entries = Array.from(directoryListing, (name) => {
           return Object.assign(this.statImpl(`lstat`, ppath.join(p, name)), {
             name,
-            path: PortablePath.dot
+            path: PortablePath.dot,
+            parentPath: PortablePath.dot
           });
         });
         for (const entry of entries) {
@@ -6620,7 +6721,8 @@ class ZipFS extends BasePortableFakeFS {
           for (const child of subListing) {
             entries.push(Object.assign(this.statImpl(`lstat`, ppath.join(p, subPath, child)), {
               name: child,
-              path: subPath
+              path: subPath,
+              parentPath: subPath
             }));
           }
         }
@@ -6641,7 +6743,8 @@ class ZipFS extends BasePortableFakeFS {
       return Array.from(directoryListing, (name) => {
         return Object.assign(this.statImpl(`lstat`, ppath.join(p, name)), {
           name,
-          path: void 0
+          path: void 0,
+          parentPath: void 0
         });
       });
     } else {
@@ -6719,10 +6822,13 @@ class ZipFS extends BasePortableFakeFS {
       } };
     const interval = setInterval(() => {
     }, 24 * 60 * 60 * 1e3);
-    return { on: () => {
-    }, close: () => {
-      clearInterval(interval);
-    } };
+    return {
+      on: () => {
+      },
+      close: () => {
+        clearInterval(interval);
+      }
+    };
   }
   watchFile(p, a, b) {
     const resolvedP = ppath.resolve(PortablePath.root, p);
@@ -6731,6 +6837,201 @@ class ZipFS extends BasePortableFakeFS {
   unwatchFile(p, cb) {
     const resolvedP = ppath.resolve(PortablePath.root, p);
     return unwatchFile(this, resolvedP, cb);
+  }
+}
+
+const SIGNATURE = {
+  CENTRAL_DIRECTORY: 33639248,
+  END_OF_CENTRAL_DIRECTORY: 101010256
+};
+const noCommentCDSize = 22;
+class JsZipImpl {
+  fd;
+  baseFs;
+  entries;
+  filesShouldBeCached = false;
+  constructor(opts) {
+    if (`buffer` in opts)
+      throw new Error(`Buffer based zip archives are not supported`);
+    if (!opts.readOnly)
+      throw new Error(`Writable zip archives are not supported`);
+    this.baseFs = opts.baseFs;
+    this.fd = this.baseFs.openSync(opts.path, `r`);
+    try {
+      this.entries = JsZipImpl.readZipSync(this.fd, this.baseFs, opts.size);
+    } catch (error) {
+      this.baseFs.closeSync(this.fd);
+      this.fd = `closed`;
+      throw error;
+    }
+  }
+  static readZipSync(fd, baseFs, fileSize) {
+    if (fileSize < noCommentCDSize)
+      throw new Error(`Invalid ZIP file: EOCD not found`);
+    let eocdOffset = -1;
+    let eocdBuffer = Buffer.alloc(noCommentCDSize);
+    baseFs.readSync(
+      fd,
+      eocdBuffer,
+      0,
+      noCommentCDSize,
+      fileSize - noCommentCDSize
+    );
+    if (eocdBuffer.readUInt32LE(0) === SIGNATURE.END_OF_CENTRAL_DIRECTORY) {
+      eocdOffset = 0;
+    } else {
+      const bufferSize = Math.min(65557, fileSize);
+      eocdBuffer = Buffer.alloc(bufferSize);
+      baseFs.readSync(
+        fd,
+        eocdBuffer,
+        0,
+        bufferSize,
+        Math.max(0, fileSize - bufferSize)
+      );
+      for (let i = eocdBuffer.length - 4; i >= 0; i--) {
+        if (eocdBuffer.readUInt32LE(i) === SIGNATURE.END_OF_CENTRAL_DIRECTORY) {
+          eocdOffset = i;
+          break;
+        }
+      }
+      if (eocdOffset === -1) {
+        throw new Error(`Not a zip archive`);
+      }
+    }
+    const totalEntries = eocdBuffer.readUInt16LE(eocdOffset + 10);
+    const centralDirSize = eocdBuffer.readUInt32LE(eocdOffset + 12);
+    const centralDirOffset = eocdBuffer.readUInt32LE(eocdOffset + 16);
+    const commentLength = eocdBuffer.readUInt16LE(eocdOffset + 20);
+    if (eocdOffset + commentLength + noCommentCDSize > eocdBuffer.length)
+      throw new Error(`Zip archive inconsistent`);
+    if (totalEntries == 65535 || centralDirSize == 4294967295 || centralDirOffset == 4294967295)
+      throw new Error(`Zip 64 is not supported`);
+    if (centralDirSize > fileSize)
+      throw new Error(`Zip archive inconsistent`);
+    if (totalEntries > centralDirSize / 46)
+      throw new Error(`Zip archive inconsistent`);
+    const cdBuffer = Buffer.alloc(centralDirSize);
+    if (baseFs.readSync(fd, cdBuffer, 0, cdBuffer.length, centralDirOffset) !== cdBuffer.length)
+      throw new Error(`Zip archive inconsistent`);
+    const entries = [];
+    let offset = 0;
+    let index = 0;
+    let sumCompressedSize = 0;
+    while (index < totalEntries) {
+      if (offset + 46 > cdBuffer.length)
+        throw new Error(`Zip archive inconsistent`);
+      if (cdBuffer.readUInt32LE(offset) !== SIGNATURE.CENTRAL_DIRECTORY)
+        throw new Error(`Zip archive inconsistent`);
+      const versionMadeBy = cdBuffer.readUInt16LE(offset + 4);
+      const os = versionMadeBy >>> 8;
+      const flags = cdBuffer.readUInt16LE(offset + 8);
+      if ((flags & 1) !== 0)
+        throw new Error(`Encrypted zip files are not supported`);
+      const compressionMethod = cdBuffer.readUInt16LE(offset + 10);
+      const crc = cdBuffer.readUInt32LE(offset + 16);
+      const nameLength = cdBuffer.readUInt16LE(offset + 28);
+      const extraLength = cdBuffer.readUInt16LE(offset + 30);
+      const commentLength2 = cdBuffer.readUInt16LE(offset + 32);
+      const localHeaderOffset = cdBuffer.readUInt32LE(offset + 42);
+      const name = cdBuffer.toString(`utf8`, offset + 46, offset + 46 + nameLength).replaceAll(`\0`, ` `);
+      if (name.includes(`\0`))
+        throw new Error(`Invalid ZIP file`);
+      const compressedSize = cdBuffer.readUInt32LE(offset + 20);
+      const externalAttributes = cdBuffer.readUInt32LE(offset + 38);
+      entries.push({
+        name,
+        os,
+        mtime: SAFE_TIME,
+        //we dont care,
+        crc,
+        compressionMethod,
+        isSymbolicLink: os === ZIP_UNIX && (externalAttributes >>> 16 & S_IFMT) === S_IFLNK,
+        size: cdBuffer.readUInt32LE(offset + 24),
+        compressedSize,
+        externalAttributes,
+        localHeaderOffset
+      });
+      sumCompressedSize += compressedSize;
+      index += 1;
+      offset += 46 + nameLength + extraLength + commentLength2;
+    }
+    if (sumCompressedSize > fileSize)
+      throw new Error(`Zip archive inconsistent`);
+    if (offset !== cdBuffer.length)
+      throw new Error(`Zip archive inconsistent`);
+    return entries;
+  }
+  getExternalAttributes(index) {
+    const entry = this.entries[index];
+    return [entry.os, entry.externalAttributes];
+  }
+  getListings() {
+    return this.entries.map((e) => e.name);
+  }
+  getSymlinkCount() {
+    let count = 0;
+    for (const entry of this.entries)
+      if (entry.isSymbolicLink)
+        count += 1;
+    return count;
+  }
+  stat(index) {
+    const entry = this.entries[index];
+    return {
+      crc: entry.crc,
+      mtime: entry.mtime,
+      size: entry.size
+    };
+  }
+  locate(name) {
+    for (let ind = 0; ind < this.entries.length; ind++)
+      if (this.entries[ind].name === name)
+        return ind;
+    return -1;
+  }
+  getFileSource(index) {
+    if (this.fd === `closed`)
+      throw new Error(`ZIP file is closed`);
+    const entry = this.entries[index];
+    const localHeaderBuf = Buffer.alloc(30);
+    this.baseFs.readSync(
+      this.fd,
+      localHeaderBuf,
+      0,
+      localHeaderBuf.length,
+      entry.localHeaderOffset
+    );
+    const nameLength = localHeaderBuf.readUInt16LE(26);
+    const extraLength = localHeaderBuf.readUInt16LE(28);
+    const buffer = Buffer.alloc(entry.compressedSize);
+    if (this.baseFs.readSync(this.fd, buffer, 0, entry.compressedSize, entry.localHeaderOffset + 30 + nameLength + extraLength) !== entry.compressedSize)
+      throw new Error(`Invalid ZIP file`);
+    return { data: buffer, compressionMethod: entry.compressionMethod };
+  }
+  discard() {
+    if (this.fd !== `closed`) {
+      this.baseFs.closeSync(this.fd);
+      this.fd = `closed`;
+    }
+  }
+  addDirectory(path) {
+    throw new Error(`Not implemented`);
+  }
+  deleteEntry(index) {
+    throw new Error(`Not implemented`);
+  }
+  setMtime(index, mtime) {
+    throw new Error(`Not implemented`);
+  }
+  getBufferAndClose() {
+    throw new Error(`Not implemented`);
+  }
+  setFileSource(target, compression, buffer) {
+    throw new Error(`Not implemented`);
+  }
+  setExternalAttributes(index, opsys, attributes) {
+    throw new Error(`Not implemented`);
   }
 }
 
@@ -6790,7 +7091,7 @@ function getPathForDisplay(p) {
   return npath.normalize(npath.fromPortablePath(p));
 }
 
-const [major, minor] = process.versions.node.split(`.`).map((value) => parseInt(value, 10));
+const [major, minor, patch] = process.versions.node.split(`.`).map((value) => parseInt(value, 10));
 const WATCH_MODE_MESSAGE_USES_ARRAYS = major > 19 || major === 19 && minor >= 2 || major === 18 && minor >= 13;
 
 function readPackageScope(checkPath) {
@@ -6825,9 +7126,9 @@ Instead change the require of ${basename} in ${parentPath} to a dynamic import()
   err.code = `ERR_REQUIRE_ESM`;
   return err;
 }
-function reportRequiredFilesToWatchMode(files) {
+function reportRequiredFilesToWatchMode(paths) {
   if (process.env.WATCH_REPORT_DEPENDENCIES && process.send) {
-    files = files.map((filename) => npath.fromPortablePath(VirtualFS.resolveVirtual(npath.toPortablePath(filename))));
+    const files = paths.map((filename) => npath.fromPortablePath(VirtualFS.resolveVirtual(filename)));
     if (WATCH_MODE_MESSAGE_USES_ARRAYS) {
       process.send({ "watch:require": files });
     } else {
@@ -6918,6 +7219,7 @@ function applyPatch(pnpapi, opts) {
       const optionNames = new Set(Object.keys(options));
       optionNames.delete(`paths`);
       optionNames.delete(`plugnplay`);
+      optionNames.delete(`conditions`);
       if (optionNames.size > 0) {
         throw makeError(
           ErrorCode.UNSUPPORTED,
@@ -6946,11 +7248,15 @@ function applyPatch(pnpapi, opts) {
       const issuerApi = apiPath !== null ? opts.manager.getApiEntry(apiPath, true).instance : null;
       try {
         if (issuerApi !== null) {
-          resolution = issuerApi.resolveRequest(request, path !== null ? `${path}/` : null);
+          resolution = issuerApi.resolveRequest(request, path !== null ? `${path}/` : null, {
+            conditions: options?.conditions
+          });
         } else {
           if (path === null)
             throw new Error(`Assertion failed: Expected the path to be set`);
-          resolution = originalModuleResolveFilename.call(require$$0.Module, request, module || makeFakeParent(path), isMain);
+          resolution = originalModuleResolveFilename.call(require$$0.Module, request, module || makeFakeParent(path), isMain, {
+            conditions: options?.conditions
+          });
         }
       } catch (error) {
         firstError = firstError || error;
@@ -6997,7 +7303,7 @@ Require stack:
         } else {
           resolution = originalFindPath.call(require$$0.Module, request, [path], isMain);
         }
-      } catch (error) {
+      } catch {
         continue;
       }
       if (resolution) {
@@ -7006,18 +7312,20 @@ Require stack:
     }
     return false;
   };
-  const originalExtensionJSFunction = require$$0.Module._extensions[`.js`];
-  require$$0.Module._extensions[`.js`] = function(module, filename) {
-    if (filename.endsWith(`.js`)) {
-      const pkg = readPackageScope(filename);
-      if (pkg && pkg.data?.type === `module`) {
-        const err = ERR_REQUIRE_ESM(filename, module.parent?.filename);
-        Error.captureStackTrace(err);
-        throw err;
+  if (!process.features.require_module) {
+    const originalExtensionJSFunction = require$$0.Module._extensions[`.js`];
+    require$$0.Module._extensions[`.js`] = function(module, filename) {
+      if (filename.endsWith(`.js`)) {
+        const pkg = readPackageScope(filename);
+        if (pkg && pkg.data?.type === `module`) {
+          const err = ERR_REQUIRE_ESM(filename, module.parent?.filename);
+          Error.captureStackTrace(err);
+          throw err;
+        }
       }
-    }
-    originalExtensionJSFunction.call(this, module, filename);
-  };
+      originalExtensionJSFunction.call(this, module, filename);
+    };
+  }
   const originalDlopen = process.dlopen;
   process.dlopen = function(...args) {
     const [module, filename, ...rest] = args;
@@ -7082,6 +7390,7 @@ function hydrateRuntimeState(data, { basePath }) {
     dependencyTreeRoots,
     enableTopLevelFallback,
     fallbackExclusionList,
+    pnpZipBackend: data.pnpZipBackend,
     fallbackPool,
     ignorePattern,
     packageLocatorsByLocations,
@@ -8078,7 +8387,7 @@ function makeApi(runtimeState, opts) {
     try {
       candidates.push(unqualifiedPath);
       stat = opts.fakeFs.statSync(unqualifiedPath);
-    } catch (error) {
+    } catch {
     }
     if (stat && !stat.isDirectory())
       return opts.fakeFs.realpathSync(unqualifiedPath);
@@ -8086,7 +8395,7 @@ function makeApi(runtimeState, opts) {
       let pkgJson;
       try {
         pkgJson = JSON.parse(opts.fakeFs.readFileSync(ppath.join(unqualifiedPath, Filename.manifest), `utf8`));
-      } catch (error) {
+      } catch {
       }
       let nextUnqualifiedPath;
       if (pkgJson && pkgJson.main)
@@ -8462,9 +8771,10 @@ Required by: ${issuerLocator.name}@${issuerLocator.reference} (via ${issuerForDi
     const candidates = [];
     const qualifiedPath = applyNodeExtensionResolution(unqualifiedPath, candidates, { extensions });
     if (qualifiedPath) {
+      reportRequiredFilesToWatchMode([qualifiedPath]);
       return ppath.normalize(qualifiedPath);
     } else {
-      reportRequiredFilesToWatchMode(candidates.map((candidate) => npath.fromPortablePath(candidate)));
+      reportRequiredFilesToWatchMode(candidates);
       const unqualifiedPathForDisplay = getPathForDisplay(unqualifiedPath);
       const containingPackage = findPackageLocator(unqualifiedPath);
       if (containingPackage) {
@@ -8738,8 +9048,10 @@ const localFs = { ...fs__default.default };
 const nodeFs = new NodeFS(localFs);
 const defaultRuntimeState = $$SETUP_STATE(hydrateRuntimeState);
 const defaultPnpapiResolution = __filename;
+const customZipImplementation = defaultRuntimeState.pnpZipBackend === `js` ? JsZipImpl : void 0;
 const defaultFsLayer = new VirtualFS({
   baseFs: new ZipOpenFS({
+    customZipImplementation,
     baseFs: nodeFs,
     maxOpenFiles: 80,
     readOnlyArchives: true

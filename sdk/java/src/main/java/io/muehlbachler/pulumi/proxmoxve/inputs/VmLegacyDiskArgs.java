@@ -66,7 +66,14 @@ public final class VmLegacyDiskArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * The identifier for the datastore to create
-     * the disk in (defaults to `local-lvm`).
+     * the disk in (defaults to `local-lvm`). Changing it moves the disk to the
+     * new datastore. A running VM keeps running while the disk is moved. The
+     * VM is shut down for the move, and started again, when other options of
+     * the same disk change in the same apply, when the disk has a pending
+     * change that waits for a reboot, or when Proxmox VE refuses to move the
+     * disk of a running VM (a disk with `aio = &#34;ioUring&#34;`, the default, to an
+     * LVM or CIFS datastore). With `rebootAfterUpdate = false` the apply
+     * fails in these cases instead.
      * 
      */
     @Import(name="datastoreId")
@@ -74,7 +81,14 @@ public final class VmLegacyDiskArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return The identifier for the datastore to create
-     * the disk in (defaults to `local-lvm`).
+     * the disk in (defaults to `local-lvm`). Changing it moves the disk to the
+     * new datastore. A running VM keeps running while the disk is moved. The
+     * VM is shut down for the move, and started again, when other options of
+     * the same disk change in the same apply, when the disk has a pending
+     * change that waits for a reboot, or when Proxmox VE refuses to move the
+     * disk of a running VM (a disk with `aio = &#34;ioUring&#34;`, the default, to an
+     * LVM or CIFS datastore). With `rebootAfterUpdate = false` the apply
+     * fails in these cases instead.
      * 
      */
     public Optional<Output<String>> datastoreId() {
@@ -429,7 +443,14 @@ public final class VmLegacyDiskArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param datastoreId The identifier for the datastore to create
-         * the disk in (defaults to `local-lvm`).
+         * the disk in (defaults to `local-lvm`). Changing it moves the disk to the
+         * new datastore. A running VM keeps running while the disk is moved. The
+         * VM is shut down for the move, and started again, when other options of
+         * the same disk change in the same apply, when the disk has a pending
+         * change that waits for a reboot, or when Proxmox VE refuses to move the
+         * disk of a running VM (a disk with `aio = &#34;ioUring&#34;`, the default, to an
+         * LVM or CIFS datastore). With `rebootAfterUpdate = false` the apply
+         * fails in these cases instead.
          * 
          * @return builder
          * 
@@ -441,7 +462,14 @@ public final class VmLegacyDiskArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param datastoreId The identifier for the datastore to create
-         * the disk in (defaults to `local-lvm`).
+         * the disk in (defaults to `local-lvm`). Changing it moves the disk to the
+         * new datastore. A running VM keeps running while the disk is moved. The
+         * VM is shut down for the move, and started again, when other options of
+         * the same disk change in the same apply, when the disk has a pending
+         * change that waits for a reboot, or when Proxmox VE refuses to move the
+         * disk of a running VM (a disk with `aio = &#34;ioUring&#34;`, the default, to an
+         * LVM or CIFS datastore). With `rebootAfterUpdate = false` the apply
+         * fails in these cases instead.
          * 
          * @return builder
          * 

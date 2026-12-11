@@ -110,8 +110,6 @@ jobs:
 
       - uses: pulumi/actions@0ce33695f880624d4f27bd6db25e680c7df4d551 # v7
 
-      - run: corepack enable && corepack prepare yarn@stable --activate
-        if: matrix.language == 'nodejs'
       - uses: gradle/actions/setup-gradle@9de80aa3c95575db3e2f0b073e31fbed0151b9b6 # v6.5.0
         if: matrix.language == 'java'
 

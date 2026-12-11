@@ -6,7 +6,7 @@
   license = "Apache-2.0"
   readme = "README.md"
   requires-python = ">=3.9"
-  version = "8.7.0a1795229927+581b1fed.dirty"
+  version = "8.8.0a1796979540+61e69d2d.dirty"
   [project.urls]
     Homepage = "https://github.com/muhlba91/pulumi-proxmoxve"
     Repository = "https://github.com/muhlba91/pulumi-proxmoxve"

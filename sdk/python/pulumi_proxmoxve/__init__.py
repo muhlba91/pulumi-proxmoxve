@@ -83,6 +83,8 @@ if typing.TYPE_CHECKING:
     ceph = __ceph
     import pulumi_proxmoxve.cloned as __cloned
     cloned = __cloned
+    import pulumi_proxmoxve.cloudinit as __cloudinit
+    cloudinit = __cloudinit
     import pulumi_proxmoxve.cluster as __cluster
     cluster = __cluster
     import pulumi_proxmoxve.config as __config
@@ -119,6 +121,7 @@ else:
     backup = _utilities.lazy_import('pulumi_proxmoxve.backup')
     ceph = _utilities.lazy_import('pulumi_proxmoxve.ceph')
     cloned = _utilities.lazy_import('pulumi_proxmoxve.cloned')
+    cloudinit = _utilities.lazy_import('pulumi_proxmoxve.cloudinit')
     cluster = _utilities.lazy_import('pulumi_proxmoxve.cluster')
     config = _utilities.lazy_import('pulumi_proxmoxve.config')
     custom = _utilities.lazy_import('pulumi_proxmoxve.custom')
@@ -264,6 +267,14 @@ _utilities.register(
   "fqn": "pulumi_proxmoxve.cloned",
   "classes": {
    "proxmoxve:cloned/vmLegacy:VmLegacy": "VmLegacy"
+  }
+ },
+ {
+  "pkg": "proxmoxve",
+  "mod": "cloudinit/bootstrap",
+  "fqn": "pulumi_proxmoxve.cloudinit",
+  "classes": {
+   "proxmoxve:cloudinit/bootstrap:Bootstrap": "Bootstrap"
   }
  },
  {

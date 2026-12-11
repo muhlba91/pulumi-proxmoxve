@@ -125,6 +125,7 @@ namespace Pulumi.ProxmoxVE.Acme.Dns
                 PluginDownloadURL = "github://api.github.com/muhlba91/pulumi-proxmoxve",
                 AdditionalSecretOutputs =
                 {
+                    "data",
                     "dataWo",
                 },
             };
@@ -165,7 +166,11 @@ namespace Pulumi.ProxmoxVE.Acme.Dns
         public InputMap<string> Data
         {
             get => _data ?? (_data = new InputMap<string>());
-            set => _data = value;
+            set
+            {
+                var emptySecret = Output.CreateSecret(ImmutableDictionary.Create<string, string>());
+                _data = Output.All(value, emptySecret).Apply(v => v[0]);
+            }
         }
 
         [Input("dataWo")]
@@ -238,7 +243,11 @@ namespace Pulumi.ProxmoxVE.Acme.Dns
         public InputMap<string> Data
         {
             get => _data ?? (_data = new InputMap<string>());
-            set => _data = value;
+            set
+            {
+                var emptySecret = Output.CreateSecret(ImmutableDictionary.Create<string, string>());
+                _data = Output.All(value, emptySecret).Apply(v => v[0]);
+            }
         }
 
         [Input("dataWo")]

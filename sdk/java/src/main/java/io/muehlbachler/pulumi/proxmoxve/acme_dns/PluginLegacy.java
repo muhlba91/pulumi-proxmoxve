@@ -229,6 +229,7 @@ public class PluginLegacy extends com.pulumi.resources.CustomResource {
             .version(Utilities.getVersion())
             .pluginDownloadURL("github://api.github.com/muhlba91/pulumi-proxmoxve")
             .additionalSecretOutputs(List.of(
+                "data",
                 "dataWo"
             ))
             .build();

@@ -101,6 +101,10 @@ export class FirewallLegacy extends pulumi.CustomResource {
      */
     declare public readonly ndp: pulumi.Output<boolean>;
     /**
+     * Allow invalid packets on connection tracking (defaults to `false`).
+     */
+    declare public readonly nfConntrackAllowInvalid: pulumi.Output<boolean>;
+    /**
      * Maximum number of tracked connections (defaults to `262144`). Minimum value is `32768`.
      */
     declare public readonly nfConntrackMax: pulumi.Output<number>;
@@ -147,6 +151,7 @@ export class FirewallLegacy extends pulumi.CustomResource {
             resourceInputs["logLevelIn"] = state?.logLevelIn;
             resourceInputs["logLevelOut"] = state?.logLevelOut;
             resourceInputs["ndp"] = state?.ndp;
+            resourceInputs["nfConntrackAllowInvalid"] = state?.nfConntrackAllowInvalid;
             resourceInputs["nfConntrackMax"] = state?.nfConntrackMax;
             resourceInputs["nfConntrackTcpTimeoutEstablished"] = state?.nfConntrackTcpTimeoutEstablished;
             resourceInputs["nftables"] = state?.nftables;
@@ -164,6 +169,7 @@ export class FirewallLegacy extends pulumi.CustomResource {
             resourceInputs["logLevelIn"] = args?.logLevelIn;
             resourceInputs["logLevelOut"] = args?.logLevelOut;
             resourceInputs["ndp"] = args?.ndp;
+            resourceInputs["nfConntrackAllowInvalid"] = args?.nfConntrackAllowInvalid;
             resourceInputs["nfConntrackMax"] = args?.nfConntrackMax;
             resourceInputs["nfConntrackTcpTimeoutEstablished"] = args?.nfConntrackTcpTimeoutEstablished;
             resourceInputs["nftables"] = args?.nftables;
@@ -201,6 +207,10 @@ export interface FirewallLegacyState {
      * Enable NDP - Neighbor Discovery Protocol (defaults to `true`).
      */
     ndp?: pulumi.Input<boolean | undefined>;
+    /**
+     * Allow invalid packets on connection tracking (defaults to `false`).
+     */
+    nfConntrackAllowInvalid?: pulumi.Input<boolean | undefined>;
     /**
      * Maximum number of tracked connections (defaults to `262144`). Minimum value is `32768`.
      */
@@ -255,6 +265,10 @@ export interface FirewallLegacyArgs {
      * Enable NDP - Neighbor Discovery Protocol (defaults to `true`).
      */
     ndp?: pulumi.Input<boolean | undefined>;
+    /**
+     * Allow invalid packets on connection tracking (defaults to `false`).
+     */
+    nfConntrackAllowInvalid?: pulumi.Input<boolean | undefined>;
     /**
      * Maximum number of tracked connections (defaults to `262144`). Minimum value is `32768`.
      */

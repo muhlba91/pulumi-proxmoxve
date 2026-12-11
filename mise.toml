@@ -18,3 +18,4 @@ dotnet = "8.0.426"
 java = "corretto-21.0.12.12.1"
 fnox = { version = "v1.52.0", workflow = "release.yml" }
 vault = "2.2.2"
+"npm:@yarnpkg/cli-dist" = "4.19.0"

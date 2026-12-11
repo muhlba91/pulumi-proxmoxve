@@ -93,6 +93,21 @@ public final class FirewallLegacyState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
+     * Allow invalid packets on connection tracking (defaults to `false`).
+     * 
+     */
+    @Import(name="nfConntrackAllowInvalid")
+    private @Nullable Output<Boolean> nfConntrackAllowInvalid;
+
+    /**
+     * @return Allow invalid packets on connection tracking (defaults to `false`).
+     * 
+     */
+    public Optional<Output<Boolean>> nfConntrackAllowInvalid() {
+        return Optional.ofNullable(this.nfConntrackAllowInvalid);
+    }
+
+    /**
      * Maximum number of tracked connections (defaults to `262144`). Minimum value is `32768`.
      * 
      */
@@ -205,6 +220,7 @@ public final class FirewallLegacyState extends com.pulumi.resources.ResourceArgs
         this.logLevelIn = $.logLevelIn;
         this.logLevelOut = $.logLevelOut;
         this.ndp = $.ndp;
+        this.nfConntrackAllowInvalid = $.nfConntrackAllowInvalid;
         this.nfConntrackMax = $.nfConntrackMax;
         this.nfConntrackTcpTimeoutEstablished = $.nfConntrackTcpTimeoutEstablished;
         this.nftables = $.nftables;
@@ -335,6 +351,27 @@ public final class FirewallLegacyState extends com.pulumi.resources.ResourceArgs
          */
         public Builder ndp(Boolean ndp) {
             return ndp(Output.of(ndp));
+        }
+
+        /**
+         * @param nfConntrackAllowInvalid Allow invalid packets on connection tracking (defaults to `false`).
+         * 
+         * @return builder
+         * 
+         */
+        public Builder nfConntrackAllowInvalid(@Nullable Output<Boolean> nfConntrackAllowInvalid) {
+            $.nfConntrackAllowInvalid = nfConntrackAllowInvalid;
+            return this;
+        }
+
+        /**
+         * @param nfConntrackAllowInvalid Allow invalid packets on connection tracking (defaults to `false`).
+         * 
+         * @return builder
+         * 
+         */
+        public Builder nfConntrackAllowInvalid(Boolean nfConntrackAllowInvalid) {
+            return nfConntrackAllowInvalid(Output.of(nfConntrackAllowInvalid));
         }
 
         /**

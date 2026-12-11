@@ -8019,7 +8019,14 @@ type VmLegacyDisk struct {
 	// The cache type (defaults to `none`).
 	Cache *string `pulumi:"cache"`
 	// The identifier for the datastore to create
-	// the disk in (defaults to `local-lvm`).
+	// the disk in (defaults to `local-lvm`). Changing it moves the disk to the
+	// new datastore. A running VM keeps running while the disk is moved. The
+	// VM is shut down for the move, and started again, when other options of
+	// the same disk change in the same apply, when the disk has a pending
+	// change that waits for a reboot, or when Proxmox VE refuses to move the
+	// disk of a running VM (a disk with `aio = "ioUring"`, the default, to an
+	// LVM or CIFS datastore). With `rebootAfterUpdate = false` the apply
+	// fails in these cases instead.
 	DatastoreId *string `pulumi:"datastoreId"`
 	// Whether to pass discard/trim requests to the
 	// underlying storage. Supported values are `on`/`ignore` (defaults
@@ -8092,7 +8099,14 @@ type VmLegacyDiskArgs struct {
 	// The cache type (defaults to `none`).
 	Cache pulumi.StringPtrInput `pulumi:"cache"`
 	// The identifier for the datastore to create
-	// the disk in (defaults to `local-lvm`).
+	// the disk in (defaults to `local-lvm`). Changing it moves the disk to the
+	// new datastore. A running VM keeps running while the disk is moved. The
+	// VM is shut down for the move, and started again, when other options of
+	// the same disk change in the same apply, when the disk has a pending
+	// change that waits for a reboot, or when Proxmox VE refuses to move the
+	// disk of a running VM (a disk with `aio = "ioUring"`, the default, to an
+	// LVM or CIFS datastore). With `rebootAfterUpdate = false` the apply
+	// fails in these cases instead.
 	DatastoreId pulumi.StringPtrInput `pulumi:"datastoreId"`
 	// Whether to pass discard/trim requests to the
 	// underlying storage. Supported values are `on`/`ignore` (defaults
@@ -8213,7 +8227,14 @@ func (o VmLegacyDiskOutput) Cache() pulumi.StringPtrOutput {
 }
 
 // The identifier for the datastore to create
-// the disk in (defaults to `local-lvm`).
+// the disk in (defaults to `local-lvm`). Changing it moves the disk to the
+// new datastore. A running VM keeps running while the disk is moved. The
+// VM is shut down for the move, and started again, when other options of
+// the same disk change in the same apply, when the disk has a pending
+// change that waits for a reboot, or when Proxmox VE refuses to move the
+// disk of a running VM (a disk with `aio = "ioUring"`, the default, to an
+// LVM or CIFS datastore). With `rebootAfterUpdate = false` the apply
+// fails in these cases instead.
 func (o VmLegacyDiskOutput) DatastoreId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v VmLegacyDisk) *string { return v.DatastoreId }).(pulumi.StringPtrOutput)
 }
@@ -8607,7 +8628,9 @@ func (o VmLegacyDiskSpeedPtrOutput) WriteBurstable() pulumi.IntPtrOutput {
 
 type VmLegacyEfiDisk struct {
 	// The identifier for the datastore to create
-	// the disk in (defaults to `local-lvm`).
+	// the disk in (defaults to `local-lvm`). Changing it moves the disk to the
+	// new datastore. A running VM keeps running, unless another change in the
+	// same apply needs a shutdown.
 	DatastoreId *string `pulumi:"datastoreId"`
 	// The file format (defaults to `raw`).
 	FileFormat *string `pulumi:"fileFormat"`
@@ -8637,7 +8660,9 @@ type VmLegacyEfiDiskInput interface {
 
 type VmLegacyEfiDiskArgs struct {
 	// The identifier for the datastore to create
-	// the disk in (defaults to `local-lvm`).
+	// the disk in (defaults to `local-lvm`). Changing it moves the disk to the
+	// new datastore. A running VM keeps running, unless another change in the
+	// same apply needs a shutdown.
 	DatastoreId pulumi.StringPtrInput `pulumi:"datastoreId"`
 	// The file format (defaults to `raw`).
 	FileFormat pulumi.StringPtrInput `pulumi:"fileFormat"`
@@ -8732,7 +8757,9 @@ func (o VmLegacyEfiDiskOutput) ToVmLegacyEfiDiskPtrOutputWithContext(ctx context
 }
 
 // The identifier for the datastore to create
-// the disk in (defaults to `local-lvm`).
+// the disk in (defaults to `local-lvm`). Changing it moves the disk to the
+// new datastore. A running VM keeps running, unless another change in the
+// same apply needs a shutdown.
 func (o VmLegacyEfiDiskOutput) DatastoreId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v VmLegacyEfiDisk) *string { return v.DatastoreId }).(pulumi.StringPtrOutput)
 }
@@ -8784,7 +8811,9 @@ func (o VmLegacyEfiDiskPtrOutput) Elem() VmLegacyEfiDiskOutput {
 }
 
 // The identifier for the datastore to create
-// the disk in (defaults to `local-lvm`).
+// the disk in (defaults to `local-lvm`). Changing it moves the disk to the
+// new datastore. A running VM keeps running, unless another change in the
+// same apply needs a shutdown.
 func (o VmLegacyEfiDiskPtrOutput) DatastoreId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *VmLegacyEfiDisk) *string {
 		if v == nil {

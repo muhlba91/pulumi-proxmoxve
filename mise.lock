@@ -170,6 +170,12 @@ url = "https://nodejs.org/dist/v26.15.0/node-v26.15.0-linux-x64.tar.gz"
 checksum = "sha256:6de622de10ad1bd66a25d6d5d9cef09aafc9b9985a79e83dfa0d52f0c93be406"
 url = "https://nodejs.org/dist/v26.15.0/node-v26.15.0-darwin-arm64.tar.gz"
 
+[[tools."npm:@yarnpkg/cli-dist"]]
+version = "4.19.0"
+aube = { path = ".mise/locks/npm-yarnpkg-cli-dist/4.19.0", digest = "sha256:f269d43af12da6e052f828a3c5193c06934e42817e8c1f3c23cbcb81c364b774" }
+backend = "npm:@yarnpkg/cli-dist"
+specifiers = ["4.19.0"]
+
 [[tools.pulumi]]
 version = "3.280.0"
 backend = "aqua:pulumi/pulumi"
