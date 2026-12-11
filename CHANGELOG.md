@@ -1,6 +1,59 @@
 # Changelog
 
 
+## [8.8.0](https://github.com/muhlba91/pulumi-proxmoxve/compare/v8.7.0...v8.8.0) (2026-12-11)
+
+
+### Features
+
+* prepare for upstream v0.125.2 ([21db624](https://github.com/muhlba91/pulumi-proxmoxve/commit/21db62481219d9a2717278052ecc5c3a56de9aad))
+
+
+### Miscellaneous Chores
+
+* **ci:** add actionlint job ([5141da3](https://github.com/muhlba91/pulumi-proxmoxve/commit/5141da32ed4041f6986c26775cc06961e26eb51c))
+* **deps:** update actions/setup-node action to v7.2.0 ([d29116b](https://github.com/muhlba91/pulumi-proxmoxve/commit/d29116bb7f00dfeaf8ba93eb4ded4793f86a87b1))
+* **deps:** update anchore/sbom-action action to v0.24.4 ([e388bb7](https://github.com/muhlba91/pulumi-proxmoxve/commit/e388bb7576360eceebeb53d9a9bbfd64bdb7844a))
+* **deps:** update dependency fnox to v1.51.0 ([2aec8f2](https://github.com/muhlba91/pulumi-proxmoxve/commit/2aec8f29ea34ffa47303161ecca5c251520b194f))
+* **deps:** update dependency fnox to v1.52.0 ([3524377](https://github.com/muhlba91/pulumi-proxmoxve/commit/3524377e00ef592cfa4cccd7d3d39eab073cccb8))
+* **deps:** update dependency go to v1.27.5 ([e6bfdec](https://github.com/muhlba91/pulumi-proxmoxve/commit/e6bfdec8de4891a7bdfbaa711ca871cb8a9905fe))
+* **deps:** update dependency golangci-lint to v2.16.0 ([df45b6e](https://github.com/muhlba91/pulumi-proxmoxve/commit/df45b6ec8b7e91092f9ec78c88654cc60b0ae343))
+* **deps:** update dependency goreleaser to v2.20.4 ([893d6f3](https://github.com/muhlba91/pulumi-proxmoxve/commit/893d6f3a9b844c395970d912c88a39520b273891))
+* **deps:** update dependency goreleaser to v2.20.5 ([cdabc5f](https://github.com/muhlba91/pulumi-proxmoxve/commit/cdabc5fc6921872fe8b354e3144887c13378384a))
+* **deps:** update dependency goreleaser to v2.20.6 ([68fbbec](https://github.com/muhlba91/pulumi-proxmoxve/commit/68fbbecff54e1331f0fbaea1dc08b03983d2740f))
+* **deps:** update dependency pulumi to v3.278.0 ([6739392](https://github.com/muhlba91/pulumi-proxmoxve/commit/67393928a973f3523c8cdd23151b4d9259c85f7d))
+* **deps:** update dependency pulumi to v3.279.0 ([db2ea04](https://github.com/muhlba91/pulumi-proxmoxve/commit/db2ea04522fdc6216781a177e90562260379cca6))
+* **deps:** update dependency pulumi to v3.280.0 ([56c8924](https://github.com/muhlba91/pulumi-proxmoxve/commit/56c8924b4afe3c530afb9ff349571a5a089160f7))
+* **deps:** update dependency python to v3.15.3 ([4cc1f15](https://github.com/muhlba91/pulumi-proxmoxve/commit/4cc1f1560a0ba688c71d5e1813ae7f114eb19808))
+* **deps:** update dependency rumdl to v0.3.11 ([e609124](https://github.com/muhlba91/pulumi-proxmoxve/commit/e6091241653370b0ff9f631d1c08578cdc559f74))
+* **deps:** update dependency rumdl to v0.4.0 ([911818e](https://github.com/muhlba91/pulumi-proxmoxve/commit/911818e3dcfd31dcb21430033b47fdccba785e3c))
+* **deps:** update dependency rumdl to v0.4.1 ([244eb0e](https://github.com/muhlba91/pulumi-proxmoxve/commit/244eb0e0945ee1e0a9d09287a1dbdca49fbf05fb))
+* **deps:** update github/codeql-action action to v4.39.5 ([1a4a0f6](https://github.com/muhlba91/pulumi-proxmoxve/commit/1a4a0f609d33ec97432bcda56c5319409cadd8ae))
+* **deps:** update github/codeql-action action to v4.39.6 ([36f3055](https://github.com/muhlba91/pulumi-proxmoxve/commit/36f305565b65310000af482322a478ac948f103f))
+* **deps:** update gitleaks to v8.30.1 ([c34d514](https://github.com/muhlba91/pulumi-proxmoxve/commit/c34d5143f2f8b13e5c3d06cda0718c97c58b76f4))
+* **deps:** update googleapis/release-please-action digest to 21a2b05 ([8231446](https://github.com/muhlba91/pulumi-proxmoxve/commit/823144628f5aeae8d81078fb0400d06d616904f6))
+* **deps:** update googleapis/release-please-action digest to 668c1de ([bbe295f](https://github.com/muhlba91/pulumi-proxmoxve/commit/bbe295f4c9df730befa862b7626e4fff5821748e))
+* **deps:** update gradle/actions action to v6.5.0 ([3d7f61b](https://github.com/muhlba91/pulumi-proxmoxve/commit/3d7f61b606d542711a98ef13a719367596651c34))
+* **deps:** update jdx/mise-action action to v5.3.0 ([5bc0827](https://github.com/muhlba91/pulumi-proxmoxve/commit/5bc08276813973b40717968a2abfceb1ea811758))
+* **deps:** update jdx/mise-action action to v5.4.0 ([75c30a6](https://github.com/muhlba91/pulumi-proxmoxve/commit/75c30a6dc336272d3edca008073f98a291df8e82))
+* **deps:** update jdx/mise-action action to v5.5.0 ([17a6170](https://github.com/muhlba91/pulumi-proxmoxve/commit/17a6170b3333f0a52a3fa430b9e043714a787865))
+* **deps:** update jdx/mise-action action to v5.6.0 ([747cb08](https://github.com/muhlba91/pulumi-proxmoxve/commit/747cb0869d292f3709f8e2c34bbd0f577463fef7))
+* **deps:** update module github.com/bpg/terraform-provider-proxmox to v0.124.0 ([acc3f5a](https://github.com/muhlba91/pulumi-proxmoxve/commit/acc3f5ab1720cdfd5dc0edb8fe6379888490f99b))
+* **deps:** update module github.com/bpg/terraform-provider-proxmox to v0.125.0 ([2c1816e](https://github.com/muhlba91/pulumi-proxmoxve/commit/2c1816e6275abd31724ff2127ce800dadb08961f))
+* **deps:** update module github.com/bpg/terraform-provider-proxmox to v0.125.1 ([17b2938](https://github.com/muhlba91/pulumi-proxmoxve/commit/17b2938ef606466fe1eb339127003a66287f594c))
+* **deps:** update module github.com/bpg/terraform-provider-proxmox to v0.125.2 ([e76082e](https://github.com/muhlba91/pulumi-proxmoxve/commit/e76082ef360d74a6d6b37eafb037cea4b91181c6))
+* **deps:** update module github.com/pulumi/pulumi-terraform-bridge/v3 to v3.144.0 ([dccb331](https://github.com/muhlba91/pulumi-proxmoxve/commit/dccb33195d9e8341cd9cbefe4839d92c4c550937))
+* **deps:** update module github.com/pulumi/pulumi/sdk/v3 to v3.278.0 ([79dc244](https://github.com/muhlba91/pulumi-proxmoxve/commit/79dc244a633e784f9ffd3c46e0abbfecf0a19073))
+* **deps:** update node.js to v26.14.0 ([a7196ce](https://github.com/muhlba91/pulumi-proxmoxve/commit/a7196cef454f6e9ecab4a7cd7d59524aa528ce16))
+* **deps:** update node.js to v26.15.0 ([29951a9](https://github.com/muhlba91/pulumi-proxmoxve/commit/29951a9ed3188552f52ab50ceb6e2d6f49f488bb))
+* **deps:** update provider go dependencies ([b15dd59](https://github.com/muhlba91/pulumi-proxmoxve/commit/b15dd594ab61b8ede5531b9d83e0f06385ee9422))
+* **deps:** update pulumi/actions digest to 0ce3369 ([ec11b4b](https://github.com/muhlba91/pulumi-proxmoxve/commit/ec11b4b975454cc20ee9a7bda2855d3dec77357b))
+* **deps:** update sdk go dependencies ([61e69d2](https://github.com/muhlba91/pulumi-proxmoxve/commit/61e69d2d09433de97cd311cba2bf70c532f5ed9c))
+* **deps:** update sigstore/cosign-installer action to v4.1.4 ([130243e](https://github.com/muhlba91/pulumi-proxmoxve/commit/130243e728190868268650304e989cfc5e86efa3))
+* **deps:** update step-security/harden-runner action to v2.24.0 ([0dce720](https://github.com/muhlba91/pulumi-proxmoxve/commit/0dce720f51f35a7962a3bc9e399c1f9d5e88d6de))
+* replace markdownlint with rumdl ([25c1453](https://github.com/muhlba91/pulumi-proxmoxve/commit/25c1453c65381fbf91cc7ee88566547e0c470f0b))
+* update pre-commit config ([cb2f179](https://github.com/muhlba91/pulumi-proxmoxve/commit/cb2f179309ebfe0030c136372652de602afa8ccb))
+
 ## [8.7.0](https://github.com/muhlba91/pulumi-proxmoxve/compare/v8.6.0...v8.7.0) (2026-11-21)
 
 
