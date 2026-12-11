@@ -1,6 +1,18 @@
 # Changelog
 
 
+## [8.8.1](https://github.com/muhlba91/pulumi-proxmoxve/compare/v8.8.0...v8.8.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* **ci:** set npm auth token env ([e3a598b](https://github.com/muhlba91/pulumi-proxmoxve/commit/e3a598bfe642397595523b2384c2abf7ddd2f9ba))
+
+
+### Miscellaneous Chores
+
+* **deps:** update dependency rumdl to v0.4.2 ([8fb5588](https://github.com/muhlba91/pulumi-proxmoxve/commit/8fb558888ed75d77c3de37aecf59967d762f5cec))
+
 ## [8.8.0](https://github.com/muhlba91/pulumi-proxmoxve/compare/v8.7.0...v8.8.0) (2026-12-11)
 
 
