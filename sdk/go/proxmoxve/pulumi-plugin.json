@@ -1,6 +1,6 @@
 {
   "resource": true,
   "name": "proxmoxve",
-  "version": "8.8.0-alpha.1796979540+61e69d2d.dirty",
+  "version": "8.8.1",
   "server": "github://api.github.com/muhlba91/pulumi-proxmoxve"
 }
