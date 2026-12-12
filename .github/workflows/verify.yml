@@ -110,7 +110,7 @@ jobs:
 
       - uses: pulumi/actions@0ce33695f880624d4f27bd6db25e680c7df4d551 # v7
 
-      - uses: gradle/actions/setup-gradle@9de80aa3c95575db3e2f0b073e31fbed0151b9b6 # v6.5.0
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
         if: matrix.language == 'java'
 
       - run: make build_${{ matrix.language }}
