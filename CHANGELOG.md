@@ -1,6 +1,15 @@
 # Changelog
 
 
+## [8.8.2](https://github.com/muhlba91/pulumi-proxmoxve/compare/v8.8.1...v8.8.2) (2026-12-12)
+
+
+### Miscellaneous Chores
+
+* **deps:** update gradle/actions digest to e8fca55 ([a5a9c5b](https://github.com/muhlba91/pulumi-proxmoxve/commit/a5a9c5b3617688dd04a7fddd0da46c0b0767e4c3))
+* **deps:** update module github.com/pulumi/pulumi-terraform-bridge/v3 to v3.145.0 ([b535b4e](https://github.com/muhlba91/pulumi-proxmoxve/commit/b535b4e64bd3f048855e82b77aeb2c553a13c02e))
+* **deps:** update module github.com/pulumi/pulumi/sdk/v3 to v3.280.0 ([e847ccd](https://github.com/muhlba91/pulumi-proxmoxve/commit/e847ccd3e03f6fad2224c0a243b5a27026db7fa5))
+
 ## [8.8.1](https://github.com/muhlba91/pulumi-proxmoxve/compare/v8.8.0...v8.8.1) (2026-12-11)
 
 
