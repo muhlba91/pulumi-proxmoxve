@@ -1,53 +1,51 @@
 ---
 title: Proxmox Virtual Environment (Proxmox VE) Installation & Configuration
-meta_desc: Provides an overview on how to setup the Proxmox VE Provider for Pulumi.
+meta_desc: Install and configure the Proxmox VE Provider for Pulumi.
 layout: package
 ---
 
 ## Installation
 
-The Proxmox Virtual Environment (Proxmox VE) provider is available as a package in all Pulumi languages:
+The Proxmox Virtual Environment (Proxmox VE) provider is available in all Pulumi languages:
 
-* JavaScript/TypeScript: [`@muhlba91/pulumi-proxmoxve`](https://www.npmjs.com/package/@muhlba91/pulumi-proxmoxve)
-* Python: [`pulumi-proxmoxve`](https://pypi.org/project/pulumi-proxmoxve/)
-* Go: [`github.com/muhlba91/pulumi-proxmoxve/sdk/vX/go/proxmoxve`](https://github.com/muhlba91/pulumi-proxmoxve)
-* .NET: [`Pulumi.ProxmoxVE`](https://www.nuget.org/packages/Pulumi.ProxmoxVE)
+- JavaScript/TypeScript: [`@muhlba91/pulumi-proxmoxve`](https://www.npmjs.com/package/@muhlba91/pulumi-proxmoxve)
+- Python: [`pulumi-proxmoxve`](https://pypi.org/project/pulumi-proxmoxve/)
+- Go: [`github.com/muhlba91/pulumi-proxmoxve/sdk/v8/go/proxmoxve`](https://pkg.go.dev/github.com/muhlba91/pulumi-proxmoxve/sdk/v8/go/proxmoxve)
+- .NET: [`Pulumi.ProxmoxVE`](https://www.nuget.org/packages/Pulumi.ProxmoxVE)
+- Java: [`io.muehlbachler.pulumi:proxmoxve`](https://central.sonatype.com/artifact/io.muehlbachler.pulumi/proxmoxve)
 
 ## Configuring Credentials
 
-Pulumi relies on the Proxmox VE API to authenticate requests from your computer to Proxmox VE. Your credentials are never sent to pulumi.com.
-The Pulumi Proxmox VE Provider needs to be configured with Proxmox VE credentials before it can be used to create resources.
+Pulumi authenticates directly against the Proxmox VE API from the local machine; credentials are never sent to pulumi.com.
 
-The Proxmox VE Terraform provider uses a nested configuration not currently supported by Pulumi.
-In fact, we need to set the credentials using the following work-around:
+Because the upstream Terraform provider uses nested configuration blocks, pass credentials explicitly to a `Provider` instance:
 
-1. Set the environment variables `PROXMOX_VE_ENDPOINT`, `PROXMOX_VE_PASSWORD`, `PROXMOX_VE_USERNAME`, and `PROXMOX_VE_INSECURE`:
+1. Export the environment variables (use either `PROXMOX_VE_API_TOKEN` or `PROXMOX_VE_USERNAME` and `PROXMOX_VE_PASSWORD`):
 
-    ```bash
-    export PROXMOX_VE_ENDPOINT=XXXXXXXXXXXX
-    export PROXMOX_VE_PASSWORD=YYYYYYYYYYYY
-    export PROXMOX_VE_USERNAME=ZZZZZZZZZZZZ
-    export PROXMOX_VE_INSECURE=AAAAAAAAAAAA
-    ```
+   ```bash
+   export PROXMOX_VE_ENDPOINT="https://pve.example.com:8006"
+   export PROXMOX_VE_USERNAME="root@pam"
+   export PROXMOX_VE_PASSWORD="PASSWORD"
+   export PROXMOX_VE_INSECURE="false"
+   ```
 
-2. Configure the provider, e.g. in Typescript:
+1. Instantiate the provider (TypeScript example):
 
    ```typescript
+   import * as proxmox from '@muhlba91/pulumi-proxmoxve';
+
    const provider = new proxmox.Provider('proxmoxve', {
      endpoint: process.env.PROXMOX_VE_ENDPOINT,
-     insecure: process.env.PROXMOX_VE_INSECURE,
      username: process.env.PROXMOX_VE_USERNAME,
-     password: process.env.PROXMOX_VE_PASSWORD
+     password: process.env.PROXMOX_VE_PASSWORD,
+     insecure: process.env.PROXMOX_VE_INSECURE === 'true',
    });
    ```
 
-3. Pass the provider when creating a resource, e.g. in Typescript:
+1. Pass `provider` in the resource options:
 
    ```typescript
-   const server = new proxmox.VmLegacy('vm',
-      ...,
-      {
-        provider: provider,
-      }
-   );
+   const server = new proxmox.VmLegacy('vm', {
+     nodeName: 'pve1',
+   }, { provider });
    ```

@@ -10,14 +10,13 @@
 [![NuGet downloads](https://img.shields.io/nuget/dt/Pulumi.ProxmoxVE?style=for-the-badge)](https://www.nuget.org/packages/Pulumi.ProxmoxVE/)
 [![npm version](https://img.shields.io/npm/v/@muhlba91/pulumi-proxmoxve?style=for-the-badge)](https://www.npmjs.com/package/@muhlba91/pulumi-proxmoxve)
 [![npm downloads](https://img.shields.io/npm/dm/@muhlba91/pulumi-proxmoxve?style=for-the-badge)](https://www.npmjs.com/package/@muhlba91/pulumi-proxmoxve)
+[![Maven Central version](https://img.shields.io/maven-central/v/io.muehlbachler.pulumi/proxmoxve?style=for-the-badge)](https://central.sonatype.com/artifact/io.muehlbachler.pulumi/proxmoxve)
 [![All contributors](https://img.shields.io/github/all-contributors/muhlba91/pulumi-proxmoxve?color=ee8449&style=for-the-badge)](#contributors)
 <a href="https://www.buymeacoffee.com/muhlba91" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/default-orange.png" alt="Buy Me A Coffee" height="28" width="150"></a>
 
-A [Pulumi](https://www.pulumi.com) package to manage [Proxmox Virtual Environment](http://proxmox.com) (Proxmox VE) resources. This provider is built on the [Terraform Proxmox Provider](https://github.com/bpg/terraform-provider-proxmox).
+A [Pulumi](https://www.pulumi.com) package to manage [Proxmox Virtual Environment](https://www.proxmox.com/en/proxmox-ve) (Proxmox VE) resources, built on the [Terraform Proxmox Provider](https://github.com/bpg/terraform-provider-proxmox).
 
 ## Installation
-
-This package is available for multiple programming languages. Install using your preferred package manager:
 
 ### Node.js (JavaScript/TypeScript)
 
@@ -36,7 +35,7 @@ pip install pulumi-proxmoxve
 ### Go
 
 ```bash
-go get github.com/muhlba91/pulumi-proxmoxve/sdk/v6/go/proxmoxve
+go get github.com/muhlba91/pulumi-proxmoxve/sdk/v8/go/proxmoxve
 ```
 
 ### .NET
@@ -45,26 +44,41 @@ go get github.com/muhlba91/pulumi-proxmoxve/sdk/v6/go/proxmoxve
 dotnet add package Pulumi.ProxmoxVE
 ```
 
+### Java
+
+Maven (`pom.xml`):
+
+```xml
+<dependency>
+    <groupId>io.muehlbachler.pulumi</groupId>
+    <artifactId>proxmoxve</artifactId>
+    <version>VERSION</version>
+</dependency>
+```
+
+Gradle (`build.gradle`):
+
+```groovy
+implementation("io.muehlbachler.pulumi:proxmoxve:VERSION")
+```
+
 ## Configuration
 
-You must configure the provider with your Proxmox VE API credentials. Currently, you must explicitly pass configuration values to the provider constructor. You can use environment variables to manage these secrets:
+Pass Proxmox VE API credentials to the provider constructor (either an API token or username and password). Environment variables can supply these values:
 
-| Variable               | Description                                                                       |
-|------------------------|-----------------------------------------------------------------------------------|
-| `PROXMOX_VE_ENDPOINT`  | The API endpoint of your Proxmox VE server (e.g., `https://pve.example.com:8006`) |
-| `PROXMOX_VE_USERNAME`  | Your Proxmox VE username                                                          |
-| `PROXMOX_VE_PASSWORD`  | Your Proxmox VE password or API token                                             |
-| `PROXMOX_VE_INSECURE`  | Set to `true` to skip TLS certificate verification                                |
+- `PROXMOX_VE_ENDPOINT`: the Proxmox VE API endpoint (e.g. `https://pve.example.com:8006`)
+- `PROXMOX_VE_API_TOKEN`: the Proxmox VE API token (alternative to username and password)
+- `PROXMOX_VE_USERNAME`: the Proxmox VE username
+- `PROXMOX_VE_PASSWORD`: the Proxmox VE password
+- `PROXMOX_VE_INSECURE`: set to `true` to skip TLS certificate verification
 
-## Example Usage
+## Usage
 
 ### TypeScript
 
 ```typescript
-import * as pulumi from '@pulumi/pulumi';
 import * as proxmox from '@muhlba91/pulumi-proxmoxve';
 
-// Initialize the Proxmox provider
 const provider = new proxmox.Provider('proxmoxve', {
   endpoint: process.env.PROXMOX_VE_ENDPOINT,
   username: process.env.PROXMOX_VE_USERNAME,
@@ -72,70 +86,66 @@ const provider = new proxmox.Provider('proxmoxve', {
   insecure: process.env.PROXMOX_VE_INSECURE === 'true',
 });
 
-// Create a Virtual Machine
-const vm = new proxmox.vm.VirtualMachine('my-vm', {
+const vm = new proxmox.VmLegacy('my-vm', {
   nodeName: 'pve-node-1',
-  // ... further configuration
 }, { provider });
 ```
 
 ## Migration
 
-### v7 to v8 (Breaking Changes)
+### Migration from v7 to v8
 
-Version 8 introduces a breaking change in how resources are named to align with the upstream Terraform provider's transition to the modern provider framework.
+Version 8 aligns resource names with the upstream Terraform provider's transition to the Terraform Plugin Framework.
 
-- **Standardized Resource Names**: Due to the upstream provider introducing the `proxmox_` prefix and standardizing resource identification, custom resource name and ID changes have been deprecated.
-- **Legacy Namespacing**: Resources that previously started with `proxmox_virtual_environment_` have been moved to a `Legacy` naming format (e.g., `proxmoxve:VM/virtualMachine:VirtualMachine` is now `proxmoxve:index/vmLegacy:VmLegacy`).
-- **Standardized Resource IDs**: Resources which have an `id` input exposed by the Terraform provider are consistently renamed to `resourceId`. In particular, this affects resources created using the Terraform provider framework.
+- Standardized Resource Names: Custom resource name and ID overrides are deprecated in favor of the upstream `proxmox_` prefix.
+- Legacy Namespacing: Resources that previously started with `proxmox_virtual_environment_` moved to a `Legacy` naming format (e.g. `proxmoxve:VM/virtualMachine:VirtualMachine` is now `proxmoxve:index/vmLegacy:VmLegacy`).
+- Standardized Resource IDs: Resources with an `id` input exposed by the Terraform provider (primarily Plugin Framework resources) use `resourceId` instead.
 
 #### State Migration
 
-You can migrate your existing stack by exporting the state, updating the resource tokens, and re-importing:
+Export the stack state, update the resource tokens and re-import:
 
 ```bash
+# export current state
 pulumi stack export > stack.json
-# Example: updating the VirtualMachine resource token
+# replace legacy VM token
 sed -i 's/proxmoxve:VM\/virtualMachine:VirtualMachine/proxmoxve:index\/vmLegacy:VmLegacy/g' stack.json
+# import updated state
 pulumi stack import < stack.json
 ```
 
 #### ID Migration
 
-For resources that have an `id` input, you will need to update your code to use `resourceId` instead. For example:
+Update resources that exposed a resource-specific ID input to use `resourceId`:
 
 ```typescript
-// Example: updating a Vnet resource to use resourceId instead of id
-
-// Before
+// before
 const vnet = new proxmox.sdn.Vnet('my-vnet', {
   vnetId: '1',
-  // ... further configuration
 });
 
-// After
+// after
 const vnet = new proxmox.sdn.Vnet('my-vnet', {
   resourceId: '1',
-  // ... further configuration
 });
 ```
 
-## Reference
-
-- **Upstream Provider Reference**: [Terraform Proxmox Provider Documentation](https://registry.terraform.io/providers/bpg/proxmox/latest/docs)
-- **Proxmox API**: [Proxmox VE API Viewer](https://pve.proxmox.com/pve-docs/api-viewer/index.html)
-- **Official Documentation**: [Proxmox VE Documentation](https://pve.proxmox.com/pve-docs/)
-
 ## Development
 
-Tool versions (Go, golangci-lint, Pulumi, pulumictl, GoReleaser, Node, Python, .NET, Java) are managed with [mise](https://mise.jdx.dev): run `mise trust` and `mise install` once, then use the usual commands (`make ...`, `go test ./...`).
+Tool versions (Go, golangci-lint, actionlint, rumdl, Pulumi, pulumictl, GoReleaser, Node, Yarn, Python, .NET, Java, fnox, Vault) are managed with [mise](https://mise.jdx.dev): run `mise trust` and `mise install` once, then use `make build`, `make lint_provider` or `make test`.
 
 ### Secrets
 
-The release credentials (Java signing key, Sonatype publishing login) come from Vault through [fnox](https://fnox.jdx.dev) (`fnox.toml`, installed by mise):
+Release credentials (Java signing key and Sonatype publishing login) are read from Vault through [fnox](https://fnox.jdx.dev) as configured in `fnox.toml`.
 
-- **CI:** `hashicorp/vault-action` only logs in (GitHub OIDC, `exportToken`); fnox reads the values listed in `fnox.toml`.
-- **Locally:** set `VAULT_ADDR` and log in with the Vault CLI, then run commands with `fnox exec -- <command>`. `fnox.local.toml` (ignored by git) can override values for experiments.
+- CI: `hashicorp/vault-action` logs in via GitHub OIDC (`exportToken`); fnox reads the values listed in `fnox.toml`.
+- Locally: Set `VAULT_ADDR`, log in with the Vault CLI and run commands via `fnox exec -- <command>`. `fnox.local.toml` (gitignored) overrides values.
+
+## Reference
+
+- [Terraform Proxmox Provider Documentation](https://registry.terraform.io/providers/bpg/proxmox/latest/docs)
+- [Proxmox VE API Viewer](https://pve.proxmox.com/pve-docs/api-viewer/index.html)
+- [Proxmox VE Documentation](https://pve.proxmox.com/pve-docs/)
 
 ## Contributors
 
