@@ -250,7 +250,7 @@ const RAW_RUNTIME_STATE =
           ["@opentelemetry/api-logs", "npm:0.220.0"],\
           ["@opentelemetry/instrumentation", "virtual:aba31bbb11f352656bb06a18a252660f4bb612220beede941fd61e3860cbc3ec13e2b560b07e6715d42a9e9a90cbb75a739ab2599cf71560590fddb65e906afb#npm:0.220.0"],\
           ["@types/opentelemetry__api", null],\
-          ["import-in-the-middle", "npm:3.7.1"],\
+          ["import-in-the-middle", "npm:3.7.2"],\
           ["require-in-the-middle", "npm:8.0.1"]\
         ],\
         "packagePeers": [\
@@ -716,10 +716,10 @@ const RAW_RUNTIME_STATE =
         ],\
         "linkType": "HARD"\
       }],\
-      ["npm:26.6.11", {\
-        "packageLocation": "../../../../.yarn/berry/cache/@types-node-npm-26.6.11-4388d1c6bb-10c0.zip/node_modules/@types/node/",\
+      ["npm:26.6.12", {\
+        "packageLocation": "../../../../.yarn/berry/cache/@types-node-npm-26.6.12-1088f0f660-10c0.zip/node_modules/@types/node/",\
         "packageDependencies": [\
-          ["@types/node", "npm:26.6.11"],\
+          ["@types/node", "npm:26.6.12"],\
           ["undici-types", "npm:8.9.0"]\
         ],\
         "linkType": "HARD"\
@@ -938,12 +938,12 @@ const RAW_RUNTIME_STATE =
       }]\
     ]],\
     ["import-in-the-middle", [\
-      ["npm:3.7.1", {\
-        "packageLocation": "../../../../.yarn/berry/cache/import-in-the-middle-npm-3.7.1-c17b119000-10c0.zip/node_modules/import-in-the-middle/",\
+      ["npm:3.7.2", {\
+        "packageLocation": "../../../../.yarn/berry/cache/import-in-the-middle-npm-3.7.2-a746eb4b8a-10c0.zip/node_modules/import-in-the-middle/",\
         "packageDependencies": [\
           ["cjs-module-lexer", "npm:2.3.0"],\
           ["es-module-lexer", "npm:3.0.5"],\
-          ["import-in-the-middle", "npm:3.7.1"],\
+          ["import-in-the-middle", "npm:3.7.2"],\
           ["module-details-from-path", "npm:1.0.4"]\
         ],\
         "linkType": "HARD"\
@@ -1121,7 +1121,7 @@ const RAW_RUNTIME_STATE =
           ["@protobufjs/path", "npm:1.1.2"],\
           ["@protobufjs/pool", "npm:1.1.0"],\
           ["@protobufjs/utf8", "npm:1.1.2"],\
-          ["@types/node", "npm:26.6.11"],\
+          ["@types/node", "npm:26.6.12"],\
           ["long", "npm:5.3.2"],\
           ["protobufjs", "npm:7.6.6"]\
         ],\

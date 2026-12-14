@@ -27,6 +27,8 @@ public final class ContainerLegacyInitialization {
     private @Nullable String entrypoint;
     /**
      * @return The hostname. Must be a valid DNS name.
+     * Changing it updates the container in place; a running container is rebooted for the change to
+     * take effect.
      * 
      */
     private @Nullable String hostname;
@@ -61,6 +63,8 @@ public final class ContainerLegacyInitialization {
     }
     /**
      * @return The hostname. Must be a valid DNS name.
+     * Changing it updates the container in place; a running container is rebooted for the change to
+     * take effect.
      * 
      */
     public Optional<String> hostname() {

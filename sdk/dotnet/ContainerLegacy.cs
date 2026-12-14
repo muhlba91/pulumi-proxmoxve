@@ -36,12 +36,12 @@ namespace Pulumi.ProxmoxVE
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var ubuntu2504LxcImg = new ProxmoxVE.Download.FileLegacy("ubuntu_2504_lxc_img", new()
+    ///     var ubuntu2404LxcImg = new ProxmoxVE.Download.File("ubuntu_2404_lxc_img", new()
     ///     {
     ///         ContentType = "vztmpl",
     ///         DatastoreId = "local",
     ///         NodeName = "first-node",
-    ///         Url = "https://mirrors.servercentral.com/ubuntu-cloud-images/releases/25.04/release/ubuntu-25.04-server-cloudimg-amd64-root.tar.xz",
+    ///         Url = "https://cloud-images.ubuntu.com/minimal/releases/noble/release/ubuntu-24.04-minimal-cloudimg-amd64-root.tar.xz",
     ///     });
     /// 
     ///     var ubuntuContainerPassword = new Random.RandomPassword("ubuntu_container_password", new()
@@ -106,7 +106,7 @@ namespace Pulumi.ProxmoxVE
     ///         },
     ///         OperatingSystem = new ProxmoxVE.Inputs.ContainerLegacyOperatingSystemArgs
     ///         {
-    ///             TemplateFileId = ubuntu2504LxcImg.Id,
+    ///             TemplateFileId = ubuntu2404LxcImg.Id,
     ///             Type = "ubuntu",
     ///         },
     ///         Startup = new ProxmoxVE.Inputs.ContainerLegacyStartupArgs
@@ -378,7 +378,7 @@ namespace Pulumi.ProxmoxVE
         public Output<bool?> DeleteUnreferencedDisksOnDestroy { get; private set; } = null!;
 
         /// <summary>
-        /// The description.
+        /// The description of the container. Defaults to an empty string. Changing it updates the container in place (no re-creation).
         /// </summary>
         [Output("description")]
         public Output<string?> Description { get; private set; } = null!;
@@ -687,7 +687,7 @@ namespace Pulumi.ProxmoxVE
         public Input<bool>? DeleteUnreferencedDisksOnDestroy { get; set; }
 
         /// <summary>
-        /// The description.
+        /// The description of the container. Defaults to an empty string. Changing it updates the container in place (no re-creation).
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
@@ -981,7 +981,7 @@ namespace Pulumi.ProxmoxVE
         public Input<bool>? DeleteUnreferencedDisksOnDestroy { get; set; }
 
         /// <summary>
-        /// The description.
+        /// The description of the container. Defaults to an empty string. Changing it updates the container in place (no re-creation).
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }

@@ -193,14 +193,14 @@ public final class VmLegacyArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The description.
+     * The description of the VM. Defaults to an empty string. Changing it updates the VM in place (no re-creation).
      * 
      */
     @Import(name="description")
     private @Nullable Output<String> description;
 
     /**
-     * @return The description.
+     * @return The description of the VM. Defaults to an empty string. Changing it updates the VM in place (no re-creation).
      * 
      */
     public Optional<Output<String>> description() {
@@ -297,14 +297,14 @@ public final class VmLegacyArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The cloud-init configuration.
+     * The cloud-init configuration. To pass a full cloud-config without SSH or snippets, see `proxmoxve.cloudinit.Bootstrap`.
      * 
      */
     @Import(name="initialization")
     private @Nullable Output<VmLegacyInitializationArgs> initialization;
 
     /**
-     * @return The cloud-init configuration.
+     * @return The cloud-init configuration. To pass a full cloud-config without SSH or snippets, see `proxmoxve.cloudinit.Bootstrap`.
      * 
      */
     public Optional<Output<VmLegacyInitializationArgs>> initialization() {
@@ -1296,7 +1296,7 @@ public final class VmLegacyArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param description The description.
+         * @param description The description of the VM. Defaults to an empty string. Changing it updates the VM in place (no re-creation).
          * 
          * @return builder
          * 
@@ -1307,7 +1307,7 @@ public final class VmLegacyArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param description The description.
+         * @param description The description of the VM. Defaults to an empty string. Changing it updates the VM in place (no re-creation).
          * 
          * @return builder
          * 
@@ -1456,7 +1456,7 @@ public final class VmLegacyArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param initialization The cloud-init configuration.
+         * @param initialization The cloud-init configuration. To pass a full cloud-config without SSH or snippets, see `proxmoxve.cloudinit.Bootstrap`.
          * 
          * @return builder
          * 
@@ -1467,7 +1467,7 @@ public final class VmLegacyArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param initialization The cloud-init configuration.
+         * @param initialization The cloud-init configuration. To pass a full cloud-config without SSH or snippets, see `proxmoxve.cloudinit.Bootstrap`.
          * 
          * @return builder
          * 

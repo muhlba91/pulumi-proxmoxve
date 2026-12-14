@@ -47,6 +47,7 @@ import (
 //				Nftables:         pulumi.Bool(true),
 //				Nosmurfs:         pulumi.Bool(true),
 //				SmurfLogLevel:    pulumi.String("alert"),
+//				Tcpflags:         pulumi.Bool(true),
 //				TcpFlagsLogLevel: pulumi.String("alert"),
 //			})
 //			if err != nil {
@@ -90,8 +91,10 @@ type Firewall struct {
 	Nosmurfs pulumi.BoolOutput `pulumi:"nosmurfs"`
 	// Log level for SMURFS filter. Must be one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog` (defaults to `nolog`).
 	SmurfLogLevel pulumi.StringOutput `pulumi:"smurfLogLevel"`
-	// Log level for illegal tcp flags filter. Must be one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog` (defaults to `nolog`).
+	// Log level for illegal tcp flags filter. Must be one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog` (defaults to `nolog`). Has no effect unless `tcpflags` is `true`.
 	TcpFlagsLogLevel pulumi.StringOutput `pulumi:"tcpFlagsLogLevel"`
+	// Filter illegal combinations of TCP flags (defaults to `false`).
+	Tcpflags pulumi.BoolOutput `pulumi:"tcpflags"`
 }
 
 // NewFirewall registers a new resource with the given unique name, arguments, and options.
@@ -151,8 +154,10 @@ type firewallState struct {
 	Nosmurfs *bool `pulumi:"nosmurfs"`
 	// Log level for SMURFS filter. Must be one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog` (defaults to `nolog`).
 	SmurfLogLevel *string `pulumi:"smurfLogLevel"`
-	// Log level for illegal tcp flags filter. Must be one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog` (defaults to `nolog`).
+	// Log level for illegal tcp flags filter. Must be one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog` (defaults to `nolog`). Has no effect unless `tcpflags` is `true`.
 	TcpFlagsLogLevel *string `pulumi:"tcpFlagsLogLevel"`
+	// Filter illegal combinations of TCP flags (defaults to `false`).
+	Tcpflags *bool `pulumi:"tcpflags"`
 }
 
 type FirewallState struct {
@@ -180,8 +185,10 @@ type FirewallState struct {
 	Nosmurfs pulumi.BoolPtrInput
 	// Log level for SMURFS filter. Must be one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog` (defaults to `nolog`).
 	SmurfLogLevel pulumi.StringPtrInput
-	// Log level for illegal tcp flags filter. Must be one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog` (defaults to `nolog`).
+	// Log level for illegal tcp flags filter. Must be one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog` (defaults to `nolog`). Has no effect unless `tcpflags` is `true`.
 	TcpFlagsLogLevel pulumi.StringPtrInput
+	// Filter illegal combinations of TCP flags (defaults to `false`).
+	Tcpflags pulumi.BoolPtrInput
 }
 
 func (FirewallState) ElementType() reflect.Type {
@@ -219,8 +226,10 @@ type firewallArgs struct {
 	Nosmurfs *bool `pulumi:"nosmurfs"`
 	// Log level for SMURFS filter. Must be one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog` (defaults to `nolog`).
 	SmurfLogLevel *string `pulumi:"smurfLogLevel"`
-	// Log level for illegal tcp flags filter. Must be one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog` (defaults to `nolog`).
+	// Log level for illegal tcp flags filter. Must be one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog` (defaults to `nolog`). Has no effect unless `tcpflags` is `true`.
 	TcpFlagsLogLevel *string `pulumi:"tcpFlagsLogLevel"`
+	// Filter illegal combinations of TCP flags (defaults to `false`).
+	Tcpflags *bool `pulumi:"tcpflags"`
 }
 
 // The set of arguments for constructing a Firewall resource.
@@ -249,8 +258,10 @@ type FirewallArgs struct {
 	Nosmurfs pulumi.BoolPtrInput
 	// Log level for SMURFS filter. Must be one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog` (defaults to `nolog`).
 	SmurfLogLevel pulumi.StringPtrInput
-	// Log level for illegal tcp flags filter. Must be one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog` (defaults to `nolog`).
+	// Log level for illegal tcp flags filter. Must be one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog` (defaults to `nolog`). Has no effect unless `tcpflags` is `true`.
 	TcpFlagsLogLevel pulumi.StringPtrInput
+	// Filter illegal combinations of TCP flags (defaults to `false`).
+	Tcpflags pulumi.BoolPtrInput
 }
 
 func (FirewallArgs) ElementType() reflect.Type {
@@ -400,9 +411,14 @@ func (o FirewallOutput) SmurfLogLevel() pulumi.StringOutput {
 	return o.ApplyT(func(v *Firewall) pulumi.StringOutput { return v.SmurfLogLevel }).(pulumi.StringOutput)
 }
 
-// Log level for illegal tcp flags filter. Must be one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog` (defaults to `nolog`).
+// Log level for illegal tcp flags filter. Must be one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog` (defaults to `nolog`). Has no effect unless `tcpflags` is `true`.
 func (o FirewallOutput) TcpFlagsLogLevel() pulumi.StringOutput {
 	return o.ApplyT(func(v *Firewall) pulumi.StringOutput { return v.TcpFlagsLogLevel }).(pulumi.StringOutput)
+}
+
+// Filter illegal combinations of TCP flags (defaults to `false`).
+func (o FirewallOutput) Tcpflags() pulumi.BoolOutput {
+	return o.ApplyT(func(v *Firewall) pulumi.BoolOutput { return v.Tcpflags }).(pulumi.BoolOutput)
 }
 
 type FirewallArrayOutput struct{ *pulumi.OutputState }

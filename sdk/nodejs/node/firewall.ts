@@ -29,6 +29,7 @@ import * as utilities from "../utilities";
  *     nftables: true,
  *     nosmurfs: true,
  *     smurfLogLevel: "alert",
+ *     tcpflags: true,
  *     tcpFlagsLogLevel: "alert",
  * });
  * ```
@@ -127,9 +128,13 @@ export class Firewall extends pulumi.CustomResource {
      */
     declare public readonly smurfLogLevel: pulumi.Output<string>;
     /**
-     * Log level for illegal tcp flags filter. Must be one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog` (defaults to `nolog`).
+     * Log level for illegal tcp flags filter. Must be one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog` (defaults to `nolog`). Has no effect unless `tcpflags` is `true`.
      */
     declare public readonly tcpFlagsLogLevel: pulumi.Output<string>;
+    /**
+     * Filter illegal combinations of TCP flags (defaults to `false`).
+     */
+    declare public readonly tcpflags: pulumi.Output<boolean>;
 
     /**
      * Create a Firewall resource with the given unique name, arguments, and options.
@@ -157,6 +162,7 @@ export class Firewall extends pulumi.CustomResource {
             resourceInputs["nosmurfs"] = state?.nosmurfs;
             resourceInputs["smurfLogLevel"] = state?.smurfLogLevel;
             resourceInputs["tcpFlagsLogLevel"] = state?.tcpFlagsLogLevel;
+            resourceInputs["tcpflags"] = state?.tcpflags;
         } else {
             const args = argsOrState as FirewallArgs | undefined;
             if (args?.nodeName === undefined && !opts.urn) {
@@ -175,6 +181,7 @@ export class Firewall extends pulumi.CustomResource {
             resourceInputs["nosmurfs"] = args?.nosmurfs;
             resourceInputs["smurfLogLevel"] = args?.smurfLogLevel;
             resourceInputs["tcpFlagsLogLevel"] = args?.tcpFlagsLogLevel;
+            resourceInputs["tcpflags"] = args?.tcpflags;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(Firewall.__pulumiType, name, resourceInputs, opts);
@@ -234,9 +241,13 @@ export interface FirewallState {
      */
     smurfLogLevel?: pulumi.Input<string | undefined>;
     /**
-     * Log level for illegal tcp flags filter. Must be one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog` (defaults to `nolog`).
+     * Log level for illegal tcp flags filter. Must be one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog` (defaults to `nolog`). Has no effect unless `tcpflags` is `true`.
      */
     tcpFlagsLogLevel?: pulumi.Input<string | undefined>;
+    /**
+     * Filter illegal combinations of TCP flags (defaults to `false`).
+     */
+    tcpflags?: pulumi.Input<boolean | undefined>;
 }
 
 /**
@@ -292,7 +303,11 @@ export interface FirewallArgs {
      */
     smurfLogLevel?: pulumi.Input<string | undefined>;
     /**
-     * Log level for illegal tcp flags filter. Must be one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog` (defaults to `nolog`).
+     * Log level for illegal tcp flags filter. Must be one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog` (defaults to `nolog`). Has no effect unless `tcpflags` is `true`.
      */
     tcpFlagsLogLevel?: pulumi.Input<string | undefined>;
+    /**
+     * Filter illegal combinations of TCP flags (defaults to `false`).
+     */
+    tcpflags?: pulumi.Input<boolean | undefined>;
 }

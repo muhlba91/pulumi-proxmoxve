@@ -26,6 +26,8 @@ namespace Pulumi.ProxmoxVE.Inputs
 
         /// <summary>
         /// The hostname. Must be a valid DNS name.
+        /// Changing it updates the container in place; a running container is rebooted for the change to
+        /// take effect.
         /// </summary>
         [Input("hostname")]
         public Input<string>? Hostname { get; set; }

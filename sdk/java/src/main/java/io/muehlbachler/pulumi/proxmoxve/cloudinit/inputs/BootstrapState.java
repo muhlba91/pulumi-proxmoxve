@@ -139,14 +139,14 @@ public final class BootstrapState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * How long to wait for cloud-init to finish, in seconds. Defaults to `1800`. After a timeout the seed ISO stays attached; while it is on a local datastore, the VM can&#39;t be migrated. Replacing the VM removes it.
+     * How long to wait for cloud-init to finish (or, with `waitFor = &#34;poweroff&#34;`, for the guest to power off), in seconds. Defaults to `1800`. After a timeout the seed ISO stays attached; while it is on a local datastore, the VM can&#39;t be migrated. Replacing the VM removes it.
      * 
      */
     @Import(name="timeout")
     private @Nullable Output<Integer> timeout;
 
     /**
-     * @return How long to wait for cloud-init to finish, in seconds. Defaults to `1800`. After a timeout the seed ISO stays attached; while it is on a local datastore, the VM can&#39;t be migrated. Replacing the VM removes it.
+     * @return How long to wait for cloud-init to finish (or, with `waitFor = &#34;poweroff&#34;`, for the guest to power off), in seconds. Defaults to `1800`. After a timeout the seed ISO stays attached; while it is on a local datastore, the VM can&#39;t be migrated. Replacing the VM removes it.
      * 
      */
     public Optional<Output<Integer>> timeout() {
@@ -198,6 +198,21 @@ public final class BootstrapState extends com.pulumi.resources.ResourceArgs {
         return Optional.ofNullable(this.vmId);
     }
 
+    /**
+     * How to tell that the bootstrap finished. Unset or `guestAgent`: read cloud-init&#39;s result through the QEMU guest agent, and fail if cloud-init reported errors. `poweroff`: wait for the guest to power itself off, without the guest agent, then remove the seed ISO and start the VM again. `userData` must end by powering the guest off, errors in it aren&#39;t detected, and the IPv4 wait is skipped. Use it for guests without a working agent, such as Windows with cloudbase-init. Changing it after creation has no effect.
+     * 
+     */
+    @Import(name="waitFor")
+    private @Nullable Output<String> waitFor;
+
+    /**
+     * @return How to tell that the bootstrap finished. Unset or `guestAgent`: read cloud-init&#39;s result through the QEMU guest agent, and fail if cloud-init reported errors. `poweroff`: wait for the guest to power itself off, without the guest agent, then remove the seed ISO and start the VM again. `userData` must end by powering the guest off, errors in it aren&#39;t detected, and the IPv4 wait is skipped. Use it for guests without a working agent, such as Windows with cloudbase-init. Changing it after creation has no effect.
+     * 
+     */
+    public Optional<Output<String>> waitFor() {
+        return Optional.ofNullable(this.waitFor);
+    }
+
     private BootstrapState() {}
 
     private BootstrapState(BootstrapState $) {
@@ -213,6 +228,7 @@ public final class BootstrapState extends com.pulumi.resources.ResourceArgs {
         this.userData = $.userData;
         this.vendorData = $.vendorData;
         this.vmId = $.vmId;
+        this.waitFor = $.waitFor;
     }
 
     public static Builder builder() {
@@ -402,7 +418,7 @@ public final class BootstrapState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param timeout How long to wait for cloud-init to finish, in seconds. Defaults to `1800`. After a timeout the seed ISO stays attached; while it is on a local datastore, the VM can&#39;t be migrated. Replacing the VM removes it.
+         * @param timeout How long to wait for cloud-init to finish (or, with `waitFor = &#34;poweroff&#34;`, for the guest to power off), in seconds. Defaults to `1800`. After a timeout the seed ISO stays attached; while it is on a local datastore, the VM can&#39;t be migrated. Replacing the VM removes it.
          * 
          * @return builder
          * 
@@ -413,7 +429,7 @@ public final class BootstrapState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param timeout How long to wait for cloud-init to finish, in seconds. Defaults to `1800`. After a timeout the seed ISO stays attached; while it is on a local datastore, the VM can&#39;t be migrated. Replacing the VM removes it.
+         * @param timeout How long to wait for cloud-init to finish (or, with `waitFor = &#34;poweroff&#34;`, for the guest to power off), in seconds. Defaults to `1800`. After a timeout the seed ISO stays attached; while it is on a local datastore, the VM can&#39;t be migrated. Replacing the VM removes it.
          * 
          * @return builder
          * 
@@ -483,6 +499,27 @@ public final class BootstrapState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder vmId(Integer vmId) {
             return vmId(Output.of(vmId));
+        }
+
+        /**
+         * @param waitFor How to tell that the bootstrap finished. Unset or `guestAgent`: read cloud-init&#39;s result through the QEMU guest agent, and fail if cloud-init reported errors. `poweroff`: wait for the guest to power itself off, without the guest agent, then remove the seed ISO and start the VM again. `userData` must end by powering the guest off, errors in it aren&#39;t detected, and the IPv4 wait is skipped. Use it for guests without a working agent, such as Windows with cloudbase-init. Changing it after creation has no effect.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder waitFor(@Nullable Output<String> waitFor) {
+            $.waitFor = waitFor;
+            return this;
+        }
+
+        /**
+         * @param waitFor How to tell that the bootstrap finished. Unset or `guestAgent`: read cloud-init&#39;s result through the QEMU guest agent, and fail if cloud-init reported errors. `poweroff`: wait for the guest to power itself off, without the guest agent, then remove the seed ISO and start the VM again. `userData` must end by powering the guest off, errors in it aren&#39;t detected, and the IPv4 wait is skipped. Use it for guests without a working agent, such as Windows with cloudbase-init. Changing it after creation has no effect.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder waitFor(String waitFor) {
+            return waitFor(Output.of(waitFor));
         }
 
         public BootstrapState build() {

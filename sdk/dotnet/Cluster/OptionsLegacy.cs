@@ -204,7 +204,7 @@ namespace Pulumi.ProxmoxVE.Cluster
         public Output<string?> MigrationType { get; private set; } = null!;
 
         /// <summary>
-        /// The ranges for the next free VM ID auto-selection pool.
+        /// The range for the next free VM ID auto-selection pool, and whether new guest IDs must be unique or within that range.
         /// </summary>
         [Output("nextId")]
         public Output<Outputs.OptionsLegacyNextId?> NextId { get; private set; } = null!;
@@ -401,7 +401,7 @@ namespace Pulumi.ProxmoxVE.Cluster
         public Input<string>? MigrationType { get; set; }
 
         /// <summary>
-        /// The ranges for the next free VM ID auto-selection pool.
+        /// The range for the next free VM ID auto-selection pool, and whether new guest IDs must be unique or within that range.
         /// </summary>
         [Input("nextId")]
         public Input<Inputs.OptionsLegacyNextIdArgs>? NextId { get; set; }
@@ -559,7 +559,7 @@ namespace Pulumi.ProxmoxVE.Cluster
         public Input<string>? MigrationType { get; set; }
 
         /// <summary>
-        /// The ranges for the next free VM ID auto-selection pool.
+        /// The range for the next free VM ID auto-selection pool, and whether new guest IDs must be unique or within that range.
         /// </summary>
         [Input("nextId")]
         public Input<Inputs.OptionsLegacyNextIdGetArgs>? NextId { get; set; }

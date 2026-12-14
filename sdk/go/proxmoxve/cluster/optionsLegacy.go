@@ -117,7 +117,7 @@ type OptionsLegacy struct {
 	MigrationCidr pulumi.StringPtrOutput `pulumi:"migrationCidr"`
 	// Cluster wide migration type. Must be `secure` | `insecure` (default is `secure`).
 	MigrationType pulumi.StringPtrOutput `pulumi:"migrationType"`
-	// The ranges for the next free VM ID auto-selection pool.
+	// The range for the next free VM ID auto-selection pool, and whether new guest IDs must be unique or within that range.
 	NextId OptionsLegacyNextIdPtrOutput `pulumi:"nextId"`
 	// Cluster-wide notification settings.
 	Notify OptionsLegacyNotifyPtrOutput `pulumi:"notify"`
@@ -199,7 +199,7 @@ type optionsLegacyState struct {
 	MigrationCidr *string `pulumi:"migrationCidr"`
 	// Cluster wide migration type. Must be `secure` | `insecure` (default is `secure`).
 	MigrationType *string `pulumi:"migrationType"`
-	// The ranges for the next free VM ID auto-selection pool.
+	// The range for the next free VM ID auto-selection pool, and whether new guest IDs must be unique or within that range.
 	NextId *OptionsLegacyNextId `pulumi:"nextId"`
 	// Cluster-wide notification settings.
 	Notify *OptionsLegacyNotify `pulumi:"notify"`
@@ -252,7 +252,7 @@ type OptionsLegacyState struct {
 	MigrationCidr pulumi.StringPtrInput
 	// Cluster wide migration type. Must be `secure` | `insecure` (default is `secure`).
 	MigrationType pulumi.StringPtrInput
-	// The ranges for the next free VM ID auto-selection pool.
+	// The range for the next free VM ID auto-selection pool, and whether new guest IDs must be unique or within that range.
 	NextId OptionsLegacyNextIdPtrInput
 	// Cluster-wide notification settings.
 	Notify OptionsLegacyNotifyPtrInput
@@ -315,7 +315,7 @@ type optionsLegacyArgs struct {
 	MigrationCidr *string `pulumi:"migrationCidr"`
 	// Cluster wide migration type. Must be `secure` | `insecure` (default is `secure`).
 	MigrationType *string `pulumi:"migrationType"`
-	// The ranges for the next free VM ID auto-selection pool.
+	// The range for the next free VM ID auto-selection pool, and whether new guest IDs must be unique or within that range.
 	NextId *OptionsLegacyNextId `pulumi:"nextId"`
 	// Cluster-wide notification settings.
 	Notify *OptionsLegacyNotify `pulumi:"notify"`
@@ -369,7 +369,7 @@ type OptionsLegacyArgs struct {
 	MigrationCidr pulumi.StringPtrInput
 	// Cluster wide migration type. Must be `secure` | `insecure` (default is `secure`).
 	MigrationType pulumi.StringPtrInput
-	// The ranges for the next free VM ID auto-selection pool.
+	// The range for the next free VM ID auto-selection pool, and whether new guest IDs must be unique or within that range.
 	NextId OptionsLegacyNextIdPtrInput
 	// Cluster-wide notification settings.
 	Notify OptionsLegacyNotifyPtrInput
@@ -577,7 +577,7 @@ func (o OptionsLegacyOutput) MigrationType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OptionsLegacy) pulumi.StringPtrOutput { return v.MigrationType }).(pulumi.StringPtrOutput)
 }
 
-// The ranges for the next free VM ID auto-selection pool.
+// The range for the next free VM ID auto-selection pool, and whether new guest IDs must be unique or within that range.
 func (o OptionsLegacyOutput) NextId() OptionsLegacyNextIdPtrOutput {
 	return o.ApplyT(func(v *OptionsLegacy) OptionsLegacyNextIdPtrOutput { return v.NextId }).(OptionsLegacyNextIdPtrOutput)
 }

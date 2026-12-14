@@ -388,7 +388,7 @@ type VmLegacy struct {
 	Cpu VmLegacyCpuPtrOutput `pulumi:"cpu"`
 	// Whether to delete unreferenced disks on destroy (defaults to `true`)
 	DeleteUnreferencedDisksOnDestroy pulumi.BoolPtrOutput `pulumi:"deleteUnreferencedDisksOnDestroy"`
-	// The description.
+	// The description of the VM. Defaults to an empty string. Changing it updates the VM in place (no re-creation).
 	Description pulumi.StringPtrOutput `pulumi:"description"`
 	// A disk (multiple blocks supported).
 	Disks VmLegacyDiskArrayOutput `pulumi:"disks"`
@@ -407,7 +407,7 @@ type VmLegacy struct {
 	// reboot. When `disk` is excluded, the provider will reboot the VM after
 	// resize (controlled by `rebootAfterUpdate`).
 	Hotplug pulumi.StringOutput `pulumi:"hotplug"`
-	// The cloud-init configuration.
+	// The cloud-init configuration. To pass a full cloud-config without SSH or snippets, see `cloudinit.Bootstrap`.
 	Initialization VmLegacyInitializationPtrOutput `pulumi:"initialization"`
 	// The IPv4 addresses per network interface published by the
 	// QEMU agent (empty list when `agent.enabled` is `false`)
@@ -588,7 +588,7 @@ type vmLegacyState struct {
 	Cpu *VmLegacyCpu `pulumi:"cpu"`
 	// Whether to delete unreferenced disks on destroy (defaults to `true`)
 	DeleteUnreferencedDisksOnDestroy *bool `pulumi:"deleteUnreferencedDisksOnDestroy"`
-	// The description.
+	// The description of the VM. Defaults to an empty string. Changing it updates the VM in place (no re-creation).
 	Description *string `pulumi:"description"`
 	// A disk (multiple blocks supported).
 	Disks []VmLegacyDisk `pulumi:"disks"`
@@ -607,7 +607,7 @@ type vmLegacyState struct {
 	// reboot. When `disk` is excluded, the provider will reboot the VM after
 	// resize (controlled by `rebootAfterUpdate`).
 	Hotplug *string `pulumi:"hotplug"`
-	// The cloud-init configuration.
+	// The cloud-init configuration. To pass a full cloud-config without SSH or snippets, see `cloudinit.Bootstrap`.
 	Initialization *VmLegacyInitialization `pulumi:"initialization"`
 	// The IPv4 addresses per network interface published by the
 	// QEMU agent (empty list when `agent.enabled` is `false`)
@@ -756,7 +756,7 @@ type VmLegacyState struct {
 	Cpu VmLegacyCpuPtrInput
 	// Whether to delete unreferenced disks on destroy (defaults to `true`)
 	DeleteUnreferencedDisksOnDestroy pulumi.BoolPtrInput
-	// The description.
+	// The description of the VM. Defaults to an empty string. Changing it updates the VM in place (no re-creation).
 	Description pulumi.StringPtrInput
 	// A disk (multiple blocks supported).
 	Disks VmLegacyDiskArrayInput
@@ -775,7 +775,7 @@ type VmLegacyState struct {
 	// reboot. When `disk` is excluded, the provider will reboot the VM after
 	// resize (controlled by `rebootAfterUpdate`).
 	Hotplug pulumi.StringPtrInput
-	// The cloud-init configuration.
+	// The cloud-init configuration. To pass a full cloud-config without SSH or snippets, see `cloudinit.Bootstrap`.
 	Initialization VmLegacyInitializationPtrInput
 	// The IPv4 addresses per network interface published by the
 	// QEMU agent (empty list when `agent.enabled` is `false`)
@@ -934,7 +934,7 @@ type vmLegacyArgs struct {
 	Cpu *VmLegacyCpu `pulumi:"cpu"`
 	// Whether to delete unreferenced disks on destroy (defaults to `true`)
 	DeleteUnreferencedDisksOnDestroy *bool `pulumi:"deleteUnreferencedDisksOnDestroy"`
-	// The description.
+	// The description of the VM. Defaults to an empty string. Changing it updates the VM in place (no re-creation).
 	Description *string `pulumi:"description"`
 	// A disk (multiple blocks supported).
 	Disks []VmLegacyDisk `pulumi:"disks"`
@@ -953,7 +953,7 @@ type vmLegacyArgs struct {
 	// reboot. When `disk` is excluded, the provider will reboot the VM after
 	// resize (controlled by `rebootAfterUpdate`).
 	Hotplug *string `pulumi:"hotplug"`
-	// The cloud-init configuration.
+	// The cloud-init configuration. To pass a full cloud-config without SSH or snippets, see `cloudinit.Bootstrap`.
 	Initialization *VmLegacyInitialization `pulumi:"initialization"`
 	// The keyboard layout (defaults to `en-us`).
 	KeyboardLayout *string `pulumi:"keyboardLayout"`
@@ -1094,7 +1094,7 @@ type VmLegacyArgs struct {
 	Cpu VmLegacyCpuPtrInput
 	// Whether to delete unreferenced disks on destroy (defaults to `true`)
 	DeleteUnreferencedDisksOnDestroy pulumi.BoolPtrInput
-	// The description.
+	// The description of the VM. Defaults to an empty string. Changing it updates the VM in place (no re-creation).
 	Description pulumi.StringPtrInput
 	// A disk (multiple blocks supported).
 	Disks VmLegacyDiskArrayInput
@@ -1113,7 +1113,7 @@ type VmLegacyArgs struct {
 	// reboot. When `disk` is excluded, the provider will reboot the VM after
 	// resize (controlled by `rebootAfterUpdate`).
 	Hotplug pulumi.StringPtrInput
-	// The cloud-init configuration.
+	// The cloud-init configuration. To pass a full cloud-config without SSH or snippets, see `cloudinit.Bootstrap`.
 	Initialization VmLegacyInitializationPtrInput
 	// The keyboard layout (defaults to `en-us`).
 	KeyboardLayout pulumi.StringPtrInput
@@ -1369,7 +1369,7 @@ func (o VmLegacyOutput) DeleteUnreferencedDisksOnDestroy() pulumi.BoolPtrOutput 
 	return o.ApplyT(func(v *VmLegacy) pulumi.BoolPtrOutput { return v.DeleteUnreferencedDisksOnDestroy }).(pulumi.BoolPtrOutput)
 }
 
-// The description.
+// The description of the VM. Defaults to an empty string. Changing it updates the VM in place (no re-creation).
 func (o VmLegacyOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *VmLegacy) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
@@ -1406,7 +1406,7 @@ func (o VmLegacyOutput) Hotplug() pulumi.StringOutput {
 	return o.ApplyT(func(v *VmLegacy) pulumi.StringOutput { return v.Hotplug }).(pulumi.StringOutput)
 }
 
-// The cloud-init configuration.
+// The cloud-init configuration. To pass a full cloud-config without SSH or snippets, see `cloudinit.Bootstrap`.
 func (o VmLegacyOutput) Initialization() VmLegacyInitializationPtrOutput {
 	return o.ApplyT(func(v *VmLegacy) VmLegacyInitializationPtrOutput { return v.Initialization }).(VmLegacyInitializationPtrOutput)
 }

@@ -197,8 +197,12 @@ func (o FirewallLegacyLogRatelimitPtrOutput) Rate() pulumi.StringPtrOutput {
 }
 
 type OptionsLegacyNextId struct {
+	// Reject IDs for new guests outside of the configured `lower` and `upper` boundaries and, with `unique`, IDs that were used before. Unset boundaries default to `100` and `1000000`; `lower` is inclusive and `upper` exclusive. With `unique`, a guest with a fixed ID cannot be created again after it is destroyed, including when Terraform replaces it. Requires Proxmox VE 9.3+.
+	Enforce *bool `pulumi:"enforce"`
 	// The minimum number for the next free VM ID. Must be higher or equal to 100
 	Lower *int `pulumi:"lower"`
+	// Only suggest guest IDs that are neither currently in use nor have previously been used. Requires Proxmox VE 9.3+.
+	Unique *bool `pulumi:"unique"`
 	// The maximum number for the next free VM ID. Must be less or equal to 999999999
 	Upper *int `pulumi:"upper"`
 }
@@ -215,8 +219,12 @@ type OptionsLegacyNextIdInput interface {
 }
 
 type OptionsLegacyNextIdArgs struct {
+	// Reject IDs for new guests outside of the configured `lower` and `upper` boundaries and, with `unique`, IDs that were used before. Unset boundaries default to `100` and `1000000`; `lower` is inclusive and `upper` exclusive. With `unique`, a guest with a fixed ID cannot be created again after it is destroyed, including when Terraform replaces it. Requires Proxmox VE 9.3+.
+	Enforce pulumi.BoolPtrInput `pulumi:"enforce"`
 	// The minimum number for the next free VM ID. Must be higher or equal to 100
 	Lower pulumi.IntPtrInput `pulumi:"lower"`
+	// Only suggest guest IDs that are neither currently in use nor have previously been used. Requires Proxmox VE 9.3+.
+	Unique pulumi.BoolPtrInput `pulumi:"unique"`
 	// The maximum number for the next free VM ID. Must be less or equal to 999999999
 	Upper pulumi.IntPtrInput `pulumi:"upper"`
 }
@@ -298,9 +306,19 @@ func (o OptionsLegacyNextIdOutput) ToOptionsLegacyNextIdPtrOutputWithContext(ctx
 	}).(OptionsLegacyNextIdPtrOutput)
 }
 
+// Reject IDs for new guests outside of the configured `lower` and `upper` boundaries and, with `unique`, IDs that were used before. Unset boundaries default to `100` and `1000000`; `lower` is inclusive and `upper` exclusive. With `unique`, a guest with a fixed ID cannot be created again after it is destroyed, including when Terraform replaces it. Requires Proxmox VE 9.3+.
+func (o OptionsLegacyNextIdOutput) Enforce() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v OptionsLegacyNextId) *bool { return v.Enforce }).(pulumi.BoolPtrOutput)
+}
+
 // The minimum number for the next free VM ID. Must be higher or equal to 100
 func (o OptionsLegacyNextIdOutput) Lower() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v OptionsLegacyNextId) *int { return v.Lower }).(pulumi.IntPtrOutput)
+}
+
+// Only suggest guest IDs that are neither currently in use nor have previously been used. Requires Proxmox VE 9.3+.
+func (o OptionsLegacyNextIdOutput) Unique() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v OptionsLegacyNextId) *bool { return v.Unique }).(pulumi.BoolPtrOutput)
 }
 
 // The maximum number for the next free VM ID. Must be less or equal to 999999999
@@ -332,6 +350,16 @@ func (o OptionsLegacyNextIdPtrOutput) Elem() OptionsLegacyNextIdOutput {
 	}).(OptionsLegacyNextIdOutput)
 }
 
+// Reject IDs for new guests outside of the configured `lower` and `upper` boundaries and, with `unique`, IDs that were used before. Unset boundaries default to `100` and `1000000`; `lower` is inclusive and `upper` exclusive. With `unique`, a guest with a fixed ID cannot be created again after it is destroyed, including when Terraform replaces it. Requires Proxmox VE 9.3+.
+func (o OptionsLegacyNextIdPtrOutput) Enforce() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *OptionsLegacyNextId) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Enforce
+	}).(pulumi.BoolPtrOutput)
+}
+
 // The minimum number for the next free VM ID. Must be higher or equal to 100
 func (o OptionsLegacyNextIdPtrOutput) Lower() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *OptionsLegacyNextId) *int {
@@ -340,6 +368,16 @@ func (o OptionsLegacyNextIdPtrOutput) Lower() pulumi.IntPtrOutput {
 		}
 		return v.Lower
 	}).(pulumi.IntPtrOutput)
+}
+
+// Only suggest guest IDs that are neither currently in use nor have previously been used. Requires Proxmox VE 9.3+.
+func (o OptionsLegacyNextIdPtrOutput) Unique() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *OptionsLegacyNextId) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Unique
+	}).(pulumi.BoolPtrOutput)
 }
 
 // The maximum number for the next free VM ID. Must be less or equal to 999999999
@@ -585,8 +623,12 @@ func (o OptionsLegacyNotifyPtrOutput) ReplicationTarget() pulumi.StringPtrOutput
 }
 
 type OptionsNextId struct {
+	// Reject IDs for new guests outside of the configured `lower` and `upper` boundaries and, with `unique`, IDs that were used before. Unset boundaries default to `100` and `1000000`; `lower` is inclusive and `upper` exclusive. With `unique`, a guest with a fixed ID cannot be created again after it is destroyed, including when Terraform replaces it. Requires Proxmox VE 9.3+.
+	Enforce *bool `pulumi:"enforce"`
 	// The minimum number for the next free VM ID. Must be higher or equal to 100
 	Lower *int `pulumi:"lower"`
+	// Only suggest guest IDs that are neither currently in use nor have previously been used. Requires Proxmox VE 9.3+.
+	Unique *bool `pulumi:"unique"`
 	// The maximum number for the next free VM ID. Must be less or equal to 999999999
 	Upper *int `pulumi:"upper"`
 }
@@ -603,8 +645,12 @@ type OptionsNextIdInput interface {
 }
 
 type OptionsNextIdArgs struct {
+	// Reject IDs for new guests outside of the configured `lower` and `upper` boundaries and, with `unique`, IDs that were used before. Unset boundaries default to `100` and `1000000`; `lower` is inclusive and `upper` exclusive. With `unique`, a guest with a fixed ID cannot be created again after it is destroyed, including when Terraform replaces it. Requires Proxmox VE 9.3+.
+	Enforce pulumi.BoolPtrInput `pulumi:"enforce"`
 	// The minimum number for the next free VM ID. Must be higher or equal to 100
 	Lower pulumi.IntPtrInput `pulumi:"lower"`
+	// Only suggest guest IDs that are neither currently in use nor have previously been used. Requires Proxmox VE 9.3+.
+	Unique pulumi.BoolPtrInput `pulumi:"unique"`
 	// The maximum number for the next free VM ID. Must be less or equal to 999999999
 	Upper pulumi.IntPtrInput `pulumi:"upper"`
 }
@@ -686,9 +732,19 @@ func (o OptionsNextIdOutput) ToOptionsNextIdPtrOutputWithContext(ctx context.Con
 	}).(OptionsNextIdPtrOutput)
 }
 
+// Reject IDs for new guests outside of the configured `lower` and `upper` boundaries and, with `unique`, IDs that were used before. Unset boundaries default to `100` and `1000000`; `lower` is inclusive and `upper` exclusive. With `unique`, a guest with a fixed ID cannot be created again after it is destroyed, including when Terraform replaces it. Requires Proxmox VE 9.3+.
+func (o OptionsNextIdOutput) Enforce() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v OptionsNextId) *bool { return v.Enforce }).(pulumi.BoolPtrOutput)
+}
+
 // The minimum number for the next free VM ID. Must be higher or equal to 100
 func (o OptionsNextIdOutput) Lower() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v OptionsNextId) *int { return v.Lower }).(pulumi.IntPtrOutput)
+}
+
+// Only suggest guest IDs that are neither currently in use nor have previously been used. Requires Proxmox VE 9.3+.
+func (o OptionsNextIdOutput) Unique() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v OptionsNextId) *bool { return v.Unique }).(pulumi.BoolPtrOutput)
 }
 
 // The maximum number for the next free VM ID. Must be less or equal to 999999999
@@ -720,6 +776,16 @@ func (o OptionsNextIdPtrOutput) Elem() OptionsNextIdOutput {
 	}).(OptionsNextIdOutput)
 }
 
+// Reject IDs for new guests outside of the configured `lower` and `upper` boundaries and, with `unique`, IDs that were used before. Unset boundaries default to `100` and `1000000`; `lower` is inclusive and `upper` exclusive. With `unique`, a guest with a fixed ID cannot be created again after it is destroyed, including when Terraform replaces it. Requires Proxmox VE 9.3+.
+func (o OptionsNextIdPtrOutput) Enforce() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *OptionsNextId) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Enforce
+	}).(pulumi.BoolPtrOutput)
+}
+
 // The minimum number for the next free VM ID. Must be higher or equal to 100
 func (o OptionsNextIdPtrOutput) Lower() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *OptionsNextId) *int {
@@ -728,6 +794,16 @@ func (o OptionsNextIdPtrOutput) Lower() pulumi.IntPtrOutput {
 		}
 		return v.Lower
 	}).(pulumi.IntPtrOutput)
+}
+
+// Only suggest guest IDs that are neither currently in use nor have previously been used. Requires Proxmox VE 9.3+.
+func (o OptionsNextIdPtrOutput) Unique() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *OptionsNextId) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Unique
+	}).(pulumi.BoolPtrOutput)
 }
 
 // The maximum number for the next free VM ID. Must be less or equal to 999999999

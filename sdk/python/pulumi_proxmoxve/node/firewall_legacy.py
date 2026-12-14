@@ -31,7 +31,8 @@ class FirewallLegacyArgs:
                  nftables: pulumi.Input[Optional[_builtins.bool]] = None,
                  nosmurfs: pulumi.Input[Optional[_builtins.bool]] = None,
                  smurf_log_level: pulumi.Input[Optional[_builtins.str]] = None,
-                 tcp_flags_log_level: pulumi.Input[Optional[_builtins.str]] = None):
+                 tcp_flags_log_level: pulumi.Input[Optional[_builtins.str]] = None,
+                 tcpflags: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         The set of arguments for constructing a FirewallLegacy resource.
 
@@ -47,7 +48,8 @@ class FirewallLegacyArgs:
         :param pulumi.Input[_builtins.bool] nftables: Enable nftables based firewall (tech preview, defaults to `false`).
         :param pulumi.Input[_builtins.bool] nosmurfs: Enable SMURFS filter (defaults to `true`).
         :param pulumi.Input[_builtins.str] smurf_log_level: Log level for SMURFS filter. Must be one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog` (defaults to `nolog`).
-        :param pulumi.Input[_builtins.str] tcp_flags_log_level: Log level for illegal tcp flags filter. Must be one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog` (defaults to `nolog`).
+        :param pulumi.Input[_builtins.str] tcp_flags_log_level: Log level for illegal tcp flags filter. Must be one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog` (defaults to `nolog`). Has no effect unless `tcpflags` is `true`.
+        :param pulumi.Input[_builtins.bool] tcpflags: Filter illegal combinations of TCP flags (defaults to `false`).
         """
         pulumi.set(__self__, "node_name", node_name)
         if enabled is not None:
@@ -74,6 +76,8 @@ class FirewallLegacyArgs:
             pulumi.set(__self__, "smurf_log_level", smurf_log_level)
         if tcp_flags_log_level is not None:
             pulumi.set(__self__, "tcp_flags_log_level", tcp_flags_log_level)
+        if tcpflags is not None:
+            pulumi.set(__self__, "tcpflags", tcpflags)
 
     @_builtins.property
     @pulumi.getter(name="nodeName")
@@ -223,13 +227,25 @@ class FirewallLegacyArgs:
     @pulumi.getter(name="tcpFlagsLogLevel")
     def tcp_flags_log_level(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Log level for illegal tcp flags filter. Must be one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog` (defaults to `nolog`).
+        Log level for illegal tcp flags filter. Must be one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog` (defaults to `nolog`). Has no effect unless `tcpflags` is `true`.
         """
         return pulumi.get(self, "tcp_flags_log_level")
 
     @tcp_flags_log_level.setter
     def tcp_flags_log_level(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "tcp_flags_log_level", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def tcpflags(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Filter illegal combinations of TCP flags (defaults to `false`).
+        """
+        return pulumi.get(self, "tcpflags")
+
+    @tcpflags.setter
+    def tcpflags(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "tcpflags", value)
 
 
 @pulumi.input_type
@@ -247,7 +263,8 @@ class _FirewallLegacyState:
                  node_name: pulumi.Input[Optional[_builtins.str]] = None,
                  nosmurfs: pulumi.Input[Optional[_builtins.bool]] = None,
                  smurf_log_level: pulumi.Input[Optional[_builtins.str]] = None,
-                 tcp_flags_log_level: pulumi.Input[Optional[_builtins.str]] = None):
+                 tcp_flags_log_level: pulumi.Input[Optional[_builtins.str]] = None,
+                 tcpflags: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         Input properties used for looking up and filtering FirewallLegacy resources.
 
@@ -263,7 +280,8 @@ class _FirewallLegacyState:
         :param pulumi.Input[_builtins.str] node_name: The cluster node name.
         :param pulumi.Input[_builtins.bool] nosmurfs: Enable SMURFS filter (defaults to `true`).
         :param pulumi.Input[_builtins.str] smurf_log_level: Log level for SMURFS filter. Must be one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog` (defaults to `nolog`).
-        :param pulumi.Input[_builtins.str] tcp_flags_log_level: Log level for illegal tcp flags filter. Must be one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog` (defaults to `nolog`).
+        :param pulumi.Input[_builtins.str] tcp_flags_log_level: Log level for illegal tcp flags filter. Must be one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog` (defaults to `nolog`). Has no effect unless `tcpflags` is `true`.
+        :param pulumi.Input[_builtins.bool] tcpflags: Filter illegal combinations of TCP flags (defaults to `false`).
         """
         if enabled is not None:
             pulumi.set(__self__, "enabled", enabled)
@@ -291,6 +309,8 @@ class _FirewallLegacyState:
             pulumi.set(__self__, "smurf_log_level", smurf_log_level)
         if tcp_flags_log_level is not None:
             pulumi.set(__self__, "tcp_flags_log_level", tcp_flags_log_level)
+        if tcpflags is not None:
+            pulumi.set(__self__, "tcpflags", tcpflags)
 
     @_builtins.property
     @pulumi.getter
@@ -440,13 +460,25 @@ class _FirewallLegacyState:
     @pulumi.getter(name="tcpFlagsLogLevel")
     def tcp_flags_log_level(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Log level for illegal tcp flags filter. Must be one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog` (defaults to `nolog`).
+        Log level for illegal tcp flags filter. Must be one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog` (defaults to `nolog`). Has no effect unless `tcpflags` is `true`.
         """
         return pulumi.get(self, "tcp_flags_log_level")
 
     @tcp_flags_log_level.setter
     def tcp_flags_log_level(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "tcp_flags_log_level", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def tcpflags(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Filter illegal combinations of TCP flags (defaults to `false`).
+        """
+        return pulumi.get(self, "tcpflags")
+
+    @tcpflags.setter
+    def tcpflags(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "tcpflags", value)
 
 
 @pulumi.type_token("proxmoxve:node/firewallLegacy:FirewallLegacy")
@@ -468,6 +500,7 @@ class FirewallLegacy(pulumi.CustomResource):
                  nosmurfs: pulumi.Input[Optional[_builtins.bool]] = None,
                  smurf_log_level: pulumi.Input[Optional[_builtins.str]] = None,
                  tcp_flags_log_level: pulumi.Input[Optional[_builtins.str]] = None,
+                 tcpflags: pulumi.Input[Optional[_builtins.bool]] = None,
                  __props__=None):
         """
         > **Deprecated:** Use `node.Firewall` instead. This resource will be removed in v1.0.
@@ -495,6 +528,7 @@ class FirewallLegacy(pulumi.CustomResource):
             nftables=True,
             nosmurfs=True,
             smurf_log_level="alert",
+            tcpflags=True,
             tcp_flags_log_level="alert")
         ```
 
@@ -519,7 +553,8 @@ class FirewallLegacy(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] node_name: The cluster node name.
         :param pulumi.Input[_builtins.bool] nosmurfs: Enable SMURFS filter (defaults to `true`).
         :param pulumi.Input[_builtins.str] smurf_log_level: Log level for SMURFS filter. Must be one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog` (defaults to `nolog`).
-        :param pulumi.Input[_builtins.str] tcp_flags_log_level: Log level for illegal tcp flags filter. Must be one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog` (defaults to `nolog`).
+        :param pulumi.Input[_builtins.str] tcp_flags_log_level: Log level for illegal tcp flags filter. Must be one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog` (defaults to `nolog`). Has no effect unless `tcpflags` is `true`.
+        :param pulumi.Input[_builtins.bool] tcpflags: Filter illegal combinations of TCP flags (defaults to `false`).
         """
         ...
     @overload
@@ -553,6 +588,7 @@ class FirewallLegacy(pulumi.CustomResource):
             nftables=True,
             nosmurfs=True,
             smurf_log_level="alert",
+            tcpflags=True,
             tcp_flags_log_level="alert")
         ```
 
@@ -591,6 +627,7 @@ class FirewallLegacy(pulumi.CustomResource):
                  nosmurfs: pulumi.Input[Optional[_builtins.bool]] = None,
                  smurf_log_level: pulumi.Input[Optional[_builtins.str]] = None,
                  tcp_flags_log_level: pulumi.Input[Optional[_builtins.str]] = None,
+                 tcpflags: pulumi.Input[Optional[_builtins.bool]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -615,6 +652,7 @@ class FirewallLegacy(pulumi.CustomResource):
             __props__.__dict__["nosmurfs"] = nosmurfs
             __props__.__dict__["smurf_log_level"] = smurf_log_level
             __props__.__dict__["tcp_flags_log_level"] = tcp_flags_log_level
+            __props__.__dict__["tcpflags"] = tcpflags
         super(FirewallLegacy, __self__).__init__(
             'proxmoxve:node/firewallLegacy:FirewallLegacy',
             resource_name,
@@ -637,7 +675,8 @@ class FirewallLegacy(pulumi.CustomResource):
             node_name: pulumi.Input[Optional[_builtins.str]] = None,
             nosmurfs: pulumi.Input[Optional[_builtins.bool]] = None,
             smurf_log_level: pulumi.Input[Optional[_builtins.str]] = None,
-            tcp_flags_log_level: pulumi.Input[Optional[_builtins.str]] = None) -> 'FirewallLegacy':
+            tcp_flags_log_level: pulumi.Input[Optional[_builtins.str]] = None,
+            tcpflags: pulumi.Input[Optional[_builtins.bool]] = None) -> 'FirewallLegacy':
         """
         Get an existing FirewallLegacy resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -657,7 +696,8 @@ class FirewallLegacy(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] node_name: The cluster node name.
         :param pulumi.Input[_builtins.bool] nosmurfs: Enable SMURFS filter (defaults to `true`).
         :param pulumi.Input[_builtins.str] smurf_log_level: Log level for SMURFS filter. Must be one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog` (defaults to `nolog`).
-        :param pulumi.Input[_builtins.str] tcp_flags_log_level: Log level for illegal tcp flags filter. Must be one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog` (defaults to `nolog`).
+        :param pulumi.Input[_builtins.str] tcp_flags_log_level: Log level for illegal tcp flags filter. Must be one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog` (defaults to `nolog`). Has no effect unless `tcpflags` is `true`.
+        :param pulumi.Input[_builtins.bool] tcpflags: Filter illegal combinations of TCP flags (defaults to `false`).
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -676,6 +716,7 @@ class FirewallLegacy(pulumi.CustomResource):
         __props__.__dict__["nosmurfs"] = nosmurfs
         __props__.__dict__["smurf_log_level"] = smurf_log_level
         __props__.__dict__["tcp_flags_log_level"] = tcp_flags_log_level
+        __props__.__dict__["tcpflags"] = tcpflags
         return FirewallLegacy(resource_name, opts=opts, __props__=__props__)
 
     @staticmethod
@@ -693,7 +734,8 @@ class FirewallLegacy(pulumi.CustomResource):
             node_name: pulumi.Input[Optional[_builtins.str]] = None,
             nosmurfs: pulumi.Input[Optional[_builtins.bool]] = None,
             smurf_log_level: pulumi.Input[Optional[_builtins.str]] = None,
-            tcp_flags_log_level: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+            tcp_flags_log_level: pulumi.Input[Optional[_builtins.str]] = None,
+            tcpflags: pulumi.Input[Optional[_builtins.bool]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["enabled"] = enabled
         __props__["logLevelForward"] = log_level_forward
@@ -708,6 +750,7 @@ class FirewallLegacy(pulumi.CustomResource):
         __props__["nosmurfs"] = nosmurfs
         __props__["smurfLogLevel"] = smurf_log_level
         __props__["tcpFlagsLogLevel"] = tcp_flags_log_level
+        __props__["tcpflags"] = tcpflags
         return pulumi.runtime.exists_resource(None, 'proxmoxve:node/firewallLegacy:FirewallLegacy', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
@@ -810,7 +853,15 @@ class FirewallLegacy(pulumi.CustomResource):
     @pulumi.getter(name="tcpFlagsLogLevel")
     def tcp_flags_log_level(self) -> pulumi.Output[_builtins.str]:
         """
-        Log level for illegal tcp flags filter. Must be one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog` (defaults to `nolog`).
+        Log level for illegal tcp flags filter. Must be one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog` (defaults to `nolog`). Has no effect unless `tcpflags` is `true`.
         """
         return pulumi.get(self, "tcp_flags_log_level")
+
+    @_builtins.property
+    @pulumi.getter
+    def tcpflags(self) -> pulumi.Output[_builtins.bool]:
+        """
+        Filter illegal combinations of TCP flags (defaults to `false`).
+        """
+        return pulumi.get(self, "tcpflags")
 

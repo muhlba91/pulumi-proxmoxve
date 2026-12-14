@@ -23,6 +23,8 @@ namespace Pulumi.ProxmoxVE.Outputs
         public readonly string? Entrypoint;
         /// <summary>
         /// The hostname. Must be a valid DNS name.
+        /// Changing it updates the container in place; a running container is rebooted for the change to
+        /// take effect.
         /// </summary>
         public readonly string? Hostname;
         /// <summary>

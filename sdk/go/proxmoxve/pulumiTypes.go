@@ -1370,6 +1370,8 @@ type ContainerLegacyInitialization struct {
 	// Command to run as init, optionally with arguments. It may start with an absolute path, relative path, or a binary in `$PATH`.
 	Entrypoint *string `pulumi:"entrypoint"`
 	// The hostname. Must be a valid DNS name.
+	// Changing it updates the container in place; a running container is rebooted for the change to
+	// take effect.
 	Hostname *string `pulumi:"hostname"`
 	// The IP configuration (one block per network
 	// device).
@@ -1397,6 +1399,8 @@ type ContainerLegacyInitializationArgs struct {
 	// Command to run as init, optionally with arguments. It may start with an absolute path, relative path, or a binary in `$PATH`.
 	Entrypoint pulumi.StringPtrInput `pulumi:"entrypoint"`
 	// The hostname. Must be a valid DNS name.
+	// Changing it updates the container in place; a running container is rebooted for the change to
+	// take effect.
 	Hostname pulumi.StringPtrInput `pulumi:"hostname"`
 	// The IP configuration (one block per network
 	// device).
@@ -1495,6 +1499,8 @@ func (o ContainerLegacyInitializationOutput) Entrypoint() pulumi.StringPtrOutput
 }
 
 // The hostname. Must be a valid DNS name.
+// Changing it updates the container in place; a running container is rebooted for the change to
+// take effect.
 func (o ContainerLegacyInitializationOutput) Hostname() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ContainerLegacyInitialization) *string { return v.Hostname }).(pulumi.StringPtrOutput)
 }
@@ -1557,6 +1563,8 @@ func (o ContainerLegacyInitializationPtrOutput) Entrypoint() pulumi.StringPtrOut
 }
 
 // The hostname. Must be a valid DNS name.
+// Changing it updates the container in place; a running container is rebooted for the change to
+// take effect.
 func (o ContainerLegacyInitializationPtrOutput) Hostname() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ContainerLegacyInitialization) *string {
 		if v == nil {

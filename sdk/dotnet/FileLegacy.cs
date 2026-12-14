@@ -63,7 +63,7 @@ namespace Pulumi.ProxmoxVE
     ///         NodeName = "pve",
     ///         SourceFile = new ProxmoxVE.Inputs.FileLegacySourceFileArgs
     ///         {
-    ///             Path = "https://cloud-images.ubuntu.com/jammy/20230929/jammy-server-cloudimg-amd64-disk-kvm.img",
+    ///             Path = "https://cloud-images.ubuntu.com/jammy/current/jammy-server-cloudimg-amd64-disk-kvm.img",
     ///         },
     ///     });
     /// 
@@ -85,7 +85,7 @@ namespace Pulumi.ProxmoxVE
     ///         NodeName = "pve",
     ///         SourceFile = new ProxmoxVE.Inputs.FileLegacySourceFileArgs
     ///         {
-    ///             Path = "https://cloud-images.ubuntu.com/jammy/20230929/jammy-server-cloudimg-amd64-disk-kvm.img",
+    ///             Path = "https://cloud-images.ubuntu.com/jammy/current/jammy-server-cloudimg-amd64-disk-kvm.img",
     ///         },
     ///     });
     /// 

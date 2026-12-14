@@ -4,6 +4,7 @@
 package io.muehlbachler.pulumi.proxmoxve.cluster.outputs;
 
 import com.pulumi.core.annotations.CustomType;
+import java.lang.Boolean;
 import java.lang.Integer;
 import java.util.Objects;
 import java.util.Optional;
@@ -12,10 +13,20 @@ import javax.annotation.Nullable;
 @CustomType
 public final class OptionsLegacyNextId {
     /**
+     * @return Reject IDs for new guests outside of the configured `lower` and `upper` boundaries and, with `unique`, IDs that were used before. Unset boundaries default to `100` and `1000000`; `lower` is inclusive and `upper` exclusive. With `unique`, a guest with a fixed ID cannot be created again after it is destroyed, including when Terraform replaces it. Requires Proxmox VE 9.3+.
+     * 
+     */
+    private @Nullable Boolean enforce;
+    /**
      * @return The minimum number for the next free VM ID. Must be higher or equal to 100
      * 
      */
     private @Nullable Integer lower;
+    /**
+     * @return Only suggest guest IDs that are neither currently in use nor have previously been used. Requires Proxmox VE 9.3+.
+     * 
+     */
+    private @Nullable Boolean unique;
     /**
      * @return The maximum number for the next free VM ID. Must be less or equal to 999999999
      * 
@@ -24,11 +35,25 @@ public final class OptionsLegacyNextId {
 
     private OptionsLegacyNextId() {}
     /**
+     * @return Reject IDs for new guests outside of the configured `lower` and `upper` boundaries and, with `unique`, IDs that were used before. Unset boundaries default to `100` and `1000000`; `lower` is inclusive and `upper` exclusive. With `unique`, a guest with a fixed ID cannot be created again after it is destroyed, including when Terraform replaces it. Requires Proxmox VE 9.3+.
+     * 
+     */
+    public Optional<Boolean> enforce() {
+        return Optional.ofNullable(this.enforce);
+    }
+    /**
      * @return The minimum number for the next free VM ID. Must be higher or equal to 100
      * 
      */
     public Optional<Integer> lower() {
         return Optional.ofNullable(this.lower);
+    }
+    /**
+     * @return Only suggest guest IDs that are neither currently in use nor have previously been used. Requires Proxmox VE 9.3+.
+     * 
+     */
+    public Optional<Boolean> unique() {
+        return Optional.ofNullable(this.unique);
     }
     /**
      * @return The maximum number for the next free VM ID. Must be less or equal to 999999999
@@ -47,19 +72,35 @@ public final class OptionsLegacyNextId {
     }
     @CustomType.Builder
     public static final class Builder {
+        private @Nullable Boolean enforce;
         private @Nullable Integer lower;
+        private @Nullable Boolean unique;
         private @Nullable Integer upper;
         public Builder() {}
         public Builder(OptionsLegacyNextId defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.enforce = defaults.enforce;
     	      this.lower = defaults.lower;
+    	      this.unique = defaults.unique;
     	      this.upper = defaults.upper;
         }
 
         @CustomType.Setter
+        public Builder enforce(@Nullable Boolean enforce) {
+
+            this.enforce = enforce;
+            return this;
+        }
+        @CustomType.Setter
         public Builder lower(@Nullable Integer lower) {
 
             this.lower = lower;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder unique(@Nullable Boolean unique) {
+
+            this.unique = unique;
             return this;
         }
         @CustomType.Setter
@@ -70,7 +111,9 @@ public final class OptionsLegacyNextId {
         }
         public OptionsLegacyNextId build() {
             final var _resultValue = new OptionsLegacyNextId();
+            _resultValue.enforce = enforce;
             _resultValue.lower = lower;
+            _resultValue.unique = unique;
             _resultValue.upper = upper;
             return _resultValue;
         }

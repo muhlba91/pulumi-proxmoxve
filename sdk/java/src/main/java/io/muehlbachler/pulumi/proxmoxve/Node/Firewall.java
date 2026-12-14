@@ -59,6 +59,7 @@ import javax.annotation.Nullable;
  *             .nftables(true)
  *             .nosmurfs(true)
  *             .smurfLogLevel("alert")
+ *             .tcpflags(true)
  *             .tcpFlagsLogLevel("alert")
  *             .build());
  * 
@@ -245,18 +246,32 @@ public class Firewall extends com.pulumi.resources.CustomResource {
         return this.smurfLogLevel;
     }
     /**
-     * Log level for illegal tcp flags filter. Must be one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog` (defaults to `nolog`).
+     * Log level for illegal tcp flags filter. Must be one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog` (defaults to `nolog`). Has no effect unless `tcpflags` is `true`.
      * 
      */
     @Export(name="tcpFlagsLogLevel", refs={String.class}, tree="[0]")
     private Output<String> tcpFlagsLogLevel;
 
     /**
-     * @return Log level for illegal tcp flags filter. Must be one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog` (defaults to `nolog`).
+     * @return Log level for illegal tcp flags filter. Must be one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog` (defaults to `nolog`). Has no effect unless `tcpflags` is `true`.
      * 
      */
     public Output<String> tcpFlagsLogLevel() {
         return this.tcpFlagsLogLevel;
+    }
+    /**
+     * Filter illegal combinations of TCP flags (defaults to `false`).
+     * 
+     */
+    @Export(name="tcpflags", refs={Boolean.class}, tree="[0]")
+    private Output<Boolean> tcpflags;
+
+    /**
+     * @return Filter illegal combinations of TCP flags (defaults to `false`).
+     * 
+     */
+    public Output<Boolean> tcpflags() {
+        return this.tcpflags;
     }
 
     /**

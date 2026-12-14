@@ -68,7 +68,7 @@ class ContainerLegacyArgs:
                referenced in its configuration (defaults to `false`). Unlike the VM
                resource, this is opt-in for containers so that deliberately detached
                volumes are not removed on destroy.
-        :param pulumi.Input[_builtins.str] description: The description.
+        :param pulumi.Input[_builtins.str] description: The description of the container. Defaults to an empty string. Changing it updates the container in place (no re-creation).
         :param pulumi.Input[Sequence[pulumi.Input['ContainerLegacyDevicePassthroughArgs']]] device_passthroughs: Device to pass through to the container (multiple blocks supported).
         :param pulumi.Input['ContainerLegacyDiskArgs'] disk: The root filesystem (rootfs) storage configuration.
                Selects the Proxmox storage pool the container's root volume is created
@@ -275,7 +275,7 @@ class ContainerLegacyArgs:
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The description.
+        The description of the container. Defaults to an empty string. Changing it updates the container in place (no re-creation).
         """
         return pulumi.get(self, "description")
 
@@ -719,7 +719,7 @@ class _ContainerLegacyState:
                referenced in its configuration (defaults to `false`). Unlike the VM
                resource, this is opt-in for containers so that deliberately detached
                volumes are not removed on destroy.
-        :param pulumi.Input[_builtins.str] description: The description.
+        :param pulumi.Input[_builtins.str] description: The description of the container. Defaults to an empty string. Changing it updates the container in place (no re-creation).
         :param pulumi.Input[Sequence[pulumi.Input['ContainerLegacyDevicePassthroughArgs']]] device_passthroughs: Device to pass through to the container (multiple blocks supported).
         :param pulumi.Input['ContainerLegacyDiskArgs'] disk: The root filesystem (rootfs) storage configuration.
                Selects the Proxmox storage pool the container's root volume is created
@@ -922,7 +922,7 @@ class _ContainerLegacyState:
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The description.
+        The description of the container. Defaults to an empty string. Changing it updates the container in place (no re-creation).
         """
         return pulumi.get(self, "description")
 
@@ -1416,11 +1416,11 @@ class ContainerLegacy(pulumi.CustomResource):
         import pulumi_std as std
         import pulumi_tls as tls
 
-        ubuntu2504_lxc_img = proxmoxve.download.FileLegacy("ubuntu_2504_lxc_img",
+        ubuntu2404_lxc_img = proxmoxve.download.File("ubuntu_2404_lxc_img",
             content_type="vztmpl",
             datastore_id="local",
             node_name="first-node",
-            url="https://mirrors.servercentral.com/ubuntu-cloud-images/releases/25.04/release/ubuntu-25.04-server-cloudimg-amd64-root.tar.xz")
+            url="https://cloud-images.ubuntu.com/minimal/releases/noble/release/ubuntu-24.04-minimal-cloudimg-amd64-root.tar.xz")
         ubuntu_container_password = random.RandomPassword("ubuntu_container_password",
             length=16,
             override_special="_%@",
@@ -1456,7 +1456,7 @@ class ContainerLegacy(pulumi.CustomResource):
                 "size": 4,
             },
             operating_system={
-                "template_file_id": ubuntu2504_lxc_img.id,
+                "template_file_id": ubuntu2404_lxc_img.id,
                 "type": "ubuntu",
             },
             startup={
@@ -1670,7 +1670,7 @@ class ContainerLegacy(pulumi.CustomResource):
                referenced in its configuration (defaults to `false`). Unlike the VM
                resource, this is opt-in for containers so that deliberately detached
                volumes are not removed on destroy.
-        :param pulumi.Input[_builtins.str] description: The description.
+        :param pulumi.Input[_builtins.str] description: The description of the container. Defaults to an empty string. Changing it updates the container in place (no re-creation).
         :param pulumi.Input[Sequence[pulumi.Input[Union['ContainerLegacyDevicePassthroughArgs', 'ContainerLegacyDevicePassthroughArgsDict', 'outputs.ContainerLegacyDevicePassthrough']]]] device_passthroughs: Device to pass through to the container (multiple blocks supported).
         :param pulumi.Input[Union['ContainerLegacyDiskArgs', 'ContainerLegacyDiskArgsDict', 'outputs.ContainerLegacyDisk']] disk: The root filesystem (rootfs) storage configuration.
                Selects the Proxmox storage pool the container's root volume is created
@@ -1766,11 +1766,11 @@ class ContainerLegacy(pulumi.CustomResource):
         import pulumi_std as std
         import pulumi_tls as tls
 
-        ubuntu2504_lxc_img = proxmoxve.download.FileLegacy("ubuntu_2504_lxc_img",
+        ubuntu2404_lxc_img = proxmoxve.download.File("ubuntu_2404_lxc_img",
             content_type="vztmpl",
             datastore_id="local",
             node_name="first-node",
-            url="https://mirrors.servercentral.com/ubuntu-cloud-images/releases/25.04/release/ubuntu-25.04-server-cloudimg-amd64-root.tar.xz")
+            url="https://cloud-images.ubuntu.com/minimal/releases/noble/release/ubuntu-24.04-minimal-cloudimg-amd64-root.tar.xz")
         ubuntu_container_password = random.RandomPassword("ubuntu_container_password",
             length=16,
             override_special="_%@",
@@ -1806,7 +1806,7 @@ class ContainerLegacy(pulumi.CustomResource):
                 "size": 4,
             },
             operating_system={
-                "template_file_id": ubuntu2504_lxc_img.id,
+                "template_file_id": ubuntu2404_lxc_img.id,
                 "type": "ubuntu",
             },
             startup={
@@ -2170,7 +2170,7 @@ class ContainerLegacy(pulumi.CustomResource):
                referenced in its configuration (defaults to `false`). Unlike the VM
                resource, this is opt-in for containers so that deliberately detached
                volumes are not removed on destroy.
-        :param pulumi.Input[_builtins.str] description: The description.
+        :param pulumi.Input[_builtins.str] description: The description of the container. Defaults to an empty string. Changing it updates the container in place (no re-creation).
         :param pulumi.Input[Sequence[pulumi.Input[Union['ContainerLegacyDevicePassthroughArgs', 'ContainerLegacyDevicePassthroughArgsDict', 'outputs.ContainerLegacyDevicePassthrough']]]] device_passthroughs: Device to pass through to the container (multiple blocks supported).
         :param pulumi.Input[Union['ContainerLegacyDiskArgs', 'ContainerLegacyDiskArgsDict', 'outputs.ContainerLegacyDisk']] disk: The root filesystem (rootfs) storage configuration.
                Selects the Proxmox storage pool the container's root volume is created
@@ -2402,7 +2402,7 @@ class ContainerLegacy(pulumi.CustomResource):
     @pulumi.getter
     def description(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The description.
+        The description of the container. Defaults to an empty string. Changing it updates the container in place (no re-creation).
         """
         return pulumi.get(self, "description")
 

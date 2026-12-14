@@ -927,6 +927,8 @@ class ContainerLegacyInitializationArgsDict(TypedDict):
     hostname: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The hostname. Must be a valid DNS name.
+    Changing it updates the container in place; a running container is rebooted for the change to
+    take effect.
     """
     ip_configs: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['ContainerLegacyInitializationIpConfigArgsDict']]]]]
     """
@@ -952,6 +954,8 @@ class ContainerLegacyInitializationArgs:
         :param pulumi.Input['ContainerLegacyInitializationDnsArgs'] dns: The DNS configuration.
         :param pulumi.Input[_builtins.str] entrypoint: Command to run as init, optionally with arguments. It may start with an absolute path, relative path, or a binary in `$PATH`.
         :param pulumi.Input[_builtins.str] hostname: The hostname. Must be a valid DNS name.
+               Changing it updates the container in place; a running container is rebooted for the change to
+               take effect.
         :param pulumi.Input[Sequence[pulumi.Input['ContainerLegacyInitializationIpConfigArgs']]] ip_configs: The IP configuration (one block per network
                device).
         :param pulumi.Input['ContainerLegacyInitializationUserAccountArgs'] user_account: The user account configuration. It only applies when the
@@ -998,6 +1002,8 @@ class ContainerLegacyInitializationArgs:
     def hostname(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The hostname. Must be a valid DNS name.
+        Changing it updates the container in place; a running container is rebooted for the change to
+        take effect.
         """
         return pulumi.get(self, "hostname")
 

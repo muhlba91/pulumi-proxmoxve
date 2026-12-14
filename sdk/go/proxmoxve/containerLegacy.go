@@ -43,11 +43,11 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			ubuntu2504LxcImg, err := download.NewFileLegacy(ctx, "ubuntu_2504_lxc_img", &download.FileLegacyArgs{
+//			ubuntu2404LxcImg, err := download.NewFile(ctx, "ubuntu_2404_lxc_img", &download.FileArgs{
 //				ContentType: pulumi.String("vztmpl"),
 //				DatastoreId: pulumi.String("local"),
 //				NodeName:    pulumi.String("first-node"),
-//				Url:         pulumi.String("https://mirrors.servercentral.com/ubuntu-cloud-images/releases/25.04/release/ubuntu-25.04-server-cloudimg-amd64-root.tar.xz"),
+//				Url:         pulumi.String("https://cloud-images.ubuntu.com/minimal/releases/noble/release/ubuntu-24.04-minimal-cloudimg-amd64-root.tar.xz"),
 //			})
 //			if err != nil {
 //				return err
@@ -103,7 +103,7 @@ import (
 //					Size:        pulumi.Int(4),
 //				},
 //				OperatingSystem: &proxmoxve.ContainerLegacyOperatingSystemArgs{
-//					TemplateFileId: ubuntu2504LxcImg.ID(),
+//					TemplateFileId: ubuntu2404LxcImg.ID(),
 //					Type:           pulumi.String("ubuntu"),
 //				},
 //				Startup: &proxmoxve.ContainerLegacyStartupArgs{
@@ -368,7 +368,7 @@ type ContainerLegacy struct {
 	// resource, this is opt-in for containers so that deliberately detached
 	// volumes are not removed on destroy.
 	DeleteUnreferencedDisksOnDestroy pulumi.BoolPtrOutput `pulumi:"deleteUnreferencedDisksOnDestroy"`
-	// The description.
+	// The description of the container. Defaults to an empty string. Changing it updates the container in place (no re-creation).
 	Description pulumi.StringPtrOutput `pulumi:"description"`
 	// Device to pass through to the container (multiple blocks supported).
 	DevicePassthroughs ContainerLegacyDevicePassthroughArrayOutput `pulumi:"devicePassthroughs"`
@@ -518,7 +518,7 @@ type containerLegacyState struct {
 	// resource, this is opt-in for containers so that deliberately detached
 	// volumes are not removed on destroy.
 	DeleteUnreferencedDisksOnDestroy *bool `pulumi:"deleteUnreferencedDisksOnDestroy"`
-	// The description.
+	// The description of the container. Defaults to an empty string. Changing it updates the container in place (no re-creation).
 	Description *string `pulumi:"description"`
 	// Device to pass through to the container (multiple blocks supported).
 	DevicePassthroughs []ContainerLegacyDevicePassthrough `pulumi:"devicePassthroughs"`
@@ -636,7 +636,7 @@ type ContainerLegacyState struct {
 	// resource, this is opt-in for containers so that deliberately detached
 	// volumes are not removed on destroy.
 	DeleteUnreferencedDisksOnDestroy pulumi.BoolPtrInput
-	// The description.
+	// The description of the container. Defaults to an empty string. Changing it updates the container in place (no re-creation).
 	Description pulumi.StringPtrInput
 	// Device to pass through to the container (multiple blocks supported).
 	DevicePassthroughs ContainerLegacyDevicePassthroughArrayInput
@@ -764,7 +764,7 @@ type containerLegacyArgs struct {
 	// resource, this is opt-in for containers so that deliberately detached
 	// volumes are not removed on destroy.
 	DeleteUnreferencedDisksOnDestroy *bool `pulumi:"deleteUnreferencedDisksOnDestroy"`
-	// The description.
+	// The description of the container. Defaults to an empty string. Changing it updates the container in place (no re-creation).
 	Description *string `pulumi:"description"`
 	// Device to pass through to the container (multiple blocks supported).
 	DevicePassthroughs []ContainerLegacyDevicePassthrough `pulumi:"devicePassthroughs"`
@@ -879,7 +879,7 @@ type ContainerLegacyArgs struct {
 	// resource, this is opt-in for containers so that deliberately detached
 	// volumes are not removed on destroy.
 	DeleteUnreferencedDisksOnDestroy pulumi.BoolPtrInput
-	// The description.
+	// The description of the container. Defaults to an empty string. Changing it updates the container in place (no re-creation).
 	Description pulumi.StringPtrInput
 	// Device to pass through to the container (multiple blocks supported).
 	DevicePassthroughs ContainerLegacyDevicePassthroughArrayInput
@@ -1091,7 +1091,7 @@ func (o ContainerLegacyOutput) DeleteUnreferencedDisksOnDestroy() pulumi.BoolPtr
 	return o.ApplyT(func(v *ContainerLegacy) pulumi.BoolPtrOutput { return v.DeleteUnreferencedDisksOnDestroy }).(pulumi.BoolPtrOutput)
 }
 
-// The description.
+// The description of the container. Defaults to an empty string. Changing it updates the container in place (no re-creation).
 func (o ContainerLegacyOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ContainerLegacy) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }

@@ -556,14 +556,14 @@ public class VmLegacy extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.deleteUnreferencedDisksOnDestroy);
     }
     /**
-     * The description.
+     * The description of the VM. Defaults to an empty string. Changing it updates the VM in place (no re-creation).
      * 
      */
     @Export(name="description", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> description;
 
     /**
-     * @return The description.
+     * @return The description of the VM. Defaults to an empty string. Changing it updates the VM in place (no re-creation).
      * 
      */
     public Output<Optional<String>> description() {
@@ -654,14 +654,14 @@ public class VmLegacy extends com.pulumi.resources.CustomResource {
         return this.hotplug;
     }
     /**
-     * The cloud-init configuration.
+     * The cloud-init configuration. To pass a full cloud-config without SSH or snippets, see `proxmoxve.cloudinit.Bootstrap`.
      * 
      */
     @Export(name="initialization", refs={VmLegacyInitialization.class}, tree="[0]")
     private Output</* @Nullable */ VmLegacyInitialization> initialization;
 
     /**
-     * @return The cloud-init configuration.
+     * @return The cloud-init configuration. To pass a full cloud-config without SSH or snippets, see `proxmoxve.cloudinit.Bootstrap`.
      * 
      */
     public Output<Optional<VmLegacyInitialization>> initialization() {

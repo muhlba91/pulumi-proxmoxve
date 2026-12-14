@@ -422,7 +422,7 @@ namespace Pulumi.ProxmoxVE
         public Output<bool?> DeleteUnreferencedDisksOnDestroy { get; private set; } = null!;
 
         /// <summary>
-        /// The description.
+        /// The description of the VM. Defaults to an empty string. Changing it updates the VM in place (no re-creation).
         /// </summary>
         [Output("description")]
         public Output<string?> Description { get; private set; } = null!;
@@ -465,7 +465,7 @@ namespace Pulumi.ProxmoxVE
         public Output<string> Hotplug { get; private set; } = null!;
 
         /// <summary>
-        /// The cloud-init configuration.
+        /// The cloud-init configuration. To pass a full cloud-config without SSH or snippets, see `proxmoxve.cloudinit.Bootstrap`.
         /// </summary>
         [Output("initialization")]
         public Output<Outputs.VmLegacyInitialization?> Initialization { get; private set; } = null!;
@@ -883,7 +883,7 @@ namespace Pulumi.ProxmoxVE
         public Input<bool>? DeleteUnreferencedDisksOnDestroy { get; set; }
 
         /// <summary>
-        /// The description.
+        /// The description of the VM. Defaults to an empty string. Changing it updates the VM in place (no re-creation).
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
@@ -938,7 +938,7 @@ namespace Pulumi.ProxmoxVE
         public Input<string>? Hotplug { get; set; }
 
         /// <summary>
-        /// The cloud-init configuration.
+        /// The cloud-init configuration. To pass a full cloud-config without SSH or snippets, see `proxmoxve.cloudinit.Bootstrap`.
         /// </summary>
         [Input("initialization")]
         public Input<Inputs.VmLegacyInitializationArgs>? Initialization { get; set; }
@@ -1344,7 +1344,7 @@ namespace Pulumi.ProxmoxVE
         public Input<bool>? DeleteUnreferencedDisksOnDestroy { get; set; }
 
         /// <summary>
-        /// The description.
+        /// The description of the VM. Defaults to an empty string. Changing it updates the VM in place (no re-creation).
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
@@ -1399,7 +1399,7 @@ namespace Pulumi.ProxmoxVE
         public Input<string>? Hotplug { get; set; }
 
         /// <summary>
-        /// The cloud-init configuration.
+        /// The cloud-init configuration. To pass a full cloud-config without SSH or snippets, see `proxmoxve.cloudinit.Bootstrap`.
         /// </summary>
         [Input("initialization")]
         public Input<Inputs.VmLegacyInitializationGetArgs>? Initialization { get; set; }

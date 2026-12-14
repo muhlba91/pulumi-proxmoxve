@@ -72,7 +72,7 @@ class OptionsLegacyArgs:
         :param pulumi.Input[_builtins.int] max_workers: Defines how many workers (per node) are maximal started on actions like 'stopall VMs' or task from the ha-manager.
         :param pulumi.Input[_builtins.str] migration_cidr: Cluster wide migration network CIDR.
         :param pulumi.Input[_builtins.str] migration_type: Cluster wide migration type. Must be `secure` | `insecure` (default is `secure`).
-        :param pulumi.Input['OptionsLegacyNextIdArgs'] next_id: The ranges for the next free VM ID auto-selection pool.
+        :param pulumi.Input['OptionsLegacyNextIdArgs'] next_id: The range for the next free VM ID auto-selection pool, and whether new guest IDs must be unique or within that range.
         :param pulumi.Input['OptionsLegacyNotifyArgs'] notify: Cluster-wide notification settings.
         """
         if bandwidth_limit_clone is not None:
@@ -406,7 +406,7 @@ class OptionsLegacyArgs:
     @pulumi.getter(name="nextId")
     def next_id(self) -> pulumi.Input[Optional['OptionsLegacyNextIdArgs']]:
         """
-        The ranges for the next free VM ID auto-selection pool.
+        The range for the next free VM ID auto-selection pool, and whether new guest IDs must be unique or within that range.
         """
         return pulumi.get(self, "next_id")
 
@@ -481,7 +481,7 @@ class _OptionsLegacyState:
         :param pulumi.Input[_builtins.int] max_workers: Defines how many workers (per node) are maximal started on actions like 'stopall VMs' or task from the ha-manager.
         :param pulumi.Input[_builtins.str] migration_cidr: Cluster wide migration network CIDR.
         :param pulumi.Input[_builtins.str] migration_type: Cluster wide migration type. Must be `secure` | `insecure` (default is `secure`).
-        :param pulumi.Input['OptionsLegacyNextIdArgs'] next_id: The ranges for the next free VM ID auto-selection pool.
+        :param pulumi.Input['OptionsLegacyNextIdArgs'] next_id: The range for the next free VM ID auto-selection pool, and whether new guest IDs must be unique or within that range.
         :param pulumi.Input['OptionsLegacyNotifyArgs'] notify: Cluster-wide notification settings.
         """
         if bandwidth_limit_clone is not None:
@@ -815,7 +815,7 @@ class _OptionsLegacyState:
     @pulumi.getter(name="nextId")
     def next_id(self) -> pulumi.Input[Optional['OptionsLegacyNextIdArgs']]:
         """
-        The ranges for the next free VM ID auto-selection pool.
+        The range for the next free VM ID auto-selection pool, and whether new guest IDs must be unique or within that range.
         """
         return pulumi.get(self, "next_id")
 
@@ -937,7 +937,7 @@ class OptionsLegacy(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] max_workers: Defines how many workers (per node) are maximal started on actions like 'stopall VMs' or task from the ha-manager.
         :param pulumi.Input[_builtins.str] migration_cidr: Cluster wide migration network CIDR.
         :param pulumi.Input[_builtins.str] migration_type: Cluster wide migration type. Must be `secure` | `insecure` (default is `secure`).
-        :param pulumi.Input[Union['OptionsLegacyNextIdArgs', 'OptionsLegacyNextIdArgsDict', 'outputs.OptionsLegacyNextId']] next_id: The ranges for the next free VM ID auto-selection pool.
+        :param pulumi.Input[Union['OptionsLegacyNextIdArgs', 'OptionsLegacyNextIdArgsDict', 'outputs.OptionsLegacyNextId']] next_id: The range for the next free VM ID auto-selection pool, and whether new guest IDs must be unique or within that range.
         :param pulumi.Input[Union['OptionsLegacyNotifyArgs', 'OptionsLegacyNotifyArgsDict', 'outputs.OptionsLegacyNotify']] notify: Cluster-wide notification settings.
         """
         ...
@@ -1129,7 +1129,7 @@ class OptionsLegacy(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] max_workers: Defines how many workers (per node) are maximal started on actions like 'stopall VMs' or task from the ha-manager.
         :param pulumi.Input[_builtins.str] migration_cidr: Cluster wide migration network CIDR.
         :param pulumi.Input[_builtins.str] migration_type: Cluster wide migration type. Must be `secure` | `insecure` (default is `secure`).
-        :param pulumi.Input[Union['OptionsLegacyNextIdArgs', 'OptionsLegacyNextIdArgsDict', 'outputs.OptionsLegacyNextId']] next_id: The ranges for the next free VM ID auto-selection pool.
+        :param pulumi.Input[Union['OptionsLegacyNextIdArgs', 'OptionsLegacyNextIdArgsDict', 'outputs.OptionsLegacyNextId']] next_id: The range for the next free VM ID auto-selection pool, and whether new guest IDs must be unique or within that range.
         :param pulumi.Input[Union['OptionsLegacyNotifyArgs', 'OptionsLegacyNotifyArgsDict', 'outputs.OptionsLegacyNotify']] notify: Cluster-wide notification settings.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -1407,7 +1407,7 @@ class OptionsLegacy(pulumi.CustomResource):
     @pulumi.getter(name="nextId")
     def next_id(self) -> pulumi.Output[Optional['outputs.OptionsLegacyNextId']]:
         """
-        The ranges for the next free VM ID auto-selection pool.
+        The range for the next free VM ID auto-selection pool, and whether new guest IDs must be unique or within that range.
         """
         return pulumi.get(self, "next_id")
 

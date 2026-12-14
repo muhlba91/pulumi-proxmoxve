@@ -27,7 +27,8 @@ class BootstrapArgs:
                  meta_data: pulumi.Input[Optional[_builtins.str]] = None,
                  network_config: pulumi.Input[Optional[_builtins.str]] = None,
                  timeout: pulumi.Input[Optional[_builtins.int]] = None,
-                 vendor_data: pulumi.Input[Optional[_builtins.str]] = None):
+                 vendor_data: pulumi.Input[Optional[_builtins.str]] = None,
+                 wait_for: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a Bootstrap resource.
 
@@ -38,8 +39,9 @@ class BootstrapArgs:
         :param pulumi.Input[_builtins.str] interface: The slot to attach the seed ISO to, one of `ide[0-3]`, `sata[0-5]` or `scsi[0-30]`. Defaults to `ide0`. The slot must be free or hold an empty CD-ROM (`file_id = "none"`); on a free slot an empty CD-ROM stays after the bootstrap. Creation fails if the slot holds a disk or an ISO. Avoid `ide3` when the VM has no `cdrom` block: the VM resource manages that slot by default and removes the leftover CD-ROM on the next apply.
         :param pulumi.Input[_builtins.str] meta_data: The `meta-data` file contents. Defaults to `instance-id` and `local-hostname` set to the VM name.
         :param pulumi.Input[_builtins.str] network_config: The `network-config` file contents (network config version 1 or 2).
-        :param pulumi.Input[_builtins.int] timeout: How long to wait for cloud-init to finish, in seconds. Defaults to `1800`. After a timeout the seed ISO stays attached; while it is on a local datastore, the VM can't be migrated. Replacing the VM removes it.
+        :param pulumi.Input[_builtins.int] timeout: How long to wait for cloud-init to finish (or, with `wait_for = "poweroff"`, for the guest to power off), in seconds. Defaults to `1800`. After a timeout the seed ISO stays attached; while it is on a local datastore, the VM can't be migrated. Replacing the VM removes it.
         :param pulumi.Input[_builtins.str] vendor_data: The `vendor-data` file contents.
+        :param pulumi.Input[_builtins.str] wait_for: How to tell that the bootstrap finished. Unset or `guest_agent`: read cloud-init's result through the QEMU guest agent, and fail if cloud-init reported errors. `poweroff`: wait for the guest to power itself off, without the guest agent, then remove the seed ISO and start the VM again. `user_data` must end by powering the guest off, errors in it aren't detected, and the IPv4 wait is skipped. Use it for guests without a working agent, such as Windows with cloudbase-init. Changing it after creation has no effect.
         """
         pulumi.set(__self__, "datastore_id", datastore_id)
         pulumi.set(__self__, "user_data", user_data)
@@ -56,6 +58,8 @@ class BootstrapArgs:
             pulumi.set(__self__, "timeout", timeout)
         if vendor_data is not None:
             pulumi.set(__self__, "vendor_data", vendor_data)
+        if wait_for is not None:
+            pulumi.set(__self__, "wait_for", wait_for)
 
     @_builtins.property
     @pulumi.getter(name="datastoreId")
@@ -145,7 +149,7 @@ class BootstrapArgs:
     @pulumi.getter
     def timeout(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        How long to wait for cloud-init to finish, in seconds. Defaults to `1800`. After a timeout the seed ISO stays attached; while it is on a local datastore, the VM can't be migrated. Replacing the VM removes it.
+        How long to wait for cloud-init to finish (or, with `wait_for = "poweroff"`, for the guest to power off), in seconds. Defaults to `1800`. After a timeout the seed ISO stays attached; while it is on a local datastore, the VM can't be migrated. Replacing the VM removes it.
         """
         return pulumi.get(self, "timeout")
 
@@ -165,6 +169,18 @@ class BootstrapArgs:
     def vendor_data(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "vendor_data", value)
 
+    @_builtins.property
+    @pulumi.getter(name="waitFor")
+    def wait_for(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        How to tell that the bootstrap finished. Unset or `guest_agent`: read cloud-init's result through the QEMU guest agent, and fail if cloud-init reported errors. `poweroff`: wait for the guest to power itself off, without the guest agent, then remove the seed ISO and start the VM again. `user_data` must end by powering the guest off, errors in it aren't detected, and the IPv4 wait is skipped. Use it for guests without a working agent, such as Windows with cloudbase-init. Changing it after creation has no effect.
+        """
+        return pulumi.get(self, "wait_for")
+
+    @wait_for.setter
+    def wait_for(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "wait_for", value)
+
 
 @pulumi.input_type
 class _BootstrapState:
@@ -180,7 +196,8 @@ class _BootstrapState:
                  timeout: pulumi.Input[Optional[_builtins.int]] = None,
                  user_data: pulumi.Input[Optional[_builtins.str]] = None,
                  vendor_data: pulumi.Input[Optional[_builtins.str]] = None,
-                 vm_id: pulumi.Input[Optional[_builtins.int]] = None):
+                 vm_id: pulumi.Input[Optional[_builtins.int]] = None,
+                 wait_for: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering Bootstrap resources.
 
@@ -192,10 +209,11 @@ class _BootstrapState:
         :param pulumi.Input[_builtins.str] network_config: The `network-config` file contents (network config version 1 or 2).
         :param pulumi.Input[_builtins.str] node_name: The node the VM was last seen on. It follows migrations, and is used to find the VM when the cluster's resource list misses it.
         :param pulumi.Input[_builtins.str] seed_file_id: The volume ID of the seed ISO this resource uploaded, while it is still on the datastore (after a failed or interrupted bootstrap). Empty otherwise; refresh clears it once the file is gone. Destroying the resource deletes only this file.
-        :param pulumi.Input[_builtins.int] timeout: How long to wait for cloud-init to finish, in seconds. Defaults to `1800`. After a timeout the seed ISO stays attached; while it is on a local datastore, the VM can't be migrated. Replacing the VM removes it.
+        :param pulumi.Input[_builtins.int] timeout: How long to wait for cloud-init to finish (or, with `wait_for = "poweroff"`, for the guest to power off), in seconds. Defaults to `1800`. After a timeout the seed ISO stays attached; while it is on a local datastore, the VM can't be migrated. Replacing the VM removes it.
         :param pulumi.Input[_builtins.str] user_data: The `user-data` file contents, e.g. a `#cloud-config` document.
         :param pulumi.Input[_builtins.str] vendor_data: The `vendor-data` file contents.
         :param pulumi.Input[_builtins.int] vm_id: The VM to bootstrap.
+        :param pulumi.Input[_builtins.str] wait_for: How to tell that the bootstrap finished. Unset or `guest_agent`: read cloud-init's result through the QEMU guest agent, and fail if cloud-init reported errors. `poweroff`: wait for the guest to power itself off, without the guest agent, then remove the seed ISO and start the VM again. `user_data` must end by powering the guest off, errors in it aren't detected, and the IPv4 wait is skipped. Use it for guests without a working agent, such as Windows with cloudbase-init. Changing it after creation has no effect.
         """
         if datastore_id is not None:
             pulumi.set(__self__, "datastore_id", datastore_id)
@@ -221,6 +239,8 @@ class _BootstrapState:
             pulumi.set(__self__, "vendor_data", vendor_data)
         if vm_id is not None:
             pulumi.set(__self__, "vm_id", vm_id)
+        if wait_for is not None:
+            pulumi.set(__self__, "wait_for", wait_for)
 
     @_builtins.property
     @pulumi.getter(name="datastoreId")
@@ -322,7 +342,7 @@ class _BootstrapState:
     @pulumi.getter
     def timeout(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        How long to wait for cloud-init to finish, in seconds. Defaults to `1800`. After a timeout the seed ISO stays attached; while it is on a local datastore, the VM can't be migrated. Replacing the VM removes it.
+        How long to wait for cloud-init to finish (or, with `wait_for = "poweroff"`, for the guest to power off), in seconds. Defaults to `1800`. After a timeout the seed ISO stays attached; while it is on a local datastore, the VM can't be migrated. Replacing the VM removes it.
         """
         return pulumi.get(self, "timeout")
 
@@ -366,6 +386,18 @@ class _BootstrapState:
     def vm_id(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "vm_id", value)
 
+    @_builtins.property
+    @pulumi.getter(name="waitFor")
+    def wait_for(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        How to tell that the bootstrap finished. Unset or `guest_agent`: read cloud-init's result through the QEMU guest agent, and fail if cloud-init reported errors. `poweroff`: wait for the guest to power itself off, without the guest agent, then remove the seed ISO and start the VM again. `user_data` must end by powering the guest off, errors in it aren't detected, and the IPv4 wait is skipped. Use it for guests without a working agent, such as Windows with cloudbase-init. Changing it after creation has no effect.
+        """
+        return pulumi.get(self, "wait_for")
+
+    @wait_for.setter
+    def wait_for(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "wait_for", value)
+
 
 @pulumi.type_token("proxmoxve:cloudinit/bootstrap:Bootstrap")
 class Bootstrap(pulumi.CustomResource):
@@ -382,6 +414,7 @@ class Bootstrap(pulumi.CustomResource):
                  user_data: pulumi.Input[Optional[_builtins.str]] = None,
                  vendor_data: pulumi.Input[Optional[_builtins.str]] = None,
                  vm_id: pulumi.Input[Optional[_builtins.int]] = None,
+                 wait_for: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         Bootstraps a stopped VM with cloud-init through a temporary NoCloud seed ISO, without SSH. The ISO is removed once cloud-init finishes, so the VM can be migrated freely.
@@ -391,7 +424,8 @@ class Bootstrap(pulumi.CustomResource):
         Creation checks these before uploading anything, and fails without changing the VM if one is missing:
 
         - The VM is stopped: create it with `started = false`.
-        - The guest agent is enabled (`agent { enabled = true }`).
+        - The guest agent is enabled (`agent { enabled = true }`), unless `wait_for = "poweroff"`.
+        - With `wait_for = "poweroff"`: the VM allows reboots (Proxmox's `reboot` option isn't `0`) and isn't managed by HA, because either would stop or start the VM behind the resource's back.
         - `interface` (default `ide0`) is a free slot or an empty CD-ROM (`cdrom { interface = "ide0" file_id = "none" }`). On a free slot an empty CD-ROM stays after the bootstrap. Avoid `ide3` when the VM has no `cdrom` block: the VM resource manages that slot by default and removes the leftover CD-ROM on the next apply.
         - The VM has no Proxmox cloud-init drive (no `initialization` block). For a clone of a template that has one, replace the drive with an empty CD-ROM on the same slot and set `interface` to it.
 
@@ -399,14 +433,18 @@ class Bootstrap(pulumi.CustomResource):
 
         - `lifecycle { ignore_changes = [started] }` on the VM; otherwise the next apply stops it again.
         - `qemu-guest-agent` installed in the guest. Installing it from the same `user_data` works; without it, the bootstrap waits for `timeout` and fails.
-        - A Linux guest with cloud-init. cloudbase-init (Windows) doesn't write the result file the resource waits for, so the bootstrap times out.
+        - A Linux guest with cloud-init. cloudbase-init (Windows) doesn't write the result file the resource waits for, so the bootstrap times out; use `wait_for = "poweroff"` instead.
         - A guest agent that can read `/run/cloud-init/result.json`. RHEL-family images (RHEL, Rocky, AlmaLinux) block that by default; see RHEL-family guests.
+
+        With `wait_for = "poweroff"` the last three don't apply; `user_data` must power the guest off instead.
 
         ## How it works
 
         On create, the resource looks up the VM's node, builds the [NoCloud](https://docs.cloud-init.io/en/latest/reference/datasources/nocloud.html) seed ISO and uploads it as `file_name` to `datastore_id` on that node. It attaches the ISO, starts the VM, and reads `/run/cloud-init/result.json` through the guest agent until cloud-init finishes. The wait carries on through reboots that cloud-init triggers itself, such as `package_reboot_if_required`. Then it ejects and deletes the ISO, so nothing is left on the node and the VM can be migrated freely.
 
         Afterwards it waits up to 2 minutes for every network device to get an IPv4 address. If an address is still missing, or the agent doesn't report the network interfaces, creation only warns: `ipv4_addresses` is incomplete or empty, and later refreshes fill it in.
+
+        With `wait_for = "poweroff"` the wait and the steps after it are different; see Guests without the guest agent.
 
         The resource never overwrites or deletes a file it didn't upload. If `file_name` already exists on the datastore, creation fails. A custom `file_name` must be unique on the datastore across all configurations that bootstrap VMs there. The default name is unique per VM ID within one cluster; when several clusters share an ISO datastore, set `file_name` to a name unique across them, e.g. one that includes the cluster name.
 
@@ -424,6 +462,24 @@ class Bootstrap(pulumi.CustomResource):
         Until `runcmd` restarts the agent, `TF_LOG=DEBUG` shows the "has been disabled" error while the resource keeps polling; that's expected.
 
         This weakens the guest's hardening for the VM's lifetime: Proxmox users allowed to use the guest agent's file commands on the VM, including the provider's API token, can read every file SELinux doesn't treat as security-sensitive, such as the copy of `user_data` under `/var/lib/cloud`. Keep SELinux enforcing, and don't allow `guest-file-write`.
+
+        ## Guests without the guest agent
+
+        With `wait_for = "poweroff"` the resource doesn't use the guest agent: it waits until the guest powers itself off, then ejects and deletes the seed ISO and starts the VM again. Use it for Windows with cloudbase-init, or any guest whose agent can't read cloud-init's result.
+
+        `user_data` must end by powering the guest off. With cloud-init:
+
+        cloudbase-init reads the seed only with the NoCloud service enabled, which its installer doesn't do. Set it in `cloudbase-init.conf` (and `cloudbase-init-unattend.conf` if the template uses it) before generalizing the template:
+
+        Otherwise cloudbase-init ignores the seed, the guest never powers off, and the bootstrap waits for `timeout`. Then end a PowerShell script with a delayed shutdown, so cloudbase-init can finish its remaining plugins before Windows goes down:
+
+        What changes compared to the default:
+
+        - Success means the guest powered off. Errors in `user_data` aren't detected, so make a failure visible some other way, e.g. by not powering off, which times out.
+        - The IPv4 wait is skipped: `ipv4_addresses` starts empty and refreshes fill it in once a guest agent reports addresses.
+        - If the VM can't be started again afterwards, creation only warns: the VM is bootstrapped, so start it by hand instead of replacing it.
+        - The wait only ends with a power-off, so don't bootstrap a stopped VM that was bootstrapped before: its guest won't run the seed or power off again, and the wait runs until `timeout`.
+        - A stop while Proxmox holds a lock on the VM (a stop-mode backup, a migration) doesn't count as the guest's power-off.
 
         ## Example Usage
 
@@ -443,8 +499,9 @@ class Bootstrap(pulumi.CustomResource):
         | -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
         | A requirement above is missing                                 | Fix the VM's configuration and apply again. Nothing was uploaded or changed.                                                                                                                                                     |
         | cloud-init reported errors, or the wait timed out              | The ISO stays attached for debugging (`seed_file_id` names it) and the resource is tainted. Replace the VM to bootstrap it again; the replacement removes the ISO. While a local ISO is attached, the VM can't be migrated.       |
+        | The guest never powered off (`wait_for = "poweroff"`)          | Same as a timeout: the ISO stays attached and the resource is tainted. Check that `user_data` ends by powering off, then replace the VM.                                                                                          |
         | The VM is already running                                      | cloud-init won't apply a seed on a later boot, so replace the VM. Don't stop it and apply again: a second boot doesn't run cloud-init's setup again, so the bootstrap could report success.                                       |
-        | "Unable to Remove Seed ISO" after cloud-init finished          | The VM is bootstrapped. Don't replace it or apply again: eject and delete the ISO by hand as the error says, then run `untaint` on this resource.                                                                                |
+        | "Unable to Remove Seed ISO" after cloud-init finished          | The VM is bootstrapped. Don't replace it or apply again: eject and delete the ISO by hand as the error says (with `wait_for = "poweroff"`, also start the VM), then run `untaint` on this resource.                               |
         | The VM was deleted outside Terraform                           | Refresh removes the bootstrap from state, so it is created again with the VM. A seed ISO that a failed bootstrap left is not deleted then; refresh warns about it.                                                               |
 
         cloud-init only reports the errors of its last boot. An error before a reboot it triggers itself (e.g. `package_reboot_if_required` after a failed package install) is not reported; check `/var/log/cloud-init.log` in the guest if a bootstrapped VM looks incomplete.
@@ -462,10 +519,11 @@ class Bootstrap(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] interface: The slot to attach the seed ISO to, one of `ide[0-3]`, `sata[0-5]` or `scsi[0-30]`. Defaults to `ide0`. The slot must be free or hold an empty CD-ROM (`file_id = "none"`); on a free slot an empty CD-ROM stays after the bootstrap. Creation fails if the slot holds a disk or an ISO. Avoid `ide3` when the VM has no `cdrom` block: the VM resource manages that slot by default and removes the leftover CD-ROM on the next apply.
         :param pulumi.Input[_builtins.str] meta_data: The `meta-data` file contents. Defaults to `instance-id` and `local-hostname` set to the VM name.
         :param pulumi.Input[_builtins.str] network_config: The `network-config` file contents (network config version 1 or 2).
-        :param pulumi.Input[_builtins.int] timeout: How long to wait for cloud-init to finish, in seconds. Defaults to `1800`. After a timeout the seed ISO stays attached; while it is on a local datastore, the VM can't be migrated. Replacing the VM removes it.
+        :param pulumi.Input[_builtins.int] timeout: How long to wait for cloud-init to finish (or, with `wait_for = "poweroff"`, for the guest to power off), in seconds. Defaults to `1800`. After a timeout the seed ISO stays attached; while it is on a local datastore, the VM can't be migrated. Replacing the VM removes it.
         :param pulumi.Input[_builtins.str] user_data: The `user-data` file contents, e.g. a `#cloud-config` document.
         :param pulumi.Input[_builtins.str] vendor_data: The `vendor-data` file contents.
         :param pulumi.Input[_builtins.int] vm_id: The VM to bootstrap.
+        :param pulumi.Input[_builtins.str] wait_for: How to tell that the bootstrap finished. Unset or `guest_agent`: read cloud-init's result through the QEMU guest agent, and fail if cloud-init reported errors. `poweroff`: wait for the guest to power itself off, without the guest agent, then remove the seed ISO and start the VM again. `user_data` must end by powering the guest off, errors in it aren't detected, and the IPv4 wait is skipped. Use it for guests without a working agent, such as Windows with cloudbase-init. Changing it after creation has no effect.
         """
         ...
     @overload
@@ -481,7 +539,8 @@ class Bootstrap(pulumi.CustomResource):
         Creation checks these before uploading anything, and fails without changing the VM if one is missing:
 
         - The VM is stopped: create it with `started = false`.
-        - The guest agent is enabled (`agent { enabled = true }`).
+        - The guest agent is enabled (`agent { enabled = true }`), unless `wait_for = "poweroff"`.
+        - With `wait_for = "poweroff"`: the VM allows reboots (Proxmox's `reboot` option isn't `0`) and isn't managed by HA, because either would stop or start the VM behind the resource's back.
         - `interface` (default `ide0`) is a free slot or an empty CD-ROM (`cdrom { interface = "ide0" file_id = "none" }`). On a free slot an empty CD-ROM stays after the bootstrap. Avoid `ide3` when the VM has no `cdrom` block: the VM resource manages that slot by default and removes the leftover CD-ROM on the next apply.
         - The VM has no Proxmox cloud-init drive (no `initialization` block). For a clone of a template that has one, replace the drive with an empty CD-ROM on the same slot and set `interface` to it.
 
@@ -489,14 +548,18 @@ class Bootstrap(pulumi.CustomResource):
 
         - `lifecycle { ignore_changes = [started] }` on the VM; otherwise the next apply stops it again.
         - `qemu-guest-agent` installed in the guest. Installing it from the same `user_data` works; without it, the bootstrap waits for `timeout` and fails.
-        - A Linux guest with cloud-init. cloudbase-init (Windows) doesn't write the result file the resource waits for, so the bootstrap times out.
+        - A Linux guest with cloud-init. cloudbase-init (Windows) doesn't write the result file the resource waits for, so the bootstrap times out; use `wait_for = "poweroff"` instead.
         - A guest agent that can read `/run/cloud-init/result.json`. RHEL-family images (RHEL, Rocky, AlmaLinux) block that by default; see RHEL-family guests.
+
+        With `wait_for = "poweroff"` the last three don't apply; `user_data` must power the guest off instead.
 
         ## How it works
 
         On create, the resource looks up the VM's node, builds the [NoCloud](https://docs.cloud-init.io/en/latest/reference/datasources/nocloud.html) seed ISO and uploads it as `file_name` to `datastore_id` on that node. It attaches the ISO, starts the VM, and reads `/run/cloud-init/result.json` through the guest agent until cloud-init finishes. The wait carries on through reboots that cloud-init triggers itself, such as `package_reboot_if_required`. Then it ejects and deletes the ISO, so nothing is left on the node and the VM can be migrated freely.
 
         Afterwards it waits up to 2 minutes for every network device to get an IPv4 address. If an address is still missing, or the agent doesn't report the network interfaces, creation only warns: `ipv4_addresses` is incomplete or empty, and later refreshes fill it in.
+
+        With `wait_for = "poweroff"` the wait and the steps after it are different; see Guests without the guest agent.
 
         The resource never overwrites or deletes a file it didn't upload. If `file_name` already exists on the datastore, creation fails. A custom `file_name` must be unique on the datastore across all configurations that bootstrap VMs there. The default name is unique per VM ID within one cluster; when several clusters share an ISO datastore, set `file_name` to a name unique across them, e.g. one that includes the cluster name.
 
@@ -514,6 +577,24 @@ class Bootstrap(pulumi.CustomResource):
         Until `runcmd` restarts the agent, `TF_LOG=DEBUG` shows the "has been disabled" error while the resource keeps polling; that's expected.
 
         This weakens the guest's hardening for the VM's lifetime: Proxmox users allowed to use the guest agent's file commands on the VM, including the provider's API token, can read every file SELinux doesn't treat as security-sensitive, such as the copy of `user_data` under `/var/lib/cloud`. Keep SELinux enforcing, and don't allow `guest-file-write`.
+
+        ## Guests without the guest agent
+
+        With `wait_for = "poweroff"` the resource doesn't use the guest agent: it waits until the guest powers itself off, then ejects and deletes the seed ISO and starts the VM again. Use it for Windows with cloudbase-init, or any guest whose agent can't read cloud-init's result.
+
+        `user_data` must end by powering the guest off. With cloud-init:
+
+        cloudbase-init reads the seed only with the NoCloud service enabled, which its installer doesn't do. Set it in `cloudbase-init.conf` (and `cloudbase-init-unattend.conf` if the template uses it) before generalizing the template:
+
+        Otherwise cloudbase-init ignores the seed, the guest never powers off, and the bootstrap waits for `timeout`. Then end a PowerShell script with a delayed shutdown, so cloudbase-init can finish its remaining plugins before Windows goes down:
+
+        What changes compared to the default:
+
+        - Success means the guest powered off. Errors in `user_data` aren't detected, so make a failure visible some other way, e.g. by not powering off, which times out.
+        - The IPv4 wait is skipped: `ipv4_addresses` starts empty and refreshes fill it in once a guest agent reports addresses.
+        - If the VM can't be started again afterwards, creation only warns: the VM is bootstrapped, so start it by hand instead of replacing it.
+        - The wait only ends with a power-off, so don't bootstrap a stopped VM that was bootstrapped before: its guest won't run the seed or power off again, and the wait runs until `timeout`.
+        - A stop while Proxmox holds a lock on the VM (a stop-mode backup, a migration) doesn't count as the guest's power-off.
 
         ## Example Usage
 
@@ -533,8 +614,9 @@ class Bootstrap(pulumi.CustomResource):
         | -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
         | A requirement above is missing                                 | Fix the VM's configuration and apply again. Nothing was uploaded or changed.                                                                                                                                                     |
         | cloud-init reported errors, or the wait timed out              | The ISO stays attached for debugging (`seed_file_id` names it) and the resource is tainted. Replace the VM to bootstrap it again; the replacement removes the ISO. While a local ISO is attached, the VM can't be migrated.       |
+        | The guest never powered off (`wait_for = "poweroff"`)          | Same as a timeout: the ISO stays attached and the resource is tainted. Check that `user_data` ends by powering off, then replace the VM.                                                                                          |
         | The VM is already running                                      | cloud-init won't apply a seed on a later boot, so replace the VM. Don't stop it and apply again: a second boot doesn't run cloud-init's setup again, so the bootstrap could report success.                                       |
-        | "Unable to Remove Seed ISO" after cloud-init finished          | The VM is bootstrapped. Don't replace it or apply again: eject and delete the ISO by hand as the error says, then run `untaint` on this resource.                                                                                |
+        | "Unable to Remove Seed ISO" after cloud-init finished          | The VM is bootstrapped. Don't replace it or apply again: eject and delete the ISO by hand as the error says (with `wait_for = "poweroff"`, also start the VM), then run `untaint` on this resource.                               |
         | The VM was deleted outside Terraform                           | Refresh removes the bootstrap from state, so it is created again with the VM. A seed ISO that a failed bootstrap left is not deleted then; refresh warns about it.                                                               |
 
         cloud-init only reports the errors of its last boot. An error before a reboot it triggers itself (e.g. `package_reboot_if_required` after a failed package install) is not reported; check `/var/log/cloud-init.log` in the guest if a bootstrapped VM looks incomplete.
@@ -569,6 +651,7 @@ class Bootstrap(pulumi.CustomResource):
                  user_data: pulumi.Input[Optional[_builtins.str]] = None,
                  vendor_data: pulumi.Input[Optional[_builtins.str]] = None,
                  vm_id: pulumi.Input[Optional[_builtins.int]] = None,
+                 wait_for: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -593,6 +676,7 @@ class Bootstrap(pulumi.CustomResource):
             if vm_id is None and not opts.urn:
                 raise TypeError("Missing required property 'vm_id'")
             __props__.__dict__["vm_id"] = vm_id
+            __props__.__dict__["wait_for"] = wait_for
             __props__.__dict__["ipv4_addresses"] = None
             __props__.__dict__["node_name"] = None
             __props__.__dict__["seed_file_id"] = None
@@ -619,7 +703,8 @@ class Bootstrap(pulumi.CustomResource):
             timeout: pulumi.Input[Optional[_builtins.int]] = None,
             user_data: pulumi.Input[Optional[_builtins.str]] = None,
             vendor_data: pulumi.Input[Optional[_builtins.str]] = None,
-            vm_id: pulumi.Input[Optional[_builtins.int]] = None) -> 'Bootstrap':
+            vm_id: pulumi.Input[Optional[_builtins.int]] = None,
+            wait_for: pulumi.Input[Optional[_builtins.str]] = None) -> 'Bootstrap':
         """
         Get an existing Bootstrap resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -635,10 +720,11 @@ class Bootstrap(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] network_config: The `network-config` file contents (network config version 1 or 2).
         :param pulumi.Input[_builtins.str] node_name: The node the VM was last seen on. It follows migrations, and is used to find the VM when the cluster's resource list misses it.
         :param pulumi.Input[_builtins.str] seed_file_id: The volume ID of the seed ISO this resource uploaded, while it is still on the datastore (after a failed or interrupted bootstrap). Empty otherwise; refresh clears it once the file is gone. Destroying the resource deletes only this file.
-        :param pulumi.Input[_builtins.int] timeout: How long to wait for cloud-init to finish, in seconds. Defaults to `1800`. After a timeout the seed ISO stays attached; while it is on a local datastore, the VM can't be migrated. Replacing the VM removes it.
+        :param pulumi.Input[_builtins.int] timeout: How long to wait for cloud-init to finish (or, with `wait_for = "poweroff"`, for the guest to power off), in seconds. Defaults to `1800`. After a timeout the seed ISO stays attached; while it is on a local datastore, the VM can't be migrated. Replacing the VM removes it.
         :param pulumi.Input[_builtins.str] user_data: The `user-data` file contents, e.g. a `#cloud-config` document.
         :param pulumi.Input[_builtins.str] vendor_data: The `vendor-data` file contents.
         :param pulumi.Input[_builtins.int] vm_id: The VM to bootstrap.
+        :param pulumi.Input[_builtins.str] wait_for: How to tell that the bootstrap finished. Unset or `guest_agent`: read cloud-init's result through the QEMU guest agent, and fail if cloud-init reported errors. `poweroff`: wait for the guest to power itself off, without the guest agent, then remove the seed ISO and start the VM again. `user_data` must end by powering the guest off, errors in it aren't detected, and the IPv4 wait is skipped. Use it for guests without a working agent, such as Windows with cloudbase-init. Changing it after creation has no effect.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -656,6 +742,7 @@ class Bootstrap(pulumi.CustomResource):
         __props__.__dict__["user_data"] = user_data
         __props__.__dict__["vendor_data"] = vendor_data
         __props__.__dict__["vm_id"] = vm_id
+        __props__.__dict__["wait_for"] = wait_for
         return Bootstrap(resource_name, opts=opts, __props__=__props__)
 
     @staticmethod
@@ -672,7 +759,8 @@ class Bootstrap(pulumi.CustomResource):
             timeout: pulumi.Input[Optional[_builtins.int]] = None,
             user_data: pulumi.Input[Optional[_builtins.str]] = None,
             vendor_data: pulumi.Input[Optional[_builtins.str]] = None,
-            vm_id: pulumi.Input[Optional[_builtins.int]] = None) -> pulumi.Output[bool]:
+            vm_id: pulumi.Input[Optional[_builtins.int]] = None,
+            wait_for: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["datastoreId"] = datastore_id
         __props__["fileName"] = file_name
@@ -686,6 +774,7 @@ class Bootstrap(pulumi.CustomResource):
         __props__["userData"] = user_data
         __props__["vendorData"] = vendor_data
         __props__["vmId"] = vm_id
+        __props__["waitFor"] = wait_for
         return pulumi.runtime.exists_resource(None, 'proxmoxve:cloudinit/bootstrap:Bootstrap', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
@@ -756,7 +845,7 @@ class Bootstrap(pulumi.CustomResource):
     @pulumi.getter
     def timeout(self) -> pulumi.Output[_builtins.int]:
         """
-        How long to wait for cloud-init to finish, in seconds. Defaults to `1800`. After a timeout the seed ISO stays attached; while it is on a local datastore, the VM can't be migrated. Replacing the VM removes it.
+        How long to wait for cloud-init to finish (or, with `wait_for = "poweroff"`, for the guest to power off), in seconds. Defaults to `1800`. After a timeout the seed ISO stays attached; while it is on a local datastore, the VM can't be migrated. Replacing the VM removes it.
         """
         return pulumi.get(self, "timeout")
 
@@ -783,4 +872,12 @@ class Bootstrap(pulumi.CustomResource):
         The VM to bootstrap.
         """
         return pulumi.get(self, "vm_id")
+
+    @_builtins.property
+    @pulumi.getter(name="waitFor")
+    def wait_for(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        How to tell that the bootstrap finished. Unset or `guest_agent`: read cloud-init's result through the QEMU guest agent, and fail if cloud-init reported errors. `poweroff`: wait for the guest to power itself off, without the guest agent, then remove the seed ISO and start the VM again. `user_data` must end by powering the guest off, errors in it aren't detected, and the IPv4 wait is skipped. Use it for guests without a working agent, such as Windows with cloudbase-init. Changing it after creation has no effect.
+        """
+        return pulumi.get(self, "wait_for")
 

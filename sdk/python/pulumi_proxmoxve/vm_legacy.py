@@ -94,7 +94,7 @@ class VmLegacyArgs:
         :param pulumi.Input['VmLegacyCloneArgs'] clone: The cloning configuration.
         :param pulumi.Input['VmLegacyCpuArgs'] cpu: The CPU configuration.
         :param pulumi.Input[_builtins.bool] delete_unreferenced_disks_on_destroy: Whether to delete unreferenced disks on destroy (defaults to `true`)
-        :param pulumi.Input[_builtins.str] description: The description.
+        :param pulumi.Input[_builtins.str] description: The description of the VM. Defaults to an empty string. Changing it updates the VM in place (no re-creation).
         :param pulumi.Input[Sequence[pulumi.Input['VmLegacyDiskArgs']]] disks: A disk (multiple blocks supported).
         :param pulumi.Input['VmLegacyEfiDiskArgs'] efi_disk: The efi disk device (required if `bios` is set
                to `ovmf`). See Example: UEFI boot.
@@ -107,7 +107,7 @@ class VmLegacyArgs:
                hotplug list, disk resizes on a running VM are applied live without a
                reboot. When `disk` is excluded, the provider will reboot the VM after
                resize (controlled by `reboot_after_update`).
-        :param pulumi.Input['VmLegacyInitializationArgs'] initialization: The cloud-init configuration.
+        :param pulumi.Input['VmLegacyInitializationArgs'] initialization: The cloud-init configuration. To pass a full cloud-config without SSH or snippets, see `cloudinit.Bootstrap`.
         :param pulumi.Input[_builtins.str] keyboard_layout: The keyboard layout (defaults to `en-us`).
         :param pulumi.Input[_builtins.str] kvm_arguments: Arbitrary arguments passed to kvm.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] mac_addresses: The MAC addresses published by the QEMU agent with fallback
@@ -435,7 +435,7 @@ class VmLegacyArgs:
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The description.
+        The description of the VM. Defaults to an empty string. Changing it updates the VM in place (no re-creation).
         """
         return pulumi.get(self, "description")
 
@@ -514,7 +514,7 @@ class VmLegacyArgs:
     @pulumi.getter
     def initialization(self) -> pulumi.Input[Optional['VmLegacyInitializationArgs']]:
         """
-        The cloud-init configuration.
+        The cloud-init configuration. To pass a full cloud-config without SSH or snippets, see `cloudinit.Bootstrap`.
         """
         return pulumi.get(self, "initialization")
 
@@ -1111,7 +1111,7 @@ class _VmLegacyState:
         :param pulumi.Input['VmLegacyCloneArgs'] clone: The cloning configuration.
         :param pulumi.Input['VmLegacyCpuArgs'] cpu: The CPU configuration.
         :param pulumi.Input[_builtins.bool] delete_unreferenced_disks_on_destroy: Whether to delete unreferenced disks on destroy (defaults to `true`)
-        :param pulumi.Input[_builtins.str] description: The description.
+        :param pulumi.Input[_builtins.str] description: The description of the VM. Defaults to an empty string. Changing it updates the VM in place (no re-creation).
         :param pulumi.Input[Sequence[pulumi.Input['VmLegacyDiskArgs']]] disks: A disk (multiple blocks supported).
         :param pulumi.Input['VmLegacyEfiDiskArgs'] efi_disk: The efi disk device (required if `bios` is set
                to `ovmf`). See Example: UEFI boot.
@@ -1124,7 +1124,7 @@ class _VmLegacyState:
                hotplug list, disk resizes on a running VM are applied live without a
                reboot. When `disk` is excluded, the provider will reboot the VM after
                resize (controlled by `reboot_after_update`).
-        :param pulumi.Input['VmLegacyInitializationArgs'] initialization: The cloud-init configuration.
+        :param pulumi.Input['VmLegacyInitializationArgs'] initialization: The cloud-init configuration. To pass a full cloud-config without SSH or snippets, see `cloudinit.Bootstrap`.
         :param pulumi.Input[Sequence[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]] ipv4_addresses: The IPv4 addresses per network interface published by the
                QEMU agent (empty list when `agent.enabled` is `false`)
         :param pulumi.Input[Sequence[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]] ipv6_addresses: The IPv6 addresses per network interface published by the
@@ -1454,7 +1454,7 @@ class _VmLegacyState:
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The description.
+        The description of the VM. Defaults to an empty string. Changing it updates the VM in place (no re-creation).
         """
         return pulumi.get(self, "description")
 
@@ -1533,7 +1533,7 @@ class _VmLegacyState:
     @pulumi.getter
     def initialization(self) -> pulumi.Input[Optional['VmLegacyInitializationArgs']]:
         """
-        The cloud-init configuration.
+        The cloud-init configuration. To pass a full cloud-config without SSH or snippets, see `cloudinit.Bootstrap`.
         """
         return pulumi.get(self, "initialization")
 
@@ -2453,7 +2453,7 @@ class VmLegacy(pulumi.CustomResource):
         :param pulumi.Input[Union['VmLegacyCloneArgs', 'VmLegacyCloneArgsDict', 'outputs.VmLegacyClone']] clone: The cloning configuration.
         :param pulumi.Input[Union['VmLegacyCpuArgs', 'VmLegacyCpuArgsDict', 'outputs.VmLegacyCpu']] cpu: The CPU configuration.
         :param pulumi.Input[_builtins.bool] delete_unreferenced_disks_on_destroy: Whether to delete unreferenced disks on destroy (defaults to `true`)
-        :param pulumi.Input[_builtins.str] description: The description.
+        :param pulumi.Input[_builtins.str] description: The description of the VM. Defaults to an empty string. Changing it updates the VM in place (no re-creation).
         :param pulumi.Input[Sequence[pulumi.Input[Union['VmLegacyDiskArgs', 'VmLegacyDiskArgsDict', 'outputs.VmLegacyDisk']]]] disks: A disk (multiple blocks supported).
         :param pulumi.Input[Union['VmLegacyEfiDiskArgs', 'VmLegacyEfiDiskArgsDict', 'outputs.VmLegacyEfiDisk']] efi_disk: The efi disk device (required if `bios` is set
                to `ovmf`). See Example: UEFI boot.
@@ -2466,7 +2466,7 @@ class VmLegacy(pulumi.CustomResource):
                hotplug list, disk resizes on a running VM are applied live without a
                reboot. When `disk` is excluded, the provider will reboot the VM after
                resize (controlled by `reboot_after_update`).
-        :param pulumi.Input[Union['VmLegacyInitializationArgs', 'VmLegacyInitializationArgsDict', 'outputs.VmLegacyInitialization']] initialization: The cloud-init configuration.
+        :param pulumi.Input[Union['VmLegacyInitializationArgs', 'VmLegacyInitializationArgsDict', 'outputs.VmLegacyInitialization']] initialization: The cloud-init configuration. To pass a full cloud-config without SSH or snippets, see `cloudinit.Bootstrap`.
         :param pulumi.Input[_builtins.str] keyboard_layout: The keyboard layout (defaults to `en-us`).
         :param pulumi.Input[_builtins.str] kvm_arguments: Arbitrary arguments passed to kvm.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] mac_addresses: The MAC addresses published by the QEMU agent with fallback
@@ -3050,7 +3050,7 @@ class VmLegacy(pulumi.CustomResource):
         :param pulumi.Input[Union['VmLegacyCloneArgs', 'VmLegacyCloneArgsDict', 'outputs.VmLegacyClone']] clone: The cloning configuration.
         :param pulumi.Input[Union['VmLegacyCpuArgs', 'VmLegacyCpuArgsDict', 'outputs.VmLegacyCpu']] cpu: The CPU configuration.
         :param pulumi.Input[_builtins.bool] delete_unreferenced_disks_on_destroy: Whether to delete unreferenced disks on destroy (defaults to `true`)
-        :param pulumi.Input[_builtins.str] description: The description.
+        :param pulumi.Input[_builtins.str] description: The description of the VM. Defaults to an empty string. Changing it updates the VM in place (no re-creation).
         :param pulumi.Input[Sequence[pulumi.Input[Union['VmLegacyDiskArgs', 'VmLegacyDiskArgsDict', 'outputs.VmLegacyDisk']]]] disks: A disk (multiple blocks supported).
         :param pulumi.Input[Union['VmLegacyEfiDiskArgs', 'VmLegacyEfiDiskArgsDict', 'outputs.VmLegacyEfiDisk']] efi_disk: The efi disk device (required if `bios` is set
                to `ovmf`). See Example: UEFI boot.
@@ -3063,7 +3063,7 @@ class VmLegacy(pulumi.CustomResource):
                hotplug list, disk resizes on a running VM are applied live without a
                reboot. When `disk` is excluded, the provider will reboot the VM after
                resize (controlled by `reboot_after_update`).
-        :param pulumi.Input[Union['VmLegacyInitializationArgs', 'VmLegacyInitializationArgsDict', 'outputs.VmLegacyInitialization']] initialization: The cloud-init configuration.
+        :param pulumi.Input[Union['VmLegacyInitializationArgs', 'VmLegacyInitializationArgsDict', 'outputs.VmLegacyInitialization']] initialization: The cloud-init configuration. To pass a full cloud-config without SSH or snippets, see `cloudinit.Bootstrap`.
         :param pulumi.Input[Sequence[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]] ipv4_addresses: The IPv4 addresses per network interface published by the
                QEMU agent (empty list when `agent.enabled` is `false`)
         :param pulumi.Input[Sequence[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]] ipv6_addresses: The IPv6 addresses per network interface published by the
@@ -3422,7 +3422,7 @@ class VmLegacy(pulumi.CustomResource):
     @pulumi.getter
     def description(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The description.
+        The description of the VM. Defaults to an empty string. Changing it updates the VM in place (no re-creation).
         """
         return pulumi.get(self, "description")
 
@@ -3477,7 +3477,7 @@ class VmLegacy(pulumi.CustomResource):
     @pulumi.getter
     def initialization(self) -> pulumi.Output[Optional['outputs.VmLegacyInitialization']]:
         """
-        The cloud-init configuration.
+        The cloud-init configuration. To pass a full cloud-config without SSH or snippets, see `cloudinit.Bootstrap`.
         """
         return pulumi.get(self, "initialization")
 

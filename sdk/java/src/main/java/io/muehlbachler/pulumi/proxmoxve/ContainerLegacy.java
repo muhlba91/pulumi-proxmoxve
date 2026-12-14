@@ -55,8 +55,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import io.muehlbachler.pulumi.proxmoxve.download.FileLegacy;
- * import io.muehlbachler.pulumi.proxmoxve.download.FileLegacyArgs;
+ * import io.muehlbachler.pulumi.proxmoxve.download.File;
+ * import io.muehlbachler.pulumi.proxmoxve.download.FileArgs;
  * import com.pulumi.random.RandomPassword;
  * import com.pulumi.random.RandomPasswordArgs;
  * import com.pulumi.tls.PrivateKey;
@@ -87,11 +87,11 @@ import javax.annotation.Nullable;
  *     }}{@code
  * 
  *     public static void stack(Context ctx) }{{@code
- *         var ubuntu2504LxcImg = new FileLegacy("ubuntu2504LxcImg", FileLegacyArgs.builder()
+ *         var ubuntu2404LxcImg = new File("ubuntu2404LxcImg", FileArgs.builder()
  *             .contentType("vztmpl")
  *             .datastoreId("local")
  *             .nodeName("first-node")
- *             .url("https://mirrors.servercentral.com/ubuntu-cloud-images/releases/25.04/release/ubuntu-25.04-server-cloudimg-amd64-root.tar.xz")
+ *             .url("https://cloud-images.ubuntu.com/minimal/releases/noble/release/ubuntu-24.04-minimal-cloudimg-amd64-root.tar.xz")
  *             .build());
  * 
  *         var ubuntuContainerPassword = new RandomPassword("ubuntuContainerPassword", RandomPasswordArgs.builder()
@@ -135,7 +135,7 @@ import javax.annotation.Nullable;
  *                 .size(4)
  *                 .build())
  *             .operatingSystem(ContainerLegacyOperatingSystemArgs.builder()
- *                 .templateFileId(ubuntu2504LxcImg.id())
+ *                 .templateFileId(ubuntu2404LxcImg.id())
  *                 .type("ubuntu")
  *                 .build())
  *             .startup(ContainerLegacyStartupArgs.builder()
@@ -459,14 +459,14 @@ public class ContainerLegacy extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.deleteUnreferencedDisksOnDestroy);
     }
     /**
-     * The description.
+     * The description of the container. Defaults to an empty string. Changing it updates the container in place (no re-creation).
      * 
      */
     @Export(name="description", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> description;
 
     /**
-     * @return The description.
+     * @return The description of the container. Defaults to an empty string. Changing it updates the container in place (no re-creation).
      * 
      */
     public Output<Optional<String>> description() {

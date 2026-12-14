@@ -74,7 +74,7 @@ import (
 //				DatastoreId: pulumi.String("local"),
 //				NodeName:    pulumi.String("pve"),
 //				SourceFile: &proxmoxve.FileLegacySourceFileArgs{
-//					Path: pulumi.String("https://cloud-images.ubuntu.com/jammy/20230929/jammy-server-cloudimg-amd64-disk-kvm.img"),
+//					Path: pulumi.String("https://cloud-images.ubuntu.com/jammy/current/jammy-server-cloudimg-amd64-disk-kvm.img"),
 //				},
 //			})
 //			if err != nil {
@@ -103,7 +103,7 @@ import (
 //				DatastoreId: pulumi.String("local"),
 //				NodeName:    pulumi.String("pve"),
 //				SourceFile: &proxmoxve.FileLegacySourceFileArgs{
-//					Path: pulumi.String("https://cloud-images.ubuntu.com/jammy/20230929/jammy-server-cloudimg-amd64-disk-kvm.img"),
+//					Path: pulumi.String("https://cloud-images.ubuntu.com/jammy/current/jammy-server-cloudimg-amd64-disk-kvm.img"),
 //				},
 //			})
 //			if err != nil {

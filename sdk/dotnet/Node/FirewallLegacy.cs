@@ -43,6 +43,7 @@ namespace Pulumi.ProxmoxVE.Node
     ///         Nftables = true,
     ///         Nosmurfs = true,
     ///         SmurfLogLevel = "alert",
+    ///         Tcpflags = true,
     ///         TcpFlagsLogLevel = "alert",
     ///     });
     /// 
@@ -131,10 +132,16 @@ namespace Pulumi.ProxmoxVE.Node
         public Output<string> SmurfLogLevel { get; private set; } = null!;
 
         /// <summary>
-        /// Log level for illegal tcp flags filter. Must be one of: `Emerg`, `Alert`, `Crit`, `Err`, `Warning`, `Notice`, `Info`, `Debug`, `Nolog` (defaults to `Nolog`).
+        /// Log level for illegal tcp flags filter. Must be one of: `Emerg`, `Alert`, `Crit`, `Err`, `Warning`, `Notice`, `Info`, `Debug`, `Nolog` (defaults to `Nolog`). Has no effect unless `Tcpflags` is `True`.
         /// </summary>
         [Output("tcpFlagsLogLevel")]
         public Output<string> TcpFlagsLogLevel { get; private set; } = null!;
+
+        /// <summary>
+        /// Filter illegal combinations of TCP flags (defaults to `False`).
+        /// </summary>
+        [Output("tcpflags")]
+        public Output<bool> Tcpflags { get; private set; } = null!;
 
 
         /// <summary>
@@ -256,10 +263,16 @@ namespace Pulumi.ProxmoxVE.Node
         public Input<string>? SmurfLogLevel { get; set; }
 
         /// <summary>
-        /// Log level for illegal tcp flags filter. Must be one of: `Emerg`, `Alert`, `Crit`, `Err`, `Warning`, `Notice`, `Info`, `Debug`, `Nolog` (defaults to `Nolog`).
+        /// Log level for illegal tcp flags filter. Must be one of: `Emerg`, `Alert`, `Crit`, `Err`, `Warning`, `Notice`, `Info`, `Debug`, `Nolog` (defaults to `Nolog`). Has no effect unless `Tcpflags` is `True`.
         /// </summary>
         [Input("tcpFlagsLogLevel")]
         public Input<string>? TcpFlagsLogLevel { get; set; }
+
+        /// <summary>
+        /// Filter illegal combinations of TCP flags (defaults to `False`).
+        /// </summary>
+        [Input("tcpflags")]
+        public Input<bool>? Tcpflags { get; set; }
 
         public FirewallLegacyArgs()
         {
@@ -342,10 +355,16 @@ namespace Pulumi.ProxmoxVE.Node
         public Input<string>? SmurfLogLevel { get; set; }
 
         /// <summary>
-        /// Log level for illegal tcp flags filter. Must be one of: `Emerg`, `Alert`, `Crit`, `Err`, `Warning`, `Notice`, `Info`, `Debug`, `Nolog` (defaults to `Nolog`).
+        /// Log level for illegal tcp flags filter. Must be one of: `Emerg`, `Alert`, `Crit`, `Err`, `Warning`, `Notice`, `Info`, `Debug`, `Nolog` (defaults to `Nolog`). Has no effect unless `Tcpflags` is `True`.
         /// </summary>
         [Input("tcpFlagsLogLevel")]
         public Input<string>? TcpFlagsLogLevel { get; set; }
+
+        /// <summary>
+        /// Filter illegal combinations of TCP flags (defaults to `False`).
+        /// </summary>
+        [Input("tcpflags")]
+        public Input<bool>? Tcpflags { get; set; }
 
         public FirewallLegacyState()
         {

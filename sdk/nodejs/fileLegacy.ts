@@ -46,7 +46,7 @@ import * as utilities from "./utilities";
  *     datastoreId: "local",
  *     nodeName: "pve",
  *     sourceFile: {
- *         path: "https://cloud-images.ubuntu.com/jammy/20230929/jammy-server-cloudimg-amd64-disk-kvm.img",
+ *         path: "https://cloud-images.ubuntu.com/jammy/current/jammy-server-cloudimg-amd64-disk-kvm.img",
  *     },
  * });
  * ```
@@ -60,7 +60,7 @@ import * as utilities from "./utilities";
  *     datastoreId: "local",
  *     nodeName: "pve",
  *     sourceFile: {
- *         path: "https://cloud-images.ubuntu.com/jammy/20230929/jammy-server-cloudimg-amd64-disk-kvm.img",
+ *         path: "https://cloud-images.ubuntu.com/jammy/current/jammy-server-cloudimg-amd64-disk-kvm.img",
  *     },
  * });
  * ```

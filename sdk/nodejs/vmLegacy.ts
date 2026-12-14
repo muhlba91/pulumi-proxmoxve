@@ -369,7 +369,7 @@ export class VmLegacy extends pulumi.CustomResource {
      */
     declare public readonly deleteUnreferencedDisksOnDestroy: pulumi.Output<boolean | undefined>;
     /**
-     * The description.
+     * The description of the VM. Defaults to an empty string. Changing it updates the VM in place (no re-creation).
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
@@ -400,7 +400,7 @@ export class VmLegacy extends pulumi.CustomResource {
      */
     declare public readonly hotplug: pulumi.Output<string>;
     /**
-     * The cloud-init configuration.
+     * The cloud-init configuration. To pass a full cloud-config without SSH or snippets, see `proxmoxve.cloudinit.Bootstrap`.
      */
     declare public readonly initialization: pulumi.Output<outputs.VmLegacyInitialization | undefined>;
     /**
@@ -807,7 +807,7 @@ export interface VmLegacyState {
      */
     deleteUnreferencedDisksOnDestroy?: pulumi.Input<boolean | undefined>;
     /**
-     * The description.
+     * The description of the VM. Defaults to an empty string. Changing it updates the VM in place (no re-creation).
      */
     description?: pulumi.Input<string | undefined>;
     /**
@@ -838,7 +838,7 @@ export interface VmLegacyState {
      */
     hotplug?: pulumi.Input<string | undefined>;
     /**
-     * The cloud-init configuration.
+     * The cloud-init configuration. To pass a full cloud-config without SSH or snippets, see `proxmoxve.cloudinit.Bootstrap`.
      */
     initialization?: pulumi.Input<inputs.VmLegacyInitialization | undefined>;
     /**
@@ -1100,7 +1100,7 @@ export interface VmLegacyArgs {
      */
     deleteUnreferencedDisksOnDestroy?: pulumi.Input<boolean | undefined>;
     /**
-     * The description.
+     * The description of the VM. Defaults to an empty string. Changing it updates the VM in place (no re-creation).
      */
     description?: pulumi.Input<string | undefined>;
     /**
@@ -1131,7 +1131,7 @@ export interface VmLegacyArgs {
      */
     hotplug?: pulumi.Input<string | undefined>;
     /**
-     * The cloud-init configuration.
+     * The cloud-init configuration. To pass a full cloud-config without SSH or snippets, see `proxmoxve.cloudinit.Bootstrap`.
      */
     initialization?: pulumi.Input<inputs.VmLegacyInitialization | undefined>;
     /**

@@ -180,7 +180,7 @@ export class Options extends pulumi.CustomResource {
      */
     declare public readonly migrationType: pulumi.Output<string | undefined>;
     /**
-     * The ranges for the next free VM ID auto-selection pool.
+     * The range for the next free VM ID auto-selection pool, and whether new guest IDs must be unique or within that range.
      */
     declare public readonly nextId: pulumi.Output<outputs.cluster.OptionsNextId | undefined>;
     /**
@@ -356,7 +356,7 @@ export interface OptionsState {
      */
     migrationType?: pulumi.Input<string | undefined>;
     /**
-     * The ranges for the next free VM ID auto-selection pool.
+     * The range for the next free VM ID auto-selection pool, and whether new guest IDs must be unique or within that range.
      */
     nextId?: pulumi.Input<inputs.cluster.OptionsNextId | undefined>;
     /**
@@ -462,7 +462,7 @@ export interface OptionsArgs {
      */
     migrationType?: pulumi.Input<string | undefined>;
     /**
-     * The ranges for the next free VM ID auto-selection pool.
+     * The range for the next free VM ID auto-selection pool, and whether new guest IDs must be unique or within that range.
      */
     nextId?: pulumi.Input<inputs.cluster.OptionsNextId | undefined>;
     /**

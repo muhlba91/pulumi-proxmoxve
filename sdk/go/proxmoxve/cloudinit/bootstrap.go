@@ -19,7 +19,8 @@ import (
 // Creation checks these before uploading anything, and fails without changing the VM if one is missing:
 //
 // - The VM is stopped: create it with `started = false`.
-// - The guest agent is enabled (`agent { enabled = true }`).
+// - The guest agent is enabled (`agent { enabled = true }`), unless `waitFor = "poweroff"`.
+// - With `waitFor = "poweroff"`: the VM allows reboots (Proxmox's `reboot` option isn't `0`) and isn't managed by HA, because either would stop or start the VM behind the resource's back.
 // - `interface` (default `ide0`) is a free slot or an empty CD-ROM (`cdrom { interface = "ide0" fileId = "none" }`). On a free slot an empty CD-ROM stays after the bootstrap. Avoid `ide3` when the VM has no `cdrom` block: the VM resource manages that slot by default and removes the leftover CD-ROM on the next apply.
 // - The VM has no Proxmox cloud-init drive (no `initialization` block). For a clone of a template that has one, replace the drive with an empty CD-ROM on the same slot and set `interface` to it.
 //
@@ -27,14 +28,18 @@ import (
 //
 // - `lifecycle { ignoreChanges = [started] }` on the VM; otherwise the next apply stops it again.
 // - `qemu-guest-agent` installed in the guest. Installing it from the same `userData` works; without it, the bootstrap waits for `timeout` and fails.
-// - A Linux guest with cloud-init. cloudbase-init (Windows) doesn't write the result file the resource waits for, so the bootstrap times out.
+// - A Linux guest with cloud-init. cloudbase-init (Windows) doesn't write the result file the resource waits for, so the bootstrap times out; use `waitFor = "poweroff"` instead.
 // - A guest agent that can read `/run/cloud-init/result.json`. RHEL-family images (RHEL, Rocky, AlmaLinux) block that by default; see RHEL-family guests.
+//
+// With `waitFor = "poweroff"` the last three don't apply; `userData` must power the guest off instead.
 //
 // ## How it works
 //
 // On create, the resource looks up the VM's node, builds the [NoCloud](https://docs.cloud-init.io/en/latest/reference/datasources/nocloud.html) seed ISO and uploads it as `fileName` to `datastoreId` on that node. It attaches the ISO, starts the VM, and reads `/run/cloud-init/result.json` through the guest agent until cloud-init finishes. The wait carries on through reboots that cloud-init triggers itself, such as `packageRebootIfRequired`. Then it ejects and deletes the ISO, so nothing is left on the node and the VM can be migrated freely.
 //
 // Afterwards it waits up to 2 minutes for every network device to get an IPv4 address. If an address is still missing, or the agent doesn't report the network interfaces, creation only warns: `ipv4Addresses` is incomplete or empty, and later refreshes fill it in.
+//
+// With `waitFor = "poweroff"` the wait and the steps after it are different; see Guests without the guest agent.
 //
 // The resource never overwrites or deletes a file it didn't upload. If `fileName` already exists on the datastore, creation fails. A custom `fileName` must be unique on the datastore across all configurations that bootstrap VMs there. The default name is unique per VM ID within one cluster; when several clusters share an ISO datastore, set `fileName` to a name unique across them, e.g. one that includes the cluster name.
 //
@@ -52,6 +57,24 @@ import (
 // Until `runcmd` restarts the agent, `TF_LOG=DEBUG` shows the "has been disabled" error while the resource keeps polling; that's expected.
 //
 // This weakens the guest's hardening for the VM's lifetime: Proxmox users allowed to use the guest agent's file commands on the VM, including the provider's API token, can read every file SELinux doesn't treat as security-sensitive, such as the copy of `userData` under `/var/lib/cloud`. Keep SELinux enforcing, and don't allow `guest-file-write`.
+//
+// ## Guests without the guest agent
+//
+// With `waitFor = "poweroff"` the resource doesn't use the guest agent: it waits until the guest powers itself off, then ejects and deletes the seed ISO and starts the VM again. Use it for Windows with cloudbase-init, or any guest whose agent can't read cloud-init's result.
+//
+// `userData` must end by powering the guest off. With cloud-init:
+//
+// cloudbase-init reads the seed only with the NoCloud service enabled, which its installer doesn't do. Set it in `cloudbase-init.conf` (and `cloudbase-init-unattend.conf` if the template uses it) before generalizing the template:
+//
+// Otherwise cloudbase-init ignores the seed, the guest never powers off, and the bootstrap waits for `timeout`. Then end a PowerShell script with a delayed shutdown, so cloudbase-init can finish its remaining plugins before Windows goes down:
+//
+// What changes compared to the default:
+//
+// - Success means the guest powered off. Errors in `userData` aren't detected, so make a failure visible some other way, e.g. by not powering off, which times out.
+// - The IPv4 wait is skipped: `ipv4Addresses` starts empty and refreshes fill it in once a guest agent reports addresses.
+// - If the VM can't be started again afterwards, creation only warns: the VM is bootstrapped, so start it by hand instead of replacing it.
+// - The wait only ends with a power-off, so don't bootstrap a stopped VM that was bootstrapped before: its guest won't run the seed or power off again, and the wait runs until `timeout`.
+// - A stop while Proxmox holds a lock on the VM (a stop-mode backup, a migration) doesn't count as the guest's power-off.
 //
 // ## Example Usage
 //
@@ -71,8 +94,9 @@ import (
 // | -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 // | A requirement above is missing                                 | Fix the VM's configuration and apply again. Nothing was uploaded or changed.                                                                                                                                                     |
 // | cloud-init reported errors, or the wait timed out              | The ISO stays attached for debugging (`seedFileId` names it) and the resource is tainted. Replace the VM to bootstrap it again; the replacement removes the ISO. While a local ISO is attached, the VM can't be migrated.       |
+// | The guest never powered off (`waitFor = "poweroff"`)          | Same as a timeout: the ISO stays attached and the resource is tainted. Check that `userData` ends by powering off, then replace the VM.                                                                                          |
 // | The VM is already running                                      | cloud-init won't apply a seed on a later boot, so replace the VM. Don't stop it and apply again: a second boot doesn't run cloud-init's setup again, so the bootstrap could report success.                                       |
-// | "Unable to Remove Seed ISO" after cloud-init finished          | The VM is bootstrapped. Don't replace it or apply again: eject and delete the ISO by hand as the error says, then run `untaint` on this resource.                                                                                |
+// | "Unable to Remove Seed ISO" after cloud-init finished          | The VM is bootstrapped. Don't replace it or apply again: eject and delete the ISO by hand as the error says (with `waitFor = "poweroff"`, also start the VM), then run `untaint` on this resource.                               |
 // | The VM was deleted outside Terraform                           | Refresh removes the bootstrap from state, so it is created again with the VM. A seed ISO that a failed bootstrap left is not deleted then; refresh warns about it.                                                               |
 //
 // cloud-init only reports the errors of its last boot. An error before a reboot it triggers itself (e.g. `packageRebootIfRequired` after a failed package install) is not reported; check `/var/log/cloud-init.log` in the guest if a bootstrapped VM looks incomplete.
@@ -101,7 +125,7 @@ type Bootstrap struct {
 	NodeName pulumi.StringOutput `pulumi:"nodeName"`
 	// The volume ID of the seed ISO this resource uploaded, while it is still on the datastore (after a failed or interrupted bootstrap). Empty otherwise; refresh clears it once the file is gone. Destroying the resource deletes only this file.
 	SeedFileId pulumi.StringOutput `pulumi:"seedFileId"`
-	// How long to wait for cloud-init to finish, in seconds. Defaults to `1800`. After a timeout the seed ISO stays attached; while it is on a local datastore, the VM can't be migrated. Replacing the VM removes it.
+	// How long to wait for cloud-init to finish (or, with `waitFor = "poweroff"`, for the guest to power off), in seconds. Defaults to `1800`. After a timeout the seed ISO stays attached; while it is on a local datastore, the VM can't be migrated. Replacing the VM removes it.
 	Timeout pulumi.IntOutput `pulumi:"timeout"`
 	// The `user-data` file contents, e.g. a `#cloud-config` document.
 	UserData pulumi.StringOutput `pulumi:"userData"`
@@ -109,6 +133,8 @@ type Bootstrap struct {
 	VendorData pulumi.StringPtrOutput `pulumi:"vendorData"`
 	// The VM to bootstrap.
 	VmId pulumi.IntOutput `pulumi:"vmId"`
+	// How to tell that the bootstrap finished. Unset or `guestAgent`: read cloud-init's result through the QEMU guest agent, and fail if cloud-init reported errors. `poweroff`: wait for the guest to power itself off, without the guest agent, then remove the seed ISO and start the VM again. `userData` must end by powering the guest off, errors in it aren't detected, and the IPv4 wait is skipped. Use it for guests without a working agent, such as Windows with cloudbase-init. Changing it after creation has no effect.
+	WaitFor pulumi.StringPtrOutput `pulumi:"waitFor"`
 }
 
 // NewBootstrap registers a new resource with the given unique name, arguments, and options.
@@ -185,7 +211,7 @@ type bootstrapState struct {
 	NodeName *string `pulumi:"nodeName"`
 	// The volume ID of the seed ISO this resource uploaded, while it is still on the datastore (after a failed or interrupted bootstrap). Empty otherwise; refresh clears it once the file is gone. Destroying the resource deletes only this file.
 	SeedFileId *string `pulumi:"seedFileId"`
-	// How long to wait for cloud-init to finish, in seconds. Defaults to `1800`. After a timeout the seed ISO stays attached; while it is on a local datastore, the VM can't be migrated. Replacing the VM removes it.
+	// How long to wait for cloud-init to finish (or, with `waitFor = "poweroff"`, for the guest to power off), in seconds. Defaults to `1800`. After a timeout the seed ISO stays attached; while it is on a local datastore, the VM can't be migrated. Replacing the VM removes it.
 	Timeout *int `pulumi:"timeout"`
 	// The `user-data` file contents, e.g. a `#cloud-config` document.
 	UserData *string `pulumi:"userData"`
@@ -193,6 +219,8 @@ type bootstrapState struct {
 	VendorData *string `pulumi:"vendorData"`
 	// The VM to bootstrap.
 	VmId *int `pulumi:"vmId"`
+	// How to tell that the bootstrap finished. Unset or `guestAgent`: read cloud-init's result through the QEMU guest agent, and fail if cloud-init reported errors. `poweroff`: wait for the guest to power itself off, without the guest agent, then remove the seed ISO and start the VM again. `userData` must end by powering the guest off, errors in it aren't detected, and the IPv4 wait is skipped. Use it for guests without a working agent, such as Windows with cloudbase-init. Changing it after creation has no effect.
+	WaitFor *string `pulumi:"waitFor"`
 }
 
 type BootstrapState struct {
@@ -212,7 +240,7 @@ type BootstrapState struct {
 	NodeName pulumi.StringPtrInput
 	// The volume ID of the seed ISO this resource uploaded, while it is still on the datastore (after a failed or interrupted bootstrap). Empty otherwise; refresh clears it once the file is gone. Destroying the resource deletes only this file.
 	SeedFileId pulumi.StringPtrInput
-	// How long to wait for cloud-init to finish, in seconds. Defaults to `1800`. After a timeout the seed ISO stays attached; while it is on a local datastore, the VM can't be migrated. Replacing the VM removes it.
+	// How long to wait for cloud-init to finish (or, with `waitFor = "poweroff"`, for the guest to power off), in seconds. Defaults to `1800`. After a timeout the seed ISO stays attached; while it is on a local datastore, the VM can't be migrated. Replacing the VM removes it.
 	Timeout pulumi.IntPtrInput
 	// The `user-data` file contents, e.g. a `#cloud-config` document.
 	UserData pulumi.StringPtrInput
@@ -220,6 +248,8 @@ type BootstrapState struct {
 	VendorData pulumi.StringPtrInput
 	// The VM to bootstrap.
 	VmId pulumi.IntPtrInput
+	// How to tell that the bootstrap finished. Unset or `guestAgent`: read cloud-init's result through the QEMU guest agent, and fail if cloud-init reported errors. `poweroff`: wait for the guest to power itself off, without the guest agent, then remove the seed ISO and start the VM again. `userData` must end by powering the guest off, errors in it aren't detected, and the IPv4 wait is skipped. Use it for guests without a working agent, such as Windows with cloudbase-init. Changing it after creation has no effect.
+	WaitFor pulumi.StringPtrInput
 }
 
 func (BootstrapState) ElementType() reflect.Type {
@@ -243,7 +273,7 @@ type bootstrapArgs struct {
 	MetaData *string `pulumi:"metaData"`
 	// The `network-config` file contents (network config version 1 or 2).
 	NetworkConfig *string `pulumi:"networkConfig"`
-	// How long to wait for cloud-init to finish, in seconds. Defaults to `1800`. After a timeout the seed ISO stays attached; while it is on a local datastore, the VM can't be migrated. Replacing the VM removes it.
+	// How long to wait for cloud-init to finish (or, with `waitFor = "poweroff"`, for the guest to power off), in seconds. Defaults to `1800`. After a timeout the seed ISO stays attached; while it is on a local datastore, the VM can't be migrated. Replacing the VM removes it.
 	Timeout *int `pulumi:"timeout"`
 	// The `user-data` file contents, e.g. a `#cloud-config` document.
 	UserData string `pulumi:"userData"`
@@ -251,6 +281,8 @@ type bootstrapArgs struct {
 	VendorData *string `pulumi:"vendorData"`
 	// The VM to bootstrap.
 	VmId int `pulumi:"vmId"`
+	// How to tell that the bootstrap finished. Unset or `guestAgent`: read cloud-init's result through the QEMU guest agent, and fail if cloud-init reported errors. `poweroff`: wait for the guest to power itself off, without the guest agent, then remove the seed ISO and start the VM again. `userData` must end by powering the guest off, errors in it aren't detected, and the IPv4 wait is skipped. Use it for guests without a working agent, such as Windows with cloudbase-init. Changing it after creation has no effect.
+	WaitFor *string `pulumi:"waitFor"`
 }
 
 // The set of arguments for constructing a Bootstrap resource.
@@ -265,7 +297,7 @@ type BootstrapArgs struct {
 	MetaData pulumi.StringPtrInput
 	// The `network-config` file contents (network config version 1 or 2).
 	NetworkConfig pulumi.StringPtrInput
-	// How long to wait for cloud-init to finish, in seconds. Defaults to `1800`. After a timeout the seed ISO stays attached; while it is on a local datastore, the VM can't be migrated. Replacing the VM removes it.
+	// How long to wait for cloud-init to finish (or, with `waitFor = "poweroff"`, for the guest to power off), in seconds. Defaults to `1800`. After a timeout the seed ISO stays attached; while it is on a local datastore, the VM can't be migrated. Replacing the VM removes it.
 	Timeout pulumi.IntPtrInput
 	// The `user-data` file contents, e.g. a `#cloud-config` document.
 	UserData pulumi.StringInput
@@ -273,6 +305,8 @@ type BootstrapArgs struct {
 	VendorData pulumi.StringPtrInput
 	// The VM to bootstrap.
 	VmId pulumi.IntInput
+	// How to tell that the bootstrap finished. Unset or `guestAgent`: read cloud-init's result through the QEMU guest agent, and fail if cloud-init reported errors. `poweroff`: wait for the guest to power itself off, without the guest agent, then remove the seed ISO and start the VM again. `userData` must end by powering the guest off, errors in it aren't detected, and the IPv4 wait is skipped. Use it for guests without a working agent, such as Windows with cloudbase-init. Changing it after creation has no effect.
+	WaitFor pulumi.StringPtrInput
 }
 
 func (BootstrapArgs) ElementType() reflect.Type {
@@ -402,7 +436,7 @@ func (o BootstrapOutput) SeedFileId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Bootstrap) pulumi.StringOutput { return v.SeedFileId }).(pulumi.StringOutput)
 }
 
-// How long to wait for cloud-init to finish, in seconds. Defaults to `1800`. After a timeout the seed ISO stays attached; while it is on a local datastore, the VM can't be migrated. Replacing the VM removes it.
+// How long to wait for cloud-init to finish (or, with `waitFor = "poweroff"`, for the guest to power off), in seconds. Defaults to `1800`. After a timeout the seed ISO stays attached; while it is on a local datastore, the VM can't be migrated. Replacing the VM removes it.
 func (o BootstrapOutput) Timeout() pulumi.IntOutput {
 	return o.ApplyT(func(v *Bootstrap) pulumi.IntOutput { return v.Timeout }).(pulumi.IntOutput)
 }
@@ -420,6 +454,11 @@ func (o BootstrapOutput) VendorData() pulumi.StringPtrOutput {
 // The VM to bootstrap.
 func (o BootstrapOutput) VmId() pulumi.IntOutput {
 	return o.ApplyT(func(v *Bootstrap) pulumi.IntOutput { return v.VmId }).(pulumi.IntOutput)
+}
+
+// How to tell that the bootstrap finished. Unset or `guestAgent`: read cloud-init's result through the QEMU guest agent, and fail if cloud-init reported errors. `poweroff`: wait for the guest to power itself off, without the guest agent, then remove the seed ISO and start the VM again. `userData` must end by powering the guest off, errors in it aren't detected, and the IPv4 wait is skipped. Use it for guests without a working agent, such as Windows with cloudbase-init. Changing it after creation has no effect.
+func (o BootstrapOutput) WaitFor() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Bootstrap) pulumi.StringPtrOutput { return v.WaitFor }).(pulumi.StringPtrOutput)
 }
 
 type BootstrapArrayOutput struct{ *pulumi.OutputState }

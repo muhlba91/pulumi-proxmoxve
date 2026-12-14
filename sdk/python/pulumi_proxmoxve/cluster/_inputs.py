@@ -103,9 +103,17 @@ class FirewallLegacyLogRatelimitArgs:
 
 
 class OptionsLegacyNextIdArgsDict(TypedDict):
+    enforce: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Reject IDs for new guests outside of the configured `lower` and `upper` boundaries and, with `unique`, IDs that were used before. Unset boundaries default to `100` and `1000000`; `lower` is inclusive and `upper` exclusive. With `unique`, a guest with a fixed ID cannot be created again after it is destroyed, including when Terraform replaces it. Requires Proxmox VE 9.3+.
+    """
     lower: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The minimum number for the next free VM ID. Must be higher or equal to 100
+    """
+    unique: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Only suggest guest IDs that are neither currently in use nor have previously been used. Requires Proxmox VE 9.3+.
     """
     upper: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
@@ -115,16 +123,36 @@ class OptionsLegacyNextIdArgsDict(TypedDict):
 @pulumi.input_type
 class OptionsLegacyNextIdArgs:
     def __init__(__self__, *,
+                 enforce: pulumi.Input[Optional[_builtins.bool]] = None,
                  lower: pulumi.Input[Optional[_builtins.int]] = None,
+                 unique: pulumi.Input[Optional[_builtins.bool]] = None,
                  upper: pulumi.Input[Optional[_builtins.int]] = None):
         """
+        :param pulumi.Input[_builtins.bool] enforce: Reject IDs for new guests outside of the configured `lower` and `upper` boundaries and, with `unique`, IDs that were used before. Unset boundaries default to `100` and `1000000`; `lower` is inclusive and `upper` exclusive. With `unique`, a guest with a fixed ID cannot be created again after it is destroyed, including when Terraform replaces it. Requires Proxmox VE 9.3+.
         :param pulumi.Input[_builtins.int] lower: The minimum number for the next free VM ID. Must be higher or equal to 100
+        :param pulumi.Input[_builtins.bool] unique: Only suggest guest IDs that are neither currently in use nor have previously been used. Requires Proxmox VE 9.3+.
         :param pulumi.Input[_builtins.int] upper: The maximum number for the next free VM ID. Must be less or equal to 999999999
         """
+        if enforce is not None:
+            pulumi.set(__self__, "enforce", enforce)
         if lower is not None:
             pulumi.set(__self__, "lower", lower)
+        if unique is not None:
+            pulumi.set(__self__, "unique", unique)
         if upper is not None:
             pulumi.set(__self__, "upper", upper)
+
+    @_builtins.property
+    @pulumi.getter
+    def enforce(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Reject IDs for new guests outside of the configured `lower` and `upper` boundaries and, with `unique`, IDs that were used before. Unset boundaries default to `100` and `1000000`; `lower` is inclusive and `upper` exclusive. With `unique`, a guest with a fixed ID cannot be created again after it is destroyed, including when Terraform replaces it. Requires Proxmox VE 9.3+.
+        """
+        return pulumi.get(self, "enforce")
+
+    @enforce.setter
+    def enforce(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enforce", value)
 
     @_builtins.property
     @pulumi.getter
@@ -137,6 +165,18 @@ class OptionsLegacyNextIdArgs:
     @lower.setter
     def lower(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "lower", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def unique(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Only suggest guest IDs that are neither currently in use nor have previously been used. Requires Proxmox VE 9.3+.
+        """
+        return pulumi.get(self, "unique")
+
+    @unique.setter
+    def unique(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "unique", value)
 
     @_builtins.property
     @pulumi.getter
@@ -281,9 +321,17 @@ class OptionsLegacyNotifyArgs:
 
 
 class OptionsNextIdArgsDict(TypedDict):
+    enforce: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Reject IDs for new guests outside of the configured `lower` and `upper` boundaries and, with `unique`, IDs that were used before. Unset boundaries default to `100` and `1000000`; `lower` is inclusive and `upper` exclusive. With `unique`, a guest with a fixed ID cannot be created again after it is destroyed, including when Terraform replaces it. Requires Proxmox VE 9.3+.
+    """
     lower: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The minimum number for the next free VM ID. Must be higher or equal to 100
+    """
+    unique: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Only suggest guest IDs that are neither currently in use nor have previously been used. Requires Proxmox VE 9.3+.
     """
     upper: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
@@ -293,16 +341,36 @@ class OptionsNextIdArgsDict(TypedDict):
 @pulumi.input_type
 class OptionsNextIdArgs:
     def __init__(__self__, *,
+                 enforce: pulumi.Input[Optional[_builtins.bool]] = None,
                  lower: pulumi.Input[Optional[_builtins.int]] = None,
+                 unique: pulumi.Input[Optional[_builtins.bool]] = None,
                  upper: pulumi.Input[Optional[_builtins.int]] = None):
         """
+        :param pulumi.Input[_builtins.bool] enforce: Reject IDs for new guests outside of the configured `lower` and `upper` boundaries and, with `unique`, IDs that were used before. Unset boundaries default to `100` and `1000000`; `lower` is inclusive and `upper` exclusive. With `unique`, a guest with a fixed ID cannot be created again after it is destroyed, including when Terraform replaces it. Requires Proxmox VE 9.3+.
         :param pulumi.Input[_builtins.int] lower: The minimum number for the next free VM ID. Must be higher or equal to 100
+        :param pulumi.Input[_builtins.bool] unique: Only suggest guest IDs that are neither currently in use nor have previously been used. Requires Proxmox VE 9.3+.
         :param pulumi.Input[_builtins.int] upper: The maximum number for the next free VM ID. Must be less or equal to 999999999
         """
+        if enforce is not None:
+            pulumi.set(__self__, "enforce", enforce)
         if lower is not None:
             pulumi.set(__self__, "lower", lower)
+        if unique is not None:
+            pulumi.set(__self__, "unique", unique)
         if upper is not None:
             pulumi.set(__self__, "upper", upper)
+
+    @_builtins.property
+    @pulumi.getter
+    def enforce(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Reject IDs for new guests outside of the configured `lower` and `upper` boundaries and, with `unique`, IDs that were used before. Unset boundaries default to `100` and `1000000`; `lower` is inclusive and `upper` exclusive. With `unique`, a guest with a fixed ID cannot be created again after it is destroyed, including when Terraform replaces it. Requires Proxmox VE 9.3+.
+        """
+        return pulumi.get(self, "enforce")
+
+    @enforce.setter
+    def enforce(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enforce", value)
 
     @_builtins.property
     @pulumi.getter
@@ -315,6 +383,18 @@ class OptionsNextIdArgs:
     @lower.setter
     def lower(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "lower", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def unique(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Only suggest guest IDs that are neither currently in use nor have previously been used. Requires Proxmox VE 9.3+.
+        """
+        return pulumi.get(self, "unique")
+
+    @unique.setter
+    def unique(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "unique", value)
 
     @_builtins.property
     @pulumi.getter

@@ -13,10 +13,22 @@ namespace Pulumi.ProxmoxVE.Cluster.Inputs
     public sealed class OptionsNextIdGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
+        /// Reject IDs for new guests outside of the configured `Lower` and `Upper` boundaries and, with `Unique`, IDs that were used before. Unset boundaries default to `100` and `1000000`; `Lower` is inclusive and `Upper` exclusive. With `Unique`, a guest with a fixed ID cannot be created again after it is destroyed, including when Terraform replaces it. Requires Proxmox VE 9.3+.
+        /// </summary>
+        [Input("enforce")]
+        public Input<bool>? Enforce { get; set; }
+
+        /// <summary>
         /// The minimum number for the next free VM ID. Must be higher or equal to 100
         /// </summary>
         [Input("lower")]
         public Input<int>? Lower { get; set; }
+
+        /// <summary>
+        /// Only suggest guest IDs that are neither currently in use nor have previously been used. Requires Proxmox VE 9.3+.
+        /// </summary>
+        [Input("unique")]
+        public Input<bool>? Unique { get; set; }
 
         /// <summary>
         /// The maximum number for the next free VM ID. Must be less or equal to 999999999

@@ -365,14 +365,14 @@ public final class OptionsArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ranges for the next free VM ID auto-selection pool.
+     * The range for the next free VM ID auto-selection pool, and whether new guest IDs must be unique or within that range.
      * 
      */
     @Import(name="nextId")
     private @Nullable Output<OptionsNextIdArgs> nextId;
 
     /**
-     * @return The ranges for the next free VM ID auto-selection pool.
+     * @return The range for the next free VM ID auto-selection pool, and whether new guest IDs must be unique or within that range.
      * 
      */
     public Optional<Output<OptionsNextIdArgs>> nextId() {
@@ -926,7 +926,7 @@ public final class OptionsArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param nextId The ranges for the next free VM ID auto-selection pool.
+         * @param nextId The range for the next free VM ID auto-selection pool, and whether new guest IDs must be unique or within that range.
          * 
          * @return builder
          * 
@@ -937,7 +937,7 @@ public final class OptionsArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param nextId The ranges for the next free VM ID auto-selection pool.
+         * @param nextId The range for the next free VM ID auto-selection pool, and whether new guest IDs must be unique or within that range.
          * 
          * @return builder
          * 

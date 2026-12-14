@@ -30,11 +30,11 @@ import * as utilities from "./utilities";
  * import * as tls from "@pulumi/tls";
  *
  * export = async () => {
- *     const ubuntu2504LxcImg = new proxmoxve.download.FileLegacy("ubuntu_2504_lxc_img", {
+ *     const ubuntu2404LxcImg = new proxmoxve.download.File("ubuntu_2404_lxc_img", {
  *         contentType: "vztmpl",
  *         datastoreId: "local",
  *         nodeName: "first-node",
- *         url: "https://mirrors.servercentral.com/ubuntu-cloud-images/releases/25.04/release/ubuntu-25.04-server-cloudimg-amd64-root.tar.xz",
+ *         url: "https://cloud-images.ubuntu.com/minimal/releases/noble/release/ubuntu-24.04-minimal-cloudimg-amd64-root.tar.xz",
  *     });
  *     const ubuntuContainerPassword = new random.RandomPassword("ubuntu_container_password", {
  *         length: 16,
@@ -75,7 +75,7 @@ import * as utilities from "./utilities";
  *             size: 4,
  *         },
  *         operatingSystem: {
- *             templateFileId: ubuntu2504LxcImg.id,
+ *             templateFileId: ubuntu2404LxcImg.id,
  *             type: "ubuntu",
  *         },
  *         startup: {
@@ -345,7 +345,7 @@ export class ContainerLegacy extends pulumi.CustomResource {
      */
     declare public readonly deleteUnreferencedDisksOnDestroy: pulumi.Output<boolean | undefined>;
     /**
-     * The description.
+     * The description of the container. Defaults to an empty string. Changing it updates the container in place (no re-creation).
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
@@ -637,7 +637,7 @@ export interface ContainerLegacyState {
      */
     deleteUnreferencedDisksOnDestroy?: pulumi.Input<boolean | undefined>;
     /**
-     * The description.
+     * The description of the container. Defaults to an empty string. Changing it updates the container in place (no re-creation).
      */
     description?: pulumi.Input<string | undefined>;
     /**
@@ -832,7 +832,7 @@ export interface ContainerLegacyArgs {
      */
     deleteUnreferencedDisksOnDestroy?: pulumi.Input<boolean | undefined>;
     /**
-     * The description.
+     * The description of the container. Defaults to an empty string. Changing it updates the container in place (no re-creation).
      */
     description?: pulumi.Input<string | undefined>;
     /**

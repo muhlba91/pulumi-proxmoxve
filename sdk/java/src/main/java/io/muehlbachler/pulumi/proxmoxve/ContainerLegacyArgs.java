@@ -103,14 +103,14 @@ public final class ContainerLegacyArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The description.
+     * The description of the container. Defaults to an empty string. Changing it updates the container in place (no re-creation).
      * 
      */
     @Import(name="description")
     private @Nullable Output<String> description;
 
     /**
-     * @return The description.
+     * @return The description of the container. Defaults to an empty string. Changing it updates the container in place (no re-creation).
      * 
      */
     public Optional<Output<String>> description() {
@@ -794,7 +794,7 @@ public final class ContainerLegacyArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param description The description.
+         * @param description The description of the container. Defaults to an empty string. Changing it updates the container in place (no re-creation).
          * 
          * @return builder
          * 
@@ -805,7 +805,7 @@ public final class ContainerLegacyArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param description The description.
+         * @param description The description of the container. Defaults to an empty string. Changing it updates the container in place (no re-creation).
          * 
          * @return builder
          * 

@@ -5,6 +5,7 @@ package io.muehlbachler.pulumi.proxmoxve.cluster.inputs;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
+import java.lang.Boolean;
 import java.lang.Integer;
 import java.util.Objects;
 import java.util.Optional;
@@ -14,6 +15,21 @@ import javax.annotation.Nullable;
 public final class OptionsNextIdArgs extends com.pulumi.resources.ResourceArgs {
 
     public static final OptionsNextIdArgs Empty = new OptionsNextIdArgs();
+
+    /**
+     * Reject IDs for new guests outside of the configured `lower` and `upper` boundaries and, with `unique`, IDs that were used before. Unset boundaries default to `100` and `1000000`; `lower` is inclusive and `upper` exclusive. With `unique`, a guest with a fixed ID cannot be created again after it is destroyed, including when Terraform replaces it. Requires Proxmox VE 9.3+.
+     * 
+     */
+    @Import(name="enforce")
+    private @Nullable Output<Boolean> enforce;
+
+    /**
+     * @return Reject IDs for new guests outside of the configured `lower` and `upper` boundaries and, with `unique`, IDs that were used before. Unset boundaries default to `100` and `1000000`; `lower` is inclusive and `upper` exclusive. With `unique`, a guest with a fixed ID cannot be created again after it is destroyed, including when Terraform replaces it. Requires Proxmox VE 9.3+.
+     * 
+     */
+    public Optional<Output<Boolean>> enforce() {
+        return Optional.ofNullable(this.enforce);
+    }
 
     /**
      * The minimum number for the next free VM ID. Must be higher or equal to 100
@@ -28,6 +44,21 @@ public final class OptionsNextIdArgs extends com.pulumi.resources.ResourceArgs {
      */
     public Optional<Output<Integer>> lower() {
         return Optional.ofNullable(this.lower);
+    }
+
+    /**
+     * Only suggest guest IDs that are neither currently in use nor have previously been used. Requires Proxmox VE 9.3+.
+     * 
+     */
+    @Import(name="unique")
+    private @Nullable Output<Boolean> unique;
+
+    /**
+     * @return Only suggest guest IDs that are neither currently in use nor have previously been used. Requires Proxmox VE 9.3+.
+     * 
+     */
+    public Optional<Output<Boolean>> unique() {
+        return Optional.ofNullable(this.unique);
     }
 
     /**
@@ -48,7 +79,9 @@ public final class OptionsNextIdArgs extends com.pulumi.resources.ResourceArgs {
     private OptionsNextIdArgs() {}
 
     private OptionsNextIdArgs(OptionsNextIdArgs $) {
+        this.enforce = $.enforce;
         this.lower = $.lower;
+        this.unique = $.unique;
         this.upper = $.upper;
     }
 
@@ -71,6 +104,27 @@ public final class OptionsNextIdArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
+         * @param enforce Reject IDs for new guests outside of the configured `lower` and `upper` boundaries and, with `unique`, IDs that were used before. Unset boundaries default to `100` and `1000000`; `lower` is inclusive and `upper` exclusive. With `unique`, a guest with a fixed ID cannot be created again after it is destroyed, including when Terraform replaces it. Requires Proxmox VE 9.3+.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder enforce(@Nullable Output<Boolean> enforce) {
+            $.enforce = enforce;
+            return this;
+        }
+
+        /**
+         * @param enforce Reject IDs for new guests outside of the configured `lower` and `upper` boundaries and, with `unique`, IDs that were used before. Unset boundaries default to `100` and `1000000`; `lower` is inclusive and `upper` exclusive. With `unique`, a guest with a fixed ID cannot be created again after it is destroyed, including when Terraform replaces it. Requires Proxmox VE 9.3+.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder enforce(Boolean enforce) {
+            return enforce(Output.of(enforce));
+        }
+
+        /**
          * @param lower The minimum number for the next free VM ID. Must be higher or equal to 100
          * 
          * @return builder
@@ -89,6 +143,27 @@ public final class OptionsNextIdArgs extends com.pulumi.resources.ResourceArgs {
          */
         public Builder lower(Integer lower) {
             return lower(Output.of(lower));
+        }
+
+        /**
+         * @param unique Only suggest guest IDs that are neither currently in use nor have previously been used. Requires Proxmox VE 9.3+.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder unique(@Nullable Output<Boolean> unique) {
+            $.unique = unique;
+            return this;
+        }
+
+        /**
+         * @param unique Only suggest guest IDs that are neither currently in use nor have previously been used. Requires Proxmox VE 9.3+.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder unique(Boolean unique) {
+            return unique(Output.of(unique));
         }
 
         /**

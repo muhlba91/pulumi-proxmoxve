@@ -100,7 +100,7 @@ import javax.annotation.Nullable;
  *             .datastoreId("local")
  *             .nodeName("pve")
  *             .sourceFile(FileLegacySourceFileArgs.builder()
- *                 .path("https://cloud-images.ubuntu.com/jammy/20230929/jammy-server-cloudimg-amd64-disk-kvm.img")
+ *                 .path("https://cloud-images.ubuntu.com/jammy/current/jammy-server-cloudimg-amd64-disk-kvm.img")
  *                 .build())
  *             .build());
  * 
@@ -137,7 +137,7 @@ import javax.annotation.Nullable;
  *             .datastoreId("local")
  *             .nodeName("pve")
  *             .sourceFile(FileLegacySourceFileArgs.builder()
- *                 .path("https://cloud-images.ubuntu.com/jammy/20230929/jammy-server-cloudimg-amd64-disk-kvm.img")
+ *                 .path("https://cloud-images.ubuntu.com/jammy/current/jammy-server-cloudimg-amd64-disk-kvm.img")
  *                 .build())
  *             .build());
  * 

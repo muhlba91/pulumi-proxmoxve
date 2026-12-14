@@ -51,6 +51,8 @@ public final class ContainerLegacyInitializationArgs extends com.pulumi.resource
 
     /**
      * The hostname. Must be a valid DNS name.
+     * Changing it updates the container in place; a running container is rebooted for the change to
+     * take effect.
      * 
      */
     @Import(name="hostname")
@@ -58,6 +60,8 @@ public final class ContainerLegacyInitializationArgs extends com.pulumi.resource
 
     /**
      * @return The hostname. Must be a valid DNS name.
+     * Changing it updates the container in place; a running container is rebooted for the change to
+     * take effect.
      * 
      */
     public Optional<Output<String>> hostname() {
@@ -172,6 +176,8 @@ public final class ContainerLegacyInitializationArgs extends com.pulumi.resource
 
         /**
          * @param hostname The hostname. Must be a valid DNS name.
+         * Changing it updates the container in place; a running container is rebooted for the change to
+         * take effect.
          * 
          * @return builder
          * 
@@ -183,6 +189,8 @@ public final class ContainerLegacyInitializationArgs extends com.pulumi.resource
 
         /**
          * @param hostname The hostname. Must be a valid DNS name.
+         * Changing it updates the container in place; a running container is rebooted for the change to
+         * take effect.
          * 
          * @return builder
          * 

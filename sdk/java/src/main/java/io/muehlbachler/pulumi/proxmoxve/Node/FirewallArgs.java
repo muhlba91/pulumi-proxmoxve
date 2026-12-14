@@ -199,18 +199,33 @@ public final class FirewallArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Log level for illegal tcp flags filter. Must be one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog` (defaults to `nolog`).
+     * Log level for illegal tcp flags filter. Must be one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog` (defaults to `nolog`). Has no effect unless `tcpflags` is `true`.
      * 
      */
     @Import(name="tcpFlagsLogLevel")
     private @Nullable Output<String> tcpFlagsLogLevel;
 
     /**
-     * @return Log level for illegal tcp flags filter. Must be one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog` (defaults to `nolog`).
+     * @return Log level for illegal tcp flags filter. Must be one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog` (defaults to `nolog`). Has no effect unless `tcpflags` is `true`.
      * 
      */
     public Optional<Output<String>> tcpFlagsLogLevel() {
         return Optional.ofNullable(this.tcpFlagsLogLevel);
+    }
+
+    /**
+     * Filter illegal combinations of TCP flags (defaults to `false`).
+     * 
+     */
+    @Import(name="tcpflags")
+    private @Nullable Output<Boolean> tcpflags;
+
+    /**
+     * @return Filter illegal combinations of TCP flags (defaults to `false`).
+     * 
+     */
+    public Optional<Output<Boolean>> tcpflags() {
+        return Optional.ofNullable(this.tcpflags);
     }
 
     private FirewallArgs() {}
@@ -229,6 +244,7 @@ public final class FirewallArgs extends com.pulumi.resources.ResourceArgs {
         this.nosmurfs = $.nosmurfs;
         this.smurfLogLevel = $.smurfLogLevel;
         this.tcpFlagsLogLevel = $.tcpFlagsLogLevel;
+        this.tcpflags = $.tcpflags;
     }
 
     public static Builder builder() {
@@ -502,7 +518,7 @@ public final class FirewallArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tcpFlagsLogLevel Log level for illegal tcp flags filter. Must be one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog` (defaults to `nolog`).
+         * @param tcpFlagsLogLevel Log level for illegal tcp flags filter. Must be one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog` (defaults to `nolog`). Has no effect unless `tcpflags` is `true`.
          * 
          * @return builder
          * 
@@ -513,13 +529,34 @@ public final class FirewallArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tcpFlagsLogLevel Log level for illegal tcp flags filter. Must be one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog` (defaults to `nolog`).
+         * @param tcpFlagsLogLevel Log level for illegal tcp flags filter. Must be one of: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog` (defaults to `nolog`). Has no effect unless `tcpflags` is `true`.
          * 
          * @return builder
          * 
          */
         public Builder tcpFlagsLogLevel(String tcpFlagsLogLevel) {
             return tcpFlagsLogLevel(Output.of(tcpFlagsLogLevel));
+        }
+
+        /**
+         * @param tcpflags Filter illegal combinations of TCP flags (defaults to `false`).
+         * 
+         * @return builder
+         * 
+         */
+        public Builder tcpflags(@Nullable Output<Boolean> tcpflags) {
+            $.tcpflags = tcpflags;
+            return this;
+        }
+
+        /**
+         * @param tcpflags Filter illegal combinations of TCP flags (defaults to `false`).
+         * 
+         * @return builder
+         * 
+         */
+        public Builder tcpflags(Boolean tcpflags) {
+            return tcpflags(Output.of(tcpflags));
         }
 
         public FirewallArgs build() {

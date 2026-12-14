@@ -695,6 +695,8 @@ class ContainerLegacyInitialization(dict):
         :param 'ContainerLegacyInitializationDnsArgs' dns: The DNS configuration.
         :param _builtins.str entrypoint: Command to run as init, optionally with arguments. It may start with an absolute path, relative path, or a binary in `$PATH`.
         :param _builtins.str hostname: The hostname. Must be a valid DNS name.
+               Changing it updates the container in place; a running container is rebooted for the change to
+               take effect.
         :param Sequence['ContainerLegacyInitializationIpConfigArgs'] ip_configs: The IP configuration (one block per network
                device).
         :param 'ContainerLegacyInitializationUserAccountArgs' user_account: The user account configuration. It only applies when the
@@ -733,6 +735,8 @@ class ContainerLegacyInitialization(dict):
     def hostname(self) -> Optional[_builtins.str]:
         """
         The hostname. Must be a valid DNS name.
+        Changing it updates the container in place; a running container is rebooted for the change to
+        take effect.
         """
         return pulumi.get(self, "hostname")
 

@@ -410,14 +410,14 @@ public class Options extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.migrationType);
     }
     /**
-     * The ranges for the next free VM ID auto-selection pool.
+     * The range for the next free VM ID auto-selection pool, and whether new guest IDs must be unique or within that range.
      * 
      */
     @Export(name="nextId", refs={OptionsNextId.class}, tree="[0]")
     private Output</* @Nullable */ OptionsNextId> nextId;
 
     /**
-     * @return The ranges for the next free VM ID auto-selection pool.
+     * @return The range for the next free VM ID auto-selection pool, and whether new guest IDs must be unique or within that range.
      * 
      */
     public Output<Optional<OptionsNextId>> nextId() {
