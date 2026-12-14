@@ -184,7 +184,6 @@ jobs:
           VAULT_ADDR: ${{ secrets.VAULT_ADDR }}
         run: fnox exec -- gradle --init-script "${{ github.workspace }}/.github/gradle/fix-pom-metadata.init.gradle" publishToSonatype closeAndReleaseSonatypeStagingRepository
         if: matrix.language == 'java'
-        continue-on-error: true # Java SDK publishing is in alpha stage, so we will continue on error until it is supported (https://github.com/muhlba91/pulumi-proxmoxve/issues/66)
 
       - uses: pulumi/publish-go-sdk-action@0a153fa3c54227a3c0f7c97a57033ecfe94ab3c2
         if: matrix.language == 'go'
