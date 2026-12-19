@@ -1,6 +1,13 @@
 # Changelog
 
 
+## [8.9.1](https://github.com/muhlba91/pulumi-proxmoxve/compare/v8.9.0...v8.9.1) (2026-12-19)
+
+
+### Miscellaneous Chores
+
+* **deps:** update golangci/golangci-lint-action action to v10 ([087ad53](https://github.com/muhlba91/pulumi-proxmoxve/commit/087ad538ff4601d59fb30f42a1a6baf340373030))
+
 ## [8.9.0](https://github.com/muhlba91/pulumi-proxmoxve/compare/v8.8.1...v8.9.0) (2026-12-19)
 
 
