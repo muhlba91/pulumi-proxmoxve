@@ -1,6 +1,35 @@
 # Changelog
 
 
+## [8.9.0](https://github.com/muhlba91/pulumi-proxmoxve/compare/v8.8.1...v8.9.0) (2026-12-19)
+
+
+### Features
+
+* prepare for upstream v0.126.0 ([9ab8fe5](https://github.com/muhlba91/pulumi-proxmoxve/commit/9ab8fe567bce04444a15fb4922260b2e4e46f28a))
+* prepare for upstream v0.127.0 ([647a597](https://github.com/muhlba91/pulumi-proxmoxve/commit/647a597e32981a35f83cfd076437cddcf3df1bdc))
+
+
+### Miscellaneous Chores
+
+* **ci:** enforce java publish step ([d85d595](https://github.com/muhlba91/pulumi-proxmoxve/commit/d85d595f62a37fbb5a67bbbd5fbb29164678ed60))
+* **deps:** update dependency fnox to v1.53.0 ([1e1b187](https://github.com/muhlba91/pulumi-proxmoxve/commit/1e1b1875033cfa19fef5f2591323b14746f14746))
+* **deps:** update dependency fnox to v1.54.0 ([324d420](https://github.com/muhlba91/pulumi-proxmoxve/commit/324d420154c17ea7cf3e382ffdaa7ad80b688ff6))
+* **deps:** update dependency pulumi to v3.281.0 ([0d9d157](https://github.com/muhlba91/pulumi-proxmoxve/commit/0d9d1573575ecc5ae3f3ff1f74aba21291daf8b9))
+* **deps:** update github/codeql-action action to v4.39.7 ([8a30612](https://github.com/muhlba91/pulumi-proxmoxve/commit/8a30612b2fd6f420aab5eeb6fc699369c8822148))
+* **deps:** update googleapis/release-please-action digest to 27f1e90 ([151b268](https://github.com/muhlba91/pulumi-proxmoxve/commit/151b2680546148bb96c6a7e828996d30553de9c0))
+* **deps:** update googleapis/release-please-action digest to 551209b ([84b2551](https://github.com/muhlba91/pulumi-proxmoxve/commit/84b2551f630c7b8b4d4fa6ef3548368cbd2a0f95))
+* **deps:** update gradle/actions digest to e8fca55 ([a5a9c5b](https://github.com/muhlba91/pulumi-proxmoxve/commit/a5a9c5b3617688dd04a7fddd0da46c0b0767e4c3))
+* **deps:** update jdx/mise-action action to v5.6.1 ([7979841](https://github.com/muhlba91/pulumi-proxmoxve/commit/79798413f41fad23b1700da78687d1e63dfa1da8))
+* **deps:** update jdx/mise-action action to v5.6.2 ([402bb89](https://github.com/muhlba91/pulumi-proxmoxve/commit/402bb8986c4c4d086c88a2b75d9a978ee7755782))
+* **deps:** update module github.com/bpg/terraform-provider-proxmox to v0.126.0 ([4f73646](https://github.com/muhlba91/pulumi-proxmoxve/commit/4f73646393e96b85f7f3158ba4da494afefecd70))
+* **deps:** update module github.com/bpg/terraform-provider-proxmox to v0.127.0 ([97c2e1b](https://github.com/muhlba91/pulumi-proxmoxve/commit/97c2e1ba8a8708039fa71d65839b08e250b9b509))
+* **deps:** update module github.com/pulumi/pulumi-terraform-bridge/v3 to v3.145.0 ([b535b4e](https://github.com/muhlba91/pulumi-proxmoxve/commit/b535b4e64bd3f048855e82b77aeb2c553a13c02e))
+* **deps:** update module github.com/pulumi/pulumi/sdk/v3 to v3.280.0 ([e847ccd](https://github.com/muhlba91/pulumi-proxmoxve/commit/e847ccd3e03f6fad2224c0a243b5a27026db7fa5))
+* **deps:** update module github.com/pulumi/pulumi/sdk/v3 to v3.281.0 ([3d61b95](https://github.com/muhlba91/pulumi-proxmoxve/commit/3d61b9563bbf9ec7141ca91b1178f3459f1eb248))
+* **deps:** update node.js to v26.15.1 ([239e58f](https://github.com/muhlba91/pulumi-proxmoxve/commit/239e58feeb0c215812650579b6ac97360827e8be))
+* **deps:** update step-security/harden-runner action to v2.24.1 ([4e8f892](https://github.com/muhlba91/pulumi-proxmoxve/commit/4e8f892c15cdfa2e5a015dba7e656c50296c3396))
+
 ## [8.8.1](https://github.com/muhlba91/pulumi-proxmoxve/compare/v8.8.0...v8.8.1) (2026-12-11)
 
 
