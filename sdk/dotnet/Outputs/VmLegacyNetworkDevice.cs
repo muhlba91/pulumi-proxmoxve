@@ -22,9 +22,11 @@ namespace Pulumi.ProxmoxVE.Outputs
         /// </summary>
         public readonly bool? Disconnected;
         /// <summary>
-        /// Whether to enable the network device (defaults to `True`). Remove the `NetworkDevice` block from your configuration instead of setting `enabled = false`.
+        /// Whether to enable the network device (defaults to `True`).
+        /// Omit `Enabled` for active devices. Use `enabled = false` to leave a slot empty without renumbering later network devices.
+        /// For example, keep the first block disabled to leave `Net0` empty and preserve `Net1`.
         /// </summary>
-        [Obsolete(@"The `Enabled` attribute is deprecated and will be removed in a future release. Remove the `NetworkDevice` block from your configuration instead of setting `enabled = false`.")]
+        [Obsolete(@"The `Enabled` attribute is deprecated and will be removed in a future release. Omit `Enabled` for active devices. Use `enabled = false` to leave a slot empty without renumbering later network devices.")]
         public readonly bool? Enabled;
         /// <summary>
         /// Whether this interface's firewall rules should be used (defaults to `False`).

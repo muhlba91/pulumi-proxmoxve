@@ -12,9 +12,12 @@ import io.muehlbachler.pulumi.proxmoxve.cluster.OptionsArgs;
 import io.muehlbachler.pulumi.proxmoxve.cluster.inputs.OptionsState;
 import io.muehlbachler.pulumi.proxmoxve.cluster.outputs.OptionsNextId;
 import io.muehlbachler.pulumi.proxmoxve.cluster.outputs.OptionsNotify;
+import io.muehlbachler.pulumi.proxmoxve.cluster.outputs.OptionsTagStyle;
+import io.muehlbachler.pulumi.proxmoxve.cluster.outputs.OptionsUserTagAccess;
 import java.lang.Boolean;
 import java.lang.Integer;
 import java.lang.String;
+import java.util.List;
 import java.util.Optional;
 import javax.annotation.Nullable;
 
@@ -34,6 +37,9 @@ import javax.annotation.Nullable;
  * import io.muehlbachler.pulumi.proxmoxve.cluster.OptionsArgs;
  * import com.pulumi.proxmoxve.cluster.inputs.OptionsNextIdArgs;
  * import com.pulumi.proxmoxve.cluster.inputs.OptionsNotifyArgs;
+ * import com.pulumi.proxmoxve.cluster.inputs.OptionsTagStyleArgs;
+ * import com.pulumi.proxmoxve.cluster.inputs.OptionsTagStyleColorMapArgs;
+ * import com.pulumi.proxmoxve.cluster.inputs.OptionsUserTagAccessArgs;
  * import java.util.ArrayList;
  * import java.util.Arrays;
  * import java.util.Map;
@@ -67,6 +73,29 @@ import javax.annotation.Nullable;
  *                 .packageUpdatesTarget("default-matcher")
  *                 .packageReplication("always")
  *                 .packageReplicationTarget("default-matcher")
+ *                 .build())
+ *             .registeredTags(            
+ *                 "prod",
+ *                 "backup-exempt")
+ *             .tagStyle(OptionsTagStyleArgs.builder()
+ *                 .shape("full")
+ *                 .ordering("config")
+ *                 .caseSensitive(false)
+ *                 .colorMap(Map.ofEntries(
+ *                     Map.entry("prod", OptionsTagStyleColorMapArgs.builder()
+ *                         .background("c62828")
+ *                         .text("ffffff")
+ *                         .build()),
+ *                     Map.entry("dev", OptionsTagStyleColorMapArgs.builder()
+ *                         .background("2e7d32")
+ *                         .build())
+ *                 ))
+ *                 .build())
+ *             .userTagAccess(OptionsUserTagAccessArgs.builder()
+ *                 .userAllow("list")
+ *                 .userAllowLists(                
+ *                     "dev",
+ *                     "test")
  *                 .build())
  *             .build());
  * 
@@ -436,6 +465,48 @@ public class Options extends com.pulumi.resources.CustomResource {
      */
     public Output<Optional<OptionsNotify>> notify_() {
         return Codegen.optional(this.notify);
+    }
+    /**
+     * Tags that only users with the `Sys.Modify` privilege on `/` can set or remove. This also applies to tags listed in `user_tag_access.user_allow_list`.
+     * 
+     */
+    @Export(name="registeredTags", refs={List.class,String.class}, tree="[0,1]")
+    private Output</* @Nullable */ List<String>> registeredTags;
+
+    /**
+     * @return Tags that only users with the `Sys.Modify` privilege on `/` can set or remove. This also applies to tags listed in `user_tag_access.user_allow_list`.
+     * 
+     */
+    public Output<Optional<List<String>>> registeredTags() {
+        return Codegen.optional(this.registeredTags);
+    }
+    /**
+     * How guest tags are displayed and sorted.
+     * 
+     */
+    @Export(name="tagStyle", refs={OptionsTagStyle.class}, tree="[0]")
+    private Output</* @Nullable */ OptionsTagStyle> tagStyle;
+
+    /**
+     * @return How guest tags are displayed and sorted.
+     * 
+     */
+    public Output<Optional<OptionsTagStyle>> tagStyle() {
+        return Codegen.optional(this.tagStyle);
+    }
+    /**
+     * Which tags users without the `Sys.Modify` privilege on `/` can set or remove on the guests they manage.
+     * 
+     */
+    @Export(name="userTagAccess", refs={OptionsUserTagAccess.class}, tree="[0]")
+    private Output</* @Nullable */ OptionsUserTagAccess> userTagAccess;
+
+    /**
+     * @return Which tags users without the `Sys.Modify` privilege on `/` can set or remove on the guests they manage.
+     * 
+     */
+    public Output<Optional<OptionsUserTagAccess>> userTagAccess() {
+        return Codegen.optional(this.userTagAccess);
     }
 
     /**

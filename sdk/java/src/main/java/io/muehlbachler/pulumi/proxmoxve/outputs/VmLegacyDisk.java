@@ -92,7 +92,9 @@ public final class VmLegacyDisk {
      * @return The in-datastore path to the disk image.
      * ***Experimental.*** Use to attach another VM&#39;s disks,
      * or (as root only) host&#39;s filesystem paths (`datastoreId` empty string).
-     * See &#34;*Example: Attached disks*&#34;.
+     * See &#34;*Example: Attached disks*&#34;. Changing it on an existing disk
+     * attaches the new volume in place. The previous volume is detached,
+     * not deleted. Set `size` to the size of the new volume.
      * 
      */
     private @Nullable String pathInDatastore;
@@ -231,7 +233,9 @@ public final class VmLegacyDisk {
      * @return The in-datastore path to the disk image.
      * ***Experimental.*** Use to attach another VM&#39;s disks,
      * or (as root only) host&#39;s filesystem paths (`datastoreId` empty string).
-     * See &#34;*Example: Attached disks*&#34;.
+     * See &#34;*Example: Attached disks*&#34;. Changing it on an existing disk
+     * attaches the new volume in place. The previous volume is detached,
+     * not deleted. Set `size` to the size of the new volume.
      * 
      */
     public Optional<String> pathInDatastore() {

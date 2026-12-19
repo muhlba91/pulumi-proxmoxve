@@ -211,6 +211,44 @@ namespace Pulumi.ProxmoxVE
     /// the file will be deleted as if it did not exist before. If you want to prevent
     /// the resource from replacing the file, set `Overwrite` to `False`.
     /// 
+    /// ### Source File Changes
+    /// 
+    /// On every plan the provider compares the `SourceFile` with what it recorded when
+    /// the file was uploaded, and plans to replace the file when they differ:
+    /// 
+    /// - For a local file it compares the modification time and the size. It does not
+    ///   read the content, so a new modification time alone replaces the file, for
+    ///   example after `Touch` or in a fresh `git clone`.
+    /// - For a URL it sends a `HEAD` request and compares the `Last-Modified`,
+    ///   `Content-Length` and `ETag` headers. The comparison runs only when the server
+    ///   sent both `Last-Modified` and `ETag` at upload.
+    /// 
+    /// A local file that no longer exists, or a URL that answers with an error status,
+    /// is not a change.
+    /// 
+    /// &gt; Replacing the file also replaces every resource that takes the file `Id` in
+    /// an attribute that forces replacement, such as `initialization.user_data_file_id`
+    /// of a VM or `operating_system.template_file_id` of a container.
+    /// 
+    /// To keep the uploaded file when the source changes, ignore the `Changed` flag:
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using ProxmoxVE = Pulumi.ProxmoxVE;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var cloudConfig = new ProxmoxVE.FileLegacy("cloud_config");
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// For a small file such as a cloud-init snippet, `SourceRaw` with
+    /// `data = file("...")` follows the content of the file and not its modification
+    /// time.
+    /// 
     /// ## Import
     /// 
     /// Instances can be imported using the `NodeName`, `DatastoreId`, `ContentType`

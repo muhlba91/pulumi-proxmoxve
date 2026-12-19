@@ -6,6 +6,8 @@ import builtins as _builtins
 from .... import _utilities
 import typing
 # Export this package's modules as members:
+from .get_groups import *
+from .group import *
 from .group_legacy import *
 from ._inputs import *
 from . import outputs

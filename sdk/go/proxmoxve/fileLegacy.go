@@ -261,6 +261,53 @@ import (
 // the file will be deleted as if it did not exist before. If you want to prevent
 // the resource from replacing the file, set `overwrite` to `false`.
 //
+// ### Source File Changes
+//
+// On every plan the provider compares the `sourceFile` with what it recorded when
+// the file was uploaded, and plans to replace the file when they differ:
+//
+//   - For a local file it compares the modification time and the size. It does not
+//     read the content, so a new modification time alone replaces the file, for
+//     example after `touch` or in a fresh `git clone`.
+//   - For a URL it sends a `HEAD` request and compares the `Last-Modified`,
+//     `Content-Length` and `ETag` headers. The comparison runs only when the server
+//     sent both `Last-Modified` and `ETag` at upload.
+//
+// A local file that no longer exists, or a URL that answers with an error status,
+// is not a change.
+//
+// > Replacing the file also replaces every resource that takes the file `id` in
+// an attribute that forces replacement, such as `initialization.user_data_file_id`
+// of a VM or `operating_system.template_file_id` of a container.
+//
+// To keep the uploaded file when the source changes, ignore the `changed` flag:
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/muhlba91/pulumi-proxmoxve/sdk/v8/go/proxmoxve"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := proxmoxve.NewFileLegacy(ctx, "cloud_config", nil)
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// For a small file such as a cloud-init snippet, `sourceRaw` with
+// `data = file("...")` follows the content of the file and not its modification
+// time.
+//
 // ## Import
 //
 // Instances can be imported using the `nodeName`, `datastoreId`, `contentType`

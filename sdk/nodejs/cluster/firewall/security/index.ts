@@ -5,6 +5,16 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../../../utilities";
 
 // Export members:
+export { GetGroupsResult } from "./getGroups";
+export const getGroups: typeof import("./getGroups").getGroups = null as any;
+export const getGroupsOutput: typeof import("./getGroups").getGroupsOutput = null as any;
+utilities.lazyLoad(exports, ["getGroups","getGroupsOutput"], () => require("./getGroups"));
+
+export { GroupArgs, GroupState } from "./group";
+export type Group = import("./group").Group;
+export const Group: typeof import("./group").Group = null as any;
+utilities.lazyLoad(exports, ["Group"], () => require("./group"));
+
 export { GroupLegacyArgs, GroupLegacyState } from "./groupLegacy";
 export type GroupLegacy = import("./groupLegacy").GroupLegacy;
 export const GroupLegacy: typeof import("./groupLegacy").GroupLegacy = null as any;
@@ -15,6 +25,8 @@ const _module = {
     version: utilities.getVersion(),
     construct: (name: string, type: string, urn: string): pulumi.Resource => {
         switch (type) {
+            case "proxmoxve:cluster/firewall/security/group:Group":
+                return new Group(name, <any>undefined, { urn })
             case "proxmoxve:cluster/firewall/security/groupLegacy:GroupLegacy":
                 return new GroupLegacy(name, <any>undefined, { urn })
             default:
@@ -22,4 +34,5 @@ const _module = {
         }
     },
 };
+pulumi.runtime.registerResourceModule("proxmoxve", "cluster/firewall/security/group", _module)
 pulumi.runtime.registerResourceModule("proxmoxve", "cluster/firewall/security/groupLegacy", _module)

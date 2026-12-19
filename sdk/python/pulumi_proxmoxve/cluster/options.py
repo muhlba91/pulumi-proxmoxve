@@ -45,7 +45,10 @@ class OptionsArgs:
                  migration_cidr: pulumi.Input[Optional[_builtins.str]] = None,
                  migration_type: pulumi.Input[Optional[_builtins.str]] = None,
                  next_id: pulumi.Input[Optional['OptionsNextIdArgs']] = None,
-                 notify: pulumi.Input[Optional['OptionsNotifyArgs']] = None):
+                 notify: pulumi.Input[Optional['OptionsNotifyArgs']] = None,
+                 registered_tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 tag_style: pulumi.Input[Optional['OptionsTagStyleArgs']] = None,
+                 user_tag_access: pulumi.Input[Optional['OptionsUserTagAccessArgs']] = None):
         """
         The set of arguments for constructing a Options resource.
 
@@ -74,6 +77,9 @@ class OptionsArgs:
         :param pulumi.Input[_builtins.str] migration_type: Cluster wide migration type. Must be `secure` | `insecure` (default is `secure`).
         :param pulumi.Input['OptionsNextIdArgs'] next_id: The range for the next free VM ID auto-selection pool, and whether new guest IDs must be unique or within that range.
         :param pulumi.Input['OptionsNotifyArgs'] notify: Cluster-wide notification settings.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] registered_tags: Tags that only users with the `Sys.Modify` privilege on `/` can set or remove. This also applies to tags listed in `user_tag_access.user_allow_list`.
+        :param pulumi.Input['OptionsTagStyleArgs'] tag_style: How guest tags are displayed and sorted.
+        :param pulumi.Input['OptionsUserTagAccessArgs'] user_tag_access: Which tags users without the `Sys.Modify` privilege on `/` can set or remove on the guests they manage.
         """
         if bandwidth_limit_clone is not None:
             pulumi.set(__self__, "bandwidth_limit_clone", bandwidth_limit_clone)
@@ -125,6 +131,12 @@ class OptionsArgs:
             pulumi.set(__self__, "next_id", next_id)
         if notify is not None:
             pulumi.set(__self__, "notify", notify)
+        if registered_tags is not None:
+            pulumi.set(__self__, "registered_tags", registered_tags)
+        if tag_style is not None:
+            pulumi.set(__self__, "tag_style", tag_style)
+        if user_tag_access is not None:
+            pulumi.set(__self__, "user_tag_access", user_tag_access)
 
     @_builtins.property
     @pulumi.getter(name="bandwidthLimitClone")
@@ -425,6 +437,42 @@ class OptionsArgs:
     @notify.setter
     def notify(self, value: pulumi.Input[Optional['OptionsNotifyArgs']]):
         pulumi.set(self, "notify", value)
+
+    @_builtins.property
+    @pulumi.getter(name="registeredTags")
+    def registered_tags(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Tags that only users with the `Sys.Modify` privilege on `/` can set or remove. This also applies to tags listed in `user_tag_access.user_allow_list`.
+        """
+        return pulumi.get(self, "registered_tags")
+
+    @registered_tags.setter
+    def registered_tags(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "registered_tags", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tagStyle")
+    def tag_style(self) -> pulumi.Input[Optional['OptionsTagStyleArgs']]:
+        """
+        How guest tags are displayed and sorted.
+        """
+        return pulumi.get(self, "tag_style")
+
+    @tag_style.setter
+    def tag_style(self, value: pulumi.Input[Optional['OptionsTagStyleArgs']]):
+        pulumi.set(self, "tag_style", value)
+
+    @_builtins.property
+    @pulumi.getter(name="userTagAccess")
+    def user_tag_access(self) -> pulumi.Input[Optional['OptionsUserTagAccessArgs']]:
+        """
+        Which tags users without the `Sys.Modify` privilege on `/` can set or remove on the guests they manage.
+        """
+        return pulumi.get(self, "user_tag_access")
+
+    @user_tag_access.setter
+    def user_tag_access(self, value: pulumi.Input[Optional['OptionsUserTagAccessArgs']]):
+        pulumi.set(self, "user_tag_access", value)
 
 
 @pulumi.input_type
@@ -454,7 +502,10 @@ class _OptionsState:
                  migration_cidr: pulumi.Input[Optional[_builtins.str]] = None,
                  migration_type: pulumi.Input[Optional[_builtins.str]] = None,
                  next_id: pulumi.Input[Optional['OptionsNextIdArgs']] = None,
-                 notify: pulumi.Input[Optional['OptionsNotifyArgs']] = None):
+                 notify: pulumi.Input[Optional['OptionsNotifyArgs']] = None,
+                 registered_tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 tag_style: pulumi.Input[Optional['OptionsTagStyleArgs']] = None,
+                 user_tag_access: pulumi.Input[Optional['OptionsUserTagAccessArgs']] = None):
         """
         Input properties used for looking up and filtering Options resources.
 
@@ -483,6 +534,9 @@ class _OptionsState:
         :param pulumi.Input[_builtins.str] migration_type: Cluster wide migration type. Must be `secure` | `insecure` (default is `secure`).
         :param pulumi.Input['OptionsNextIdArgs'] next_id: The range for the next free VM ID auto-selection pool, and whether new guest IDs must be unique or within that range.
         :param pulumi.Input['OptionsNotifyArgs'] notify: Cluster-wide notification settings.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] registered_tags: Tags that only users with the `Sys.Modify` privilege on `/` can set or remove. This also applies to tags listed in `user_tag_access.user_allow_list`.
+        :param pulumi.Input['OptionsTagStyleArgs'] tag_style: How guest tags are displayed and sorted.
+        :param pulumi.Input['OptionsUserTagAccessArgs'] user_tag_access: Which tags users without the `Sys.Modify` privilege on `/` can set or remove on the guests they manage.
         """
         if bandwidth_limit_clone is not None:
             pulumi.set(__self__, "bandwidth_limit_clone", bandwidth_limit_clone)
@@ -534,6 +588,12 @@ class _OptionsState:
             pulumi.set(__self__, "next_id", next_id)
         if notify is not None:
             pulumi.set(__self__, "notify", notify)
+        if registered_tags is not None:
+            pulumi.set(__self__, "registered_tags", registered_tags)
+        if tag_style is not None:
+            pulumi.set(__self__, "tag_style", tag_style)
+        if user_tag_access is not None:
+            pulumi.set(__self__, "user_tag_access", user_tag_access)
 
     @_builtins.property
     @pulumi.getter(name="bandwidthLimitClone")
@@ -834,6 +894,42 @@ class _OptionsState:
     @notify.setter
     def notify(self, value: pulumi.Input[Optional['OptionsNotifyArgs']]):
         pulumi.set(self, "notify", value)
+
+    @_builtins.property
+    @pulumi.getter(name="registeredTags")
+    def registered_tags(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Tags that only users with the `Sys.Modify` privilege on `/` can set or remove. This also applies to tags listed in `user_tag_access.user_allow_list`.
+        """
+        return pulumi.get(self, "registered_tags")
+
+    @registered_tags.setter
+    def registered_tags(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "registered_tags", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tagStyle")
+    def tag_style(self) -> pulumi.Input[Optional['OptionsTagStyleArgs']]:
+        """
+        How guest tags are displayed and sorted.
+        """
+        return pulumi.get(self, "tag_style")
+
+    @tag_style.setter
+    def tag_style(self, value: pulumi.Input[Optional['OptionsTagStyleArgs']]):
+        pulumi.set(self, "tag_style", value)
+
+    @_builtins.property
+    @pulumi.getter(name="userTagAccess")
+    def user_tag_access(self) -> pulumi.Input[Optional['OptionsUserTagAccessArgs']]:
+        """
+        Which tags users without the `Sys.Modify` privilege on `/` can set or remove on the guests they manage.
+        """
+        return pulumi.get(self, "user_tag_access")
+
+    @user_tag_access.setter
+    def user_tag_access(self, value: pulumi.Input[Optional['OptionsUserTagAccessArgs']]):
+        pulumi.set(self, "user_tag_access", value)
 
 
 @pulumi.type_token("proxmoxve:cluster/options:Options")
@@ -867,6 +963,9 @@ class Options(pulumi.CustomResource):
                  migration_type: pulumi.Input[Optional[_builtins.str]] = None,
                  next_id: pulumi.Input[Optional[Union['OptionsNextIdArgs', 'OptionsNextIdArgsDict', 'outputs.OptionsNextId']]] = None,
                  notify: pulumi.Input[Optional[Union['OptionsNotifyArgs', 'OptionsNotifyArgsDict', 'outputs.OptionsNotify']]] = None,
+                 registered_tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 tag_style: pulumi.Input[Optional[Union['OptionsTagStyleArgs', 'OptionsTagStyleArgsDict', 'outputs.OptionsTagStyle']]] = None,
+                 user_tag_access: pulumi.Input[Optional[Union['OptionsUserTagAccessArgs', 'OptionsUserTagAccessArgsDict', 'outputs.OptionsUserTagAccess']]] = None,
                  __props__=None):
         """
         Manages Proxmox VE Cluster Datacenter options.
@@ -897,6 +996,31 @@ class Options(pulumi.CustomResource):
                 "package_updates_target": "default-matcher",
                 "package_replication": "always",
                 "package_replication_target": "default-matcher",
+            },
+            registered_tags=[
+                "prod",
+                "backup-exempt",
+            ],
+            tag_style={
+                "shape": "full",
+                "ordering": "config",
+                "case_sensitive": False,
+                "color_map": {
+                    "prod": {
+                        "background": "c62828",
+                        "text": "ffffff",
+                    },
+                    "dev": {
+                        "background": "2e7d32",
+                    },
+                },
+            },
+            user_tag_access={
+                "user_allow": "list",
+                "user_allow_lists": [
+                    "dev",
+                    "test",
+                ],
             })
         ```
 
@@ -937,6 +1061,9 @@ class Options(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] migration_type: Cluster wide migration type. Must be `secure` | `insecure` (default is `secure`).
         :param pulumi.Input[Union['OptionsNextIdArgs', 'OptionsNextIdArgsDict', 'outputs.OptionsNextId']] next_id: The range for the next free VM ID auto-selection pool, and whether new guest IDs must be unique or within that range.
         :param pulumi.Input[Union['OptionsNotifyArgs', 'OptionsNotifyArgsDict', 'outputs.OptionsNotify']] notify: Cluster-wide notification settings.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] registered_tags: Tags that only users with the `Sys.Modify` privilege on `/` can set or remove. This also applies to tags listed in `user_tag_access.user_allow_list`.
+        :param pulumi.Input[Union['OptionsTagStyleArgs', 'OptionsTagStyleArgsDict', 'outputs.OptionsTagStyle']] tag_style: How guest tags are displayed and sorted.
+        :param pulumi.Input[Union['OptionsUserTagAccessArgs', 'OptionsUserTagAccessArgsDict', 'outputs.OptionsUserTagAccess']] user_tag_access: Which tags users without the `Sys.Modify` privilege on `/` can set or remove on the guests they manage.
         """
         ...
     @overload
@@ -973,6 +1100,31 @@ class Options(pulumi.CustomResource):
                 "package_updates_target": "default-matcher",
                 "package_replication": "always",
                 "package_replication_target": "default-matcher",
+            },
+            registered_tags=[
+                "prod",
+                "backup-exempt",
+            ],
+            tag_style={
+                "shape": "full",
+                "ordering": "config",
+                "case_sensitive": False,
+                "color_map": {
+                    "prod": {
+                        "background": "c62828",
+                        "text": "ffffff",
+                    },
+                    "dev": {
+                        "background": "2e7d32",
+                    },
+                },
+            },
+            user_tag_access={
+                "user_allow": "list",
+                "user_allow_lists": [
+                    "dev",
+                    "test",
+                ],
             })
         ```
 
@@ -1026,6 +1178,9 @@ class Options(pulumi.CustomResource):
                  migration_type: pulumi.Input[Optional[_builtins.str]] = None,
                  next_id: pulumi.Input[Optional[Union['OptionsNextIdArgs', 'OptionsNextIdArgsDict', 'outputs.OptionsNextId']]] = None,
                  notify: pulumi.Input[Optional[Union['OptionsNotifyArgs', 'OptionsNotifyArgsDict', 'outputs.OptionsNotify']]] = None,
+                 registered_tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 tag_style: pulumi.Input[Optional[Union['OptionsTagStyleArgs', 'OptionsTagStyleArgsDict', 'outputs.OptionsTagStyle']]] = None,
+                 user_tag_access: pulumi.Input[Optional[Union['OptionsUserTagAccessArgs', 'OptionsUserTagAccessArgsDict', 'outputs.OptionsUserTagAccess']]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -1060,6 +1215,9 @@ class Options(pulumi.CustomResource):
             __props__.__dict__["migration_type"] = migration_type
             __props__.__dict__["next_id"] = next_id
             __props__.__dict__["notify"] = notify
+            __props__.__dict__["registered_tags"] = registered_tags
+            __props__.__dict__["tag_style"] = tag_style
+            __props__.__dict__["user_tag_access"] = user_tag_access
         super(Options, __self__).__init__(
             'proxmoxve:cluster/options:Options',
             resource_name,
@@ -1094,7 +1252,10 @@ class Options(pulumi.CustomResource):
             migration_cidr: pulumi.Input[Optional[_builtins.str]] = None,
             migration_type: pulumi.Input[Optional[_builtins.str]] = None,
             next_id: pulumi.Input[Optional[Union['OptionsNextIdArgs', 'OptionsNextIdArgsDict', 'outputs.OptionsNextId']]] = None,
-            notify: pulumi.Input[Optional[Union['OptionsNotifyArgs', 'OptionsNotifyArgsDict', 'outputs.OptionsNotify']]] = None) -> 'Options':
+            notify: pulumi.Input[Optional[Union['OptionsNotifyArgs', 'OptionsNotifyArgsDict', 'outputs.OptionsNotify']]] = None,
+            registered_tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            tag_style: pulumi.Input[Optional[Union['OptionsTagStyleArgs', 'OptionsTagStyleArgsDict', 'outputs.OptionsTagStyle']]] = None,
+            user_tag_access: pulumi.Input[Optional[Union['OptionsUserTagAccessArgs', 'OptionsUserTagAccessArgsDict', 'outputs.OptionsUserTagAccess']]] = None) -> 'Options':
         """
         Get an existing Options resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -1127,6 +1288,9 @@ class Options(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] migration_type: Cluster wide migration type. Must be `secure` | `insecure` (default is `secure`).
         :param pulumi.Input[Union['OptionsNextIdArgs', 'OptionsNextIdArgsDict', 'outputs.OptionsNextId']] next_id: The range for the next free VM ID auto-selection pool, and whether new guest IDs must be unique or within that range.
         :param pulumi.Input[Union['OptionsNotifyArgs', 'OptionsNotifyArgsDict', 'outputs.OptionsNotify']] notify: Cluster-wide notification settings.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] registered_tags: Tags that only users with the `Sys.Modify` privilege on `/` can set or remove. This also applies to tags listed in `user_tag_access.user_allow_list`.
+        :param pulumi.Input[Union['OptionsTagStyleArgs', 'OptionsTagStyleArgsDict', 'outputs.OptionsTagStyle']] tag_style: How guest tags are displayed and sorted.
+        :param pulumi.Input[Union['OptionsUserTagAccessArgs', 'OptionsUserTagAccessArgsDict', 'outputs.OptionsUserTagAccess']] user_tag_access: Which tags users without the `Sys.Modify` privilege on `/` can set or remove on the guests they manage.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -1157,6 +1321,9 @@ class Options(pulumi.CustomResource):
         __props__.__dict__["migration_type"] = migration_type
         __props__.__dict__["next_id"] = next_id
         __props__.__dict__["notify"] = notify
+        __props__.__dict__["registered_tags"] = registered_tags
+        __props__.__dict__["tag_style"] = tag_style
+        __props__.__dict__["user_tag_access"] = user_tag_access
         return Options(resource_name, opts=opts, __props__=__props__)
 
     @staticmethod
@@ -1186,7 +1353,10 @@ class Options(pulumi.CustomResource):
             migration_cidr: pulumi.Input[Optional[_builtins.str]] = None,
             migration_type: pulumi.Input[Optional[_builtins.str]] = None,
             next_id: pulumi.Input[Optional[Union['OptionsNextIdArgs', 'OptionsNextIdArgsDict', 'outputs.OptionsNextId']]] = None,
-            notify: pulumi.Input[Optional[Union['OptionsNotifyArgs', 'OptionsNotifyArgsDict', 'outputs.OptionsNotify']]] = None) -> pulumi.Output[bool]:
+            notify: pulumi.Input[Optional[Union['OptionsNotifyArgs', 'OptionsNotifyArgsDict', 'outputs.OptionsNotify']]] = None,
+            registered_tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            tag_style: pulumi.Input[Optional[Union['OptionsTagStyleArgs', 'OptionsTagStyleArgsDict', 'outputs.OptionsTagStyle']]] = None,
+            user_tag_access: pulumi.Input[Optional[Union['OptionsUserTagAccessArgs', 'OptionsUserTagAccessArgsDict', 'outputs.OptionsUserTagAccess']]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["bandwidthLimitClone"] = bandwidth_limit_clone
         __props__["bandwidthLimitDefault"] = bandwidth_limit_default
@@ -1213,6 +1383,9 @@ class Options(pulumi.CustomResource):
         __props__["migrationType"] = migration_type
         __props__["nextId"] = next_id
         __props__["notify"] = notify
+        __props__["registeredTags"] = registered_tags
+        __props__["tagStyle"] = tag_style
+        __props__["userTagAccess"] = user_tag_access
         return pulumi.runtime.exists_resource(None, 'proxmoxve:cluster/options:Options', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
@@ -1414,4 +1587,28 @@ class Options(pulumi.CustomResource):
         Cluster-wide notification settings.
         """
         return pulumi.get(self, "notify")
+
+    @_builtins.property
+    @pulumi.getter(name="registeredTags")
+    def registered_tags(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
+        """
+        Tags that only users with the `Sys.Modify` privilege on `/` can set or remove. This also applies to tags listed in `user_tag_access.user_allow_list`.
+        """
+        return pulumi.get(self, "registered_tags")
+
+    @_builtins.property
+    @pulumi.getter(name="tagStyle")
+    def tag_style(self) -> pulumi.Output[Optional['outputs.OptionsTagStyle']]:
+        """
+        How guest tags are displayed and sorted.
+        """
+        return pulumi.get(self, "tag_style")
+
+    @_builtins.property
+    @pulumi.getter(name="userTagAccess")
+    def user_tag_access(self) -> pulumi.Output[Optional['outputs.OptionsUserTagAccess']]:
+        """
+        Which tags users without the `Sys.Modify` privilege on `/` can set or remove on the guests they manage.
+        """
+        return pulumi.get(self, "user_tag_access")
 

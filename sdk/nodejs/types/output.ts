@@ -1502,7 +1502,9 @@ export interface VmLegacyDisk {
      * The in-datastore path to the disk image.
      * ***Experimental.*** Use to attach another VM's disks,
      * or (as root only) host's filesystem paths (`datastoreId` empty string).
-     * See "*Example: Attached disks*".
+     * See "*Example: Attached disks*". Changing it on an existing disk
+     * attaches the new volume in place. The previous volume is detached,
+     * not deleted. Set `size` to the size of the new volume.
      */
     pathInDatastore: string;
     /**
@@ -1820,9 +1822,11 @@ export interface VmLegacyNetworkDevice {
      */
     disconnected?: boolean;
     /**
-     * Whether to enable the network device (defaults to `true`). Remove the `networkDevice` block from your configuration instead of setting `enabled = false`.
+     * Whether to enable the network device (defaults to `true`).
+     * Omit `enabled` for active devices. Use `enabled = false` to leave a slot empty without renumbering later network devices.
+     * For example, keep the first block disabled to leave `net0` empty and preserve `net1`.
      *
-     * @deprecated The `enabled` attribute is deprecated and will be removed in a future release. Remove the `networkDevice` block from your configuration instead of setting `enabled = false`.
+     * @deprecated The `enabled` attribute is deprecated and will be removed in a future release. Omit `enabled` for active devices. Use `enabled = false` to leave a slot empty without renumbering later network devices.
      */
     enabled?: boolean;
     /**
@@ -3036,6 +3040,47 @@ export namespace cluster {
         replicationTarget?: string;
     }
 
+    export interface OptionsLegacyTagStyle {
+        /**
+         * Whether filtering for unique tags on update is case-sensitive (default is `false`).
+         */
+        caseSensitive?: boolean;
+        /**
+         * Colour overrides for tags, keyed by tag name.
+         */
+        colorMap?: {[key: string]: outputs.cluster.OptionsLegacyTagStyleColorMap};
+        /**
+         * How tags are sorted in the web UI and on update. Must be `config` | `alphabetical` (default is `alphabetical`).
+         */
+        ordering?: string;
+        /**
+         * How tags are drawn in the web UI resource tree. Must be `full` (the whole tag) | `circle` (a circle in the background colour) | `dense` (a small rectangle, useful when guests have many tags) | `none` (tags are not shown) (default is `circle`).
+         */
+        shape?: string;
+    }
+
+    export interface OptionsLegacyTagStyleColorMap {
+        /**
+         * Background colour, as 6 hexadecimal digits without a leading `#` (e.g. `c62828`).
+         */
+        background: string;
+        /**
+         * Text colour, as 6 hexadecimal digits without a leading `#`. If unset, the web UI picks a colour that contrasts with the background.
+         */
+        text?: string;
+    }
+
+    export interface OptionsLegacyUserTagAccess {
+        /**
+         * Which tags users can use. Must be `none` (no tags) | `list` (tags in `userAllowList`) | `existing` (tags in `userAllowList` and tags already on guests) | `free` (any tag) (default is `free`).
+         */
+        userAllow?: string;
+        /**
+         * Tags users can set or remove when `userAllow` is `list` or `existing`. Tags also in `registeredTags` still require `Sys.Modify` on `/`.
+         */
+        userAllowLists?: string[];
+    }
+
     export interface OptionsNextId {
         /**
          * Reject IDs for new guests outside of the configured `lower` and `upper` boundaries and, with `unique`, IDs that were used before. Unset boundaries default to `100` and `1000000`; `lower` is inclusive and `upper` exclusive. With `unique`, a guest with a fixed ID cannot be created again after it is destroyed, including when Terraform replaces it. Requires Proxmox VE 9.3+.
@@ -3082,8 +3127,60 @@ export namespace cluster {
         replicationTarget?: string;
     }
 
+    export interface OptionsTagStyle {
+        /**
+         * Whether filtering for unique tags on update is case-sensitive (default is `false`).
+         */
+        caseSensitive?: boolean;
+        /**
+         * Colour overrides for tags, keyed by tag name.
+         */
+        colorMap?: {[key: string]: outputs.cluster.OptionsTagStyleColorMap};
+        /**
+         * How tags are sorted in the web UI and on update. Must be `config` | `alphabetical` (default is `alphabetical`).
+         */
+        ordering?: string;
+        /**
+         * How tags are drawn in the web UI resource tree. Must be `full` (the whole tag) | `circle` (a circle in the background colour) | `dense` (a small rectangle, useful when guests have many tags) | `none` (tags are not shown) (default is `circle`).
+         */
+        shape?: string;
+    }
+
+    export interface OptionsTagStyleColorMap {
+        /**
+         * Background colour, as 6 hexadecimal digits without a leading `#` (e.g. `c62828`).
+         */
+        background: string;
+        /**
+         * Text colour, as 6 hexadecimal digits without a leading `#`. If unset, the web UI picks a colour that contrasts with the background.
+         */
+        text?: string;
+    }
+
+    export interface OptionsUserTagAccess {
+        /**
+         * Which tags users can use. Must be `none` (no tags) | `list` (tags in `userAllowList`) | `existing` (tags in `userAllowList` and tags already on guests) | `free` (any tag) (default is `free`).
+         */
+        userAllow?: string;
+        /**
+         * Tags users can set or remove when `userAllow` is `list` or `existing`. Tags also in `registeredTags` still require `Sys.Modify` on `/`.
+         */
+        userAllowLists?: string[];
+    }
+
     export namespace firewall {
         export namespace security {
+            export interface GetGroupsGroup {
+                /**
+                 * Security group comment. Empty when not set.
+                 */
+                comment: string;
+                /**
+                 * Security group name.
+                 */
+                name: string;
+            }
+
             export interface GroupLegacyRule {
                 /**
                  * Rule action (`ACCEPT`, `DROP`, `REJECT`).
@@ -3164,6 +3261,57 @@ export namespace cluster {
                  * Rule type (`in`, `out`, `forward`).
                  */
                 type?: string;
+            }
+
+            export interface GroupRule {
+                /**
+                 * Rule action (`ACCEPT`, `DROP`, `REJECT`).
+                 */
+                action: string;
+                /**
+                 * Rule comment. Must not start or end with whitespace, or be `-`, because PVE does not store such comments as written.
+                 */
+                comment?: string;
+                /**
+                 * Restrict packet destination address. Each entry can be a single IP address, an IP set ('+ipsetname'), an IP alias definition, an address range like '20.34.101.207-201.3.9.99', or a network. Do not mix IPv4 and IPv6 addresses.
+                 */
+                dests?: string[];
+                /**
+                 * Restrict TCP/UDP destination port. Each entry is a service name or a port number (0-65535), as defined in '/etc/services', or a port range like '80:85'.
+                 */
+                dports?: string[];
+                /**
+                 * Enable this rule. Defaults to `true`.
+                 */
+                enabled: boolean;
+                /**
+                 * Log level for this rule (`emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog`).
+                 */
+                log?: string;
+                /**
+                 * Use predefined standard macro.
+                 */
+                macro?: string;
+                /**
+                 * Position of the rule in the security group.
+                 */
+                pos: number;
+                /**
+                 * Restrict packet protocol. You can use protocol names or simple numbers (0-255), as defined in '/etc/protocols'.
+                 */
+                proto?: string;
+                /**
+                 * Restrict packet source address. Each entry can be a single IP address, an IP set ('+ipsetname'), an IP alias definition, an address range like '20.34.101.207-201.3.9.99', or a network. Do not mix IPv4 and IPv6 addresses.
+                 */
+                sources?: string[];
+                /**
+                 * Restrict TCP/UDP source port. Each entry is a service name or a port number (0-65535), as defined in '/etc/services', or a port range like '80:85'.
+                 */
+                sports?: string[];
+                /**
+                 * Rule type (`in`, `out`, `forward`).
+                 */
+                type: string;
             }
 
         }

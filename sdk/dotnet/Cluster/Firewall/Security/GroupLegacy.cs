@@ -10,6 +10,8 @@ using Pulumi.Serialization;
 namespace Pulumi.ProxmoxVE.Cluster.Firewall.Security
 {
     /// <summary>
+    /// &gt; **Deprecated:** Use `proxmoxve.cluster/firewall/security.Group` instead. This resource will be removed in v1.0.
+    /// 
     /// A security group is a collection of rules, defined at cluster level, which can
     /// be used in all VMs' rules. For example, you can define a group named “webserver”
     /// with rules to open the http and https ports.

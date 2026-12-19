@@ -21,6 +21,8 @@ func (m *module) Version() semver.Version {
 
 func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi.Resource, err error) {
 	switch typ {
+	case "proxmoxve:cluster/firewall/security/group:Group":
+		r = &Group{}
 	case "proxmoxve:cluster/firewall/security/groupLegacy:GroupLegacy":
 		r = &GroupLegacy{}
 	default:
@@ -36,6 +38,11 @@ func init() {
 	if err != nil {
 		version = semver.Version{Major: 1}
 	}
+	pulumi.RegisterResourceModule(
+		"proxmoxve",
+		"cluster/firewall/security/group",
+		&module{version},
+	)
 	pulumi.RegisterResourceModule(
 		"proxmoxve",
 		"cluster/firewall/security/groupLegacy",

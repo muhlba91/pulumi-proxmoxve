@@ -34,8 +34,8 @@ class PluginArgs:
         :param pulumi.Input[_builtins.str] plugin: ACME plugin ID name.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] data: DNS plugin data.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] data_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-               DNS plugin data, supplied as a [write-only argument](https://developer.hashicorp.com/terraform/language/resources/ephemeral/write-only) so credentials are never stored in Terraform state. Requires Terraform 1.11+. Mutually exclusive with `data`. Pair with `data_wo_version` to push rotated values.
-        :param pulumi.Input[_builtins.int] data_wo_version: Version counter for `data_wo`. Because write-only values are not stored in state, Terraform cannot detect when `data_wo` changes; increment this value to signal a rotation and force the new `data_wo` to be sent.
+               DNS plugin data, supplied as a [write-only argument](https://developer.hashicorp.com/terraform/language/resources/ephemeral/write-only) so credentials are never stored in Terraform state. Requires Terraform 1.11+. Mutually exclusive with `data`. A rotation or removal is only detected when `data_wo_version` is set.
+        :param pulumi.Input[_builtins.int] data_wo_version: Version counter for `data_wo`. Because write-only values are not stored in state, Terraform cannot detect when `data_wo` changes. Increment this value to signal a rotation and force the new `data_wo` to be sent. Removing both arguments signals that the DNS plugin data should be deleted.
         :param pulumi.Input[_builtins.str] digest: SHA1 digest of the current configuration. Prevent changes if current configuration file has a different digest. This can be used to prevent concurrent modifications.
         :param pulumi.Input[_builtins.bool] disable: Flag to disable the config.
         :param pulumi.Input[_builtins.int] validation_delay: Extra delay in seconds to wait before requesting validation. Allows to cope with a long TTL of DNS records (0 - 172800).
@@ -96,7 +96,7 @@ class PluginArgs:
     def data_wo(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-        DNS plugin data, supplied as a [write-only argument](https://developer.hashicorp.com/terraform/language/resources/ephemeral/write-only) so credentials are never stored in Terraform state. Requires Terraform 1.11+. Mutually exclusive with `data`. Pair with `data_wo_version` to push rotated values.
+        DNS plugin data, supplied as a [write-only argument](https://developer.hashicorp.com/terraform/language/resources/ephemeral/write-only) so credentials are never stored in Terraform state. Requires Terraform 1.11+. Mutually exclusive with `data`. A rotation or removal is only detected when `data_wo_version` is set.
         """
         return pulumi.get(self, "data_wo")
 
@@ -108,7 +108,7 @@ class PluginArgs:
     @pulumi.getter(name="dataWoVersion")
     def data_wo_version(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Version counter for `data_wo`. Because write-only values are not stored in state, Terraform cannot detect when `data_wo` changes; increment this value to signal a rotation and force the new `data_wo` to be sent.
+        Version counter for `data_wo`. Because write-only values are not stored in state, Terraform cannot detect when `data_wo` changes. Increment this value to signal a rotation and force the new `data_wo` to be sent. Removing both arguments signals that the DNS plugin data should be deleted.
         """
         return pulumi.get(self, "data_wo_version")
 
@@ -170,8 +170,8 @@ class _PluginState:
         :param pulumi.Input[_builtins.str] api: API plugin name.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] data: DNS plugin data.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] data_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-               DNS plugin data, supplied as a [write-only argument](https://developer.hashicorp.com/terraform/language/resources/ephemeral/write-only) so credentials are never stored in Terraform state. Requires Terraform 1.11+. Mutually exclusive with `data`. Pair with `data_wo_version` to push rotated values.
-        :param pulumi.Input[_builtins.int] data_wo_version: Version counter for `data_wo`. Because write-only values are not stored in state, Terraform cannot detect when `data_wo` changes; increment this value to signal a rotation and force the new `data_wo` to be sent.
+               DNS plugin data, supplied as a [write-only argument](https://developer.hashicorp.com/terraform/language/resources/ephemeral/write-only) so credentials are never stored in Terraform state. Requires Terraform 1.11+. Mutually exclusive with `data`. A rotation or removal is only detected when `data_wo_version` is set.
+        :param pulumi.Input[_builtins.int] data_wo_version: Version counter for `data_wo`. Because write-only values are not stored in state, Terraform cannot detect when `data_wo` changes. Increment this value to signal a rotation and force the new `data_wo` to be sent. Removing both arguments signals that the DNS plugin data should be deleted.
         :param pulumi.Input[_builtins.str] digest: SHA1 digest of the current configuration. Prevent changes if current configuration file has a different digest. This can be used to prevent concurrent modifications.
         :param pulumi.Input[_builtins.bool] disable: Flag to disable the config.
         :param pulumi.Input[_builtins.str] plugin: ACME plugin ID name.
@@ -223,7 +223,7 @@ class _PluginState:
     def data_wo(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-        DNS plugin data, supplied as a [write-only argument](https://developer.hashicorp.com/terraform/language/resources/ephemeral/write-only) so credentials are never stored in Terraform state. Requires Terraform 1.11+. Mutually exclusive with `data`. Pair with `data_wo_version` to push rotated values.
+        DNS plugin data, supplied as a [write-only argument](https://developer.hashicorp.com/terraform/language/resources/ephemeral/write-only) so credentials are never stored in Terraform state. Requires Terraform 1.11+. Mutually exclusive with `data`. A rotation or removal is only detected when `data_wo_version` is set.
         """
         return pulumi.get(self, "data_wo")
 
@@ -235,7 +235,7 @@ class _PluginState:
     @pulumi.getter(name="dataWoVersion")
     def data_wo_version(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Version counter for `data_wo`. Because write-only values are not stored in state, Terraform cannot detect when `data_wo` changes; increment this value to signal a rotation and force the new `data_wo` to be sent.
+        Version counter for `data_wo`. Because write-only values are not stored in state, Terraform cannot detect when `data_wo` changes. Increment this value to signal a rotation and force the new `data_wo` to be sent. Removing both arguments signals that the DNS plugin data should be deleted.
         """
         return pulumi.get(self, "data_wo_version")
 
@@ -340,8 +340,8 @@ class Plugin(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] api: API plugin name.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] data: DNS plugin data.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] data_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-               DNS plugin data, supplied as a [write-only argument](https://developer.hashicorp.com/terraform/language/resources/ephemeral/write-only) so credentials are never stored in Terraform state. Requires Terraform 1.11+. Mutually exclusive with `data`. Pair with `data_wo_version` to push rotated values.
-        :param pulumi.Input[_builtins.int] data_wo_version: Version counter for `data_wo`. Because write-only values are not stored in state, Terraform cannot detect when `data_wo` changes; increment this value to signal a rotation and force the new `data_wo` to be sent.
+               DNS plugin data, supplied as a [write-only argument](https://developer.hashicorp.com/terraform/language/resources/ephemeral/write-only) so credentials are never stored in Terraform state. Requires Terraform 1.11+. Mutually exclusive with `data`. A rotation or removal is only detected when `data_wo_version` is set.
+        :param pulumi.Input[_builtins.int] data_wo_version: Version counter for `data_wo`. Because write-only values are not stored in state, Terraform cannot detect when `data_wo` changes. Increment this value to signal a rotation and force the new `data_wo` to be sent. Removing both arguments signals that the DNS plugin data should be deleted.
         :param pulumi.Input[_builtins.str] digest: SHA1 digest of the current configuration. Prevent changes if current configuration file has a different digest. This can be used to prevent concurrent modifications.
         :param pulumi.Input[_builtins.bool] disable: Flag to disable the config.
         :param pulumi.Input[_builtins.str] plugin: ACME plugin ID name.
@@ -455,8 +455,8 @@ class Plugin(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] api: API plugin name.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] data: DNS plugin data.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] data_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-               DNS plugin data, supplied as a [write-only argument](https://developer.hashicorp.com/terraform/language/resources/ephemeral/write-only) so credentials are never stored in Terraform state. Requires Terraform 1.11+. Mutually exclusive with `data`. Pair with `data_wo_version` to push rotated values.
-        :param pulumi.Input[_builtins.int] data_wo_version: Version counter for `data_wo`. Because write-only values are not stored in state, Terraform cannot detect when `data_wo` changes; increment this value to signal a rotation and force the new `data_wo` to be sent.
+               DNS plugin data, supplied as a [write-only argument](https://developer.hashicorp.com/terraform/language/resources/ephemeral/write-only) so credentials are never stored in Terraform state. Requires Terraform 1.11+. Mutually exclusive with `data`. A rotation or removal is only detected when `data_wo_version` is set.
+        :param pulumi.Input[_builtins.int] data_wo_version: Version counter for `data_wo`. Because write-only values are not stored in state, Terraform cannot detect when `data_wo` changes. Increment this value to signal a rotation and force the new `data_wo` to be sent. Removing both arguments signals that the DNS plugin data should be deleted.
         :param pulumi.Input[_builtins.str] digest: SHA1 digest of the current configuration. Prevent changes if current configuration file has a different digest. This can be used to prevent concurrent modifications.
         :param pulumi.Input[_builtins.bool] disable: Flag to disable the config.
         :param pulumi.Input[_builtins.str] plugin: ACME plugin ID name.
@@ -519,7 +519,7 @@ class Plugin(pulumi.CustomResource):
     def data_wo(self) -> pulumi.Output[Optional[Mapping[str, _builtins.str]]]:
         """
         **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-        DNS plugin data, supplied as a [write-only argument](https://developer.hashicorp.com/terraform/language/resources/ephemeral/write-only) so credentials are never stored in Terraform state. Requires Terraform 1.11+. Mutually exclusive with `data`. Pair with `data_wo_version` to push rotated values.
+        DNS plugin data, supplied as a [write-only argument](https://developer.hashicorp.com/terraform/language/resources/ephemeral/write-only) so credentials are never stored in Terraform state. Requires Terraform 1.11+. Mutually exclusive with `data`. A rotation or removal is only detected when `data_wo_version` is set.
         """
         return pulumi.get(self, "data_wo")
 
@@ -527,7 +527,7 @@ class Plugin(pulumi.CustomResource):
     @pulumi.getter(name="dataWoVersion")
     def data_wo_version(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        Version counter for `data_wo`. Because write-only values are not stored in state, Terraform cannot detect when `data_wo` changes; increment this value to signal a rotation and force the new `data_wo` to be sent.
+        Version counter for `data_wo`. Because write-only values are not stored in state, Terraform cannot detect when `data_wo` changes. Increment this value to signal a rotation and force the new `data_wo` to be sent. Removing both arguments signals that the DNS plugin data should be deleted.
         """
         return pulumi.get(self, "data_wo_version")
 

@@ -50,6 +50,31 @@ import (
 //					PackageReplication:       "always",
 //					PackageReplicationTarget: "default-matcher",
 //				},
+//				RegisteredTags: pulumi.StringArray{
+//					pulumi.String("prod"),
+//					pulumi.String("backup-exempt"),
+//				},
+//				TagStyle: &cluster.OptionsLegacyTagStyleArgs{
+//					Shape:         pulumi.String("full"),
+//					Ordering:      pulumi.String("config"),
+//					CaseSensitive: pulumi.Bool(false),
+//					ColorMap: cluster.OptionsLegacyTagStyleColorMapMap{
+//						"prod": &cluster.OptionsLegacyTagStyleColorMapArgs{
+//							Background: pulumi.String("c62828"),
+//							Text:       pulumi.String("ffffff"),
+//						},
+//						"dev": &cluster.OptionsLegacyTagStyleColorMapArgs{
+//							Background: pulumi.String("2e7d32"),
+//						},
+//					},
+//				},
+//				UserTagAccess: &cluster.OptionsLegacyUserTagAccessArgs{
+//					UserAllow: pulumi.String("list"),
+//					UserAllowLists: pulumi.StringArray{
+//						pulumi.String("dev"),
+//						pulumi.String("test"),
+//					},
+//				},
 //			})
 //			if err != nil {
 //				return err
@@ -121,6 +146,12 @@ type OptionsLegacy struct {
 	NextId OptionsLegacyNextIdPtrOutput `pulumi:"nextId"`
 	// Cluster-wide notification settings.
 	Notify OptionsLegacyNotifyPtrOutput `pulumi:"notify"`
+	// Tags that only users with the `Sys.Modify` privilege on `/` can set or remove. This also applies to tags listed in `user_tag_access.user_allow_list`.
+	RegisteredTags pulumi.StringArrayOutput `pulumi:"registeredTags"`
+	// How guest tags are displayed and sorted.
+	TagStyle OptionsLegacyTagStylePtrOutput `pulumi:"tagStyle"`
+	// Which tags users without the `Sys.Modify` privilege on `/` can set or remove on the guests they manage.
+	UserTagAccess OptionsLegacyUserTagAccessPtrOutput `pulumi:"userTagAccess"`
 }
 
 // NewOptionsLegacy registers a new resource with the given unique name, arguments, and options.
@@ -203,6 +234,12 @@ type optionsLegacyState struct {
 	NextId *OptionsLegacyNextId `pulumi:"nextId"`
 	// Cluster-wide notification settings.
 	Notify *OptionsLegacyNotify `pulumi:"notify"`
+	// Tags that only users with the `Sys.Modify` privilege on `/` can set or remove. This also applies to tags listed in `user_tag_access.user_allow_list`.
+	RegisteredTags []string `pulumi:"registeredTags"`
+	// How guest tags are displayed and sorted.
+	TagStyle *OptionsLegacyTagStyle `pulumi:"tagStyle"`
+	// Which tags users without the `Sys.Modify` privilege on `/` can set or remove on the guests they manage.
+	UserTagAccess *OptionsLegacyUserTagAccess `pulumi:"userTagAccess"`
 }
 
 type OptionsLegacyState struct {
@@ -256,6 +293,12 @@ type OptionsLegacyState struct {
 	NextId OptionsLegacyNextIdPtrInput
 	// Cluster-wide notification settings.
 	Notify OptionsLegacyNotifyPtrInput
+	// Tags that only users with the `Sys.Modify` privilege on `/` can set or remove. This also applies to tags listed in `user_tag_access.user_allow_list`.
+	RegisteredTags pulumi.StringArrayInput
+	// How guest tags are displayed and sorted.
+	TagStyle OptionsLegacyTagStylePtrInput
+	// Which tags users without the `Sys.Modify` privilege on `/` can set or remove on the guests they manage.
+	UserTagAccess OptionsLegacyUserTagAccessPtrInput
 }
 
 func (OptionsLegacyState) ElementType() reflect.Type {
@@ -319,6 +362,12 @@ type optionsLegacyArgs struct {
 	NextId *OptionsLegacyNextId `pulumi:"nextId"`
 	// Cluster-wide notification settings.
 	Notify *OptionsLegacyNotify `pulumi:"notify"`
+	// Tags that only users with the `Sys.Modify` privilege on `/` can set or remove. This also applies to tags listed in `user_tag_access.user_allow_list`.
+	RegisteredTags []string `pulumi:"registeredTags"`
+	// How guest tags are displayed and sorted.
+	TagStyle *OptionsLegacyTagStyle `pulumi:"tagStyle"`
+	// Which tags users without the `Sys.Modify` privilege on `/` can set or remove on the guests they manage.
+	UserTagAccess *OptionsLegacyUserTagAccess `pulumi:"userTagAccess"`
 }
 
 // The set of arguments for constructing a OptionsLegacy resource.
@@ -373,6 +422,12 @@ type OptionsLegacyArgs struct {
 	NextId OptionsLegacyNextIdPtrInput
 	// Cluster-wide notification settings.
 	Notify OptionsLegacyNotifyPtrInput
+	// Tags that only users with the `Sys.Modify` privilege on `/` can set or remove. This also applies to tags listed in `user_tag_access.user_allow_list`.
+	RegisteredTags pulumi.StringArrayInput
+	// How guest tags are displayed and sorted.
+	TagStyle OptionsLegacyTagStylePtrInput
+	// Which tags users without the `Sys.Modify` privilege on `/` can set or remove on the guests they manage.
+	UserTagAccess OptionsLegacyUserTagAccessPtrInput
 }
 
 func (OptionsLegacyArgs) ElementType() reflect.Type {
@@ -585,6 +640,21 @@ func (o OptionsLegacyOutput) NextId() OptionsLegacyNextIdPtrOutput {
 // Cluster-wide notification settings.
 func (o OptionsLegacyOutput) Notify() OptionsLegacyNotifyPtrOutput {
 	return o.ApplyT(func(v *OptionsLegacy) OptionsLegacyNotifyPtrOutput { return v.Notify }).(OptionsLegacyNotifyPtrOutput)
+}
+
+// Tags that only users with the `Sys.Modify` privilege on `/` can set or remove. This also applies to tags listed in `user_tag_access.user_allow_list`.
+func (o OptionsLegacyOutput) RegisteredTags() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *OptionsLegacy) pulumi.StringArrayOutput { return v.RegisteredTags }).(pulumi.StringArrayOutput)
+}
+
+// How guest tags are displayed and sorted.
+func (o OptionsLegacyOutput) TagStyle() OptionsLegacyTagStylePtrOutput {
+	return o.ApplyT(func(v *OptionsLegacy) OptionsLegacyTagStylePtrOutput { return v.TagStyle }).(OptionsLegacyTagStylePtrOutput)
+}
+
+// Which tags users without the `Sys.Modify` privilege on `/` can set or remove on the guests they manage.
+func (o OptionsLegacyOutput) UserTagAccess() OptionsLegacyUserTagAccessPtrOutput {
+	return o.ApplyT(func(v *OptionsLegacy) OptionsLegacyUserTagAccessPtrOutput { return v.UserTagAccess }).(OptionsLegacyUserTagAccessPtrOutput)
 }
 
 type OptionsLegacyArrayOutput struct{ *pulumi.OutputState }

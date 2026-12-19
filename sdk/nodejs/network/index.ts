@@ -13,9 +13,11 @@ utilities.lazyLoad(exports, ["Applier"], () => require("./applier"));
 
 // Export sub-modules:
 import * as linux from "./linux";
+import * as ovs from "./ovs";
 
 export {
     linux,
+    ovs,
 };
 
 const _module = {

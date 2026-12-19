@@ -1371,6 +1371,7 @@
                 }
             },
             "proxmox_cloudinit_bootstrap": {},
+            "proxmox_cluster_firewall_security_group": {},
             "proxmox_cluster_options": {},
             "proxmox_custom_cpu_model": {
                 "fields": {
@@ -1395,6 +1396,9 @@
             "proxmox_network_linux_bond": {},
             "proxmox_network_linux_bridge": {},
             "proxmox_network_linux_vlan": {},
+            "proxmox_network_ovs_bond": {},
+            "proxmox_network_ovs_bridge": {},
+            "proxmox_network_ovs_intport": {},
             "proxmox_node_config": {},
             "proxmox_node_disk_zfs": {},
             "proxmox_node_firewall": {},
@@ -1789,6 +1793,7 @@
             "proxmoxve:cloned/vm:Vm": 1,
             "proxmoxve:cloned/vmLegacy:VmLegacy": 1,
             "proxmoxve:cloudinit/bootstrap:Bootstrap": 1,
+            "proxmoxve:cluster/firewall/security/group:Group": 1,
             "proxmoxve:cluster/firewall/security/groupLegacy:GroupLegacy": 0,
             "proxmoxve:cluster/firewallLegacy:FirewallLegacy": 0,
             "proxmoxve:cluster/options:Options": 1,
@@ -1837,6 +1842,9 @@
             "proxmoxve:network/linux/bridgeLegacy:BridgeLegacy": 1,
             "proxmoxve:network/linux/vlan:Vlan": 1,
             "proxmoxve:network/linux/vlanLegacy:VlanLegacy": 1,
+            "proxmoxve:network/ovs/bond:Bond": 1,
+            "proxmoxve:network/ovs/bridge:Bridge": 1,
+            "proxmoxve:network/ovs/intport:Intport": 1,
             "proxmoxve:node/config:Config": 1,
             "proxmoxve:node/disk/zfs:Zfs": 1,
             "proxmoxve:node/firewall:Firewall": 1,
@@ -1911,6 +1919,7 @@
             "proxmoxve:apt/standard/getRepositoryLegacy:getRepositoryLegacy": 1,
             "proxmoxve:backup/getJobs:getJobs": 1,
             "proxmoxve:ceph/getStatus:getStatus": 1,
+            "proxmoxve:cluster/firewall/security/getGroups:getGroups": 1,
             "proxmoxve:hardware/getMappings:getMappings": 1,
             "proxmoxve:hardware/getMappingsLegacy:getMappingsLegacy": 1,
             "proxmoxve:hardware/getPci:getPci": 1,

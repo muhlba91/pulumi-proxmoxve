@@ -13,13 +13,20 @@ if sys.version_info >= (3, 11):
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from .. import _utilities
+from . import outputs
 
 __all__ = [
     'FirewallLegacyLogRatelimit',
     'OptionsLegacyNextId',
     'OptionsLegacyNotify',
+    'OptionsLegacyTagStyle',
+    'OptionsLegacyTagStyleColorMap',
+    'OptionsLegacyUserTagAccess',
     'OptionsNextId',
     'OptionsNotify',
+    'OptionsTagStyle',
+    'OptionsTagStyleColorMap',
+    'OptionsUserTagAccess',
 ]
 
 @pulumi.output_type
@@ -229,6 +236,160 @@ class OptionsLegacyNotify(dict):
 
 
 @pulumi.output_type
+class OptionsLegacyTagStyle(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "caseSensitive":
+            suggest = "case_sensitive"
+        elif key == "colorMap":
+            suggest = "color_map"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in OptionsLegacyTagStyle. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        OptionsLegacyTagStyle.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        OptionsLegacyTagStyle.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 case_sensitive: Optional[_builtins.bool] = None,
+                 color_map: Optional[Mapping[str, 'outputs.OptionsLegacyTagStyleColorMap']] = None,
+                 ordering: Optional[_builtins.str] = None,
+                 shape: Optional[_builtins.str] = None):
+        """
+        :param _builtins.bool case_sensitive: Whether filtering for unique tags on update is case-sensitive (default is `false`).
+        :param Mapping[str, 'OptionsLegacyTagStyleColorMapArgs'] color_map: Colour overrides for tags, keyed by tag name.
+        :param _builtins.str ordering: How tags are sorted in the web UI and on update. Must be `config` | `alphabetical` (default is `alphabetical`).
+        :param _builtins.str shape: How tags are drawn in the web UI resource tree. Must be `full` (the whole tag) | `circle` (a circle in the background colour) | `dense` (a small rectangle, useful when guests have many tags) | `none` (tags are not shown) (default is `circle`).
+        """
+        if case_sensitive is not None:
+            pulumi.set(__self__, "case_sensitive", case_sensitive)
+        if color_map is not None:
+            pulumi.set(__self__, "color_map", color_map)
+        if ordering is not None:
+            pulumi.set(__self__, "ordering", ordering)
+        if shape is not None:
+            pulumi.set(__self__, "shape", shape)
+
+    @_builtins.property
+    @pulumi.getter(name="caseSensitive")
+    def case_sensitive(self) -> Optional[_builtins.bool]:
+        """
+        Whether filtering for unique tags on update is case-sensitive (default is `false`).
+        """
+        return pulumi.get(self, "case_sensitive")
+
+    @_builtins.property
+    @pulumi.getter(name="colorMap")
+    def color_map(self) -> Optional[Mapping[str, 'outputs.OptionsLegacyTagStyleColorMap']]:
+        """
+        Colour overrides for tags, keyed by tag name.
+        """
+        return pulumi.get(self, "color_map")
+
+    @_builtins.property
+    @pulumi.getter
+    def ordering(self) -> Optional[_builtins.str]:
+        """
+        How tags are sorted in the web UI and on update. Must be `config` | `alphabetical` (default is `alphabetical`).
+        """
+        return pulumi.get(self, "ordering")
+
+    @_builtins.property
+    @pulumi.getter
+    def shape(self) -> Optional[_builtins.str]:
+        """
+        How tags are drawn in the web UI resource tree. Must be `full` (the whole tag) | `circle` (a circle in the background colour) | `dense` (a small rectangle, useful when guests have many tags) | `none` (tags are not shown) (default is `circle`).
+        """
+        return pulumi.get(self, "shape")
+
+
+@pulumi.output_type
+class OptionsLegacyTagStyleColorMap(dict):
+    def __init__(__self__, *,
+                 background: _builtins.str,
+                 text: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str background: Background colour, as 6 hexadecimal digits without a leading `#` (e.g. `c62828`).
+        :param _builtins.str text: Text colour, as 6 hexadecimal digits without a leading `#`. If unset, the web UI picks a colour that contrasts with the background.
+        """
+        pulumi.set(__self__, "background", background)
+        if text is not None:
+            pulumi.set(__self__, "text", text)
+
+    @_builtins.property
+    @pulumi.getter
+    def background(self) -> _builtins.str:
+        """
+        Background colour, as 6 hexadecimal digits without a leading `#` (e.g. `c62828`).
+        """
+        return pulumi.get(self, "background")
+
+    @_builtins.property
+    @pulumi.getter
+    def text(self) -> Optional[_builtins.str]:
+        """
+        Text colour, as 6 hexadecimal digits without a leading `#`. If unset, the web UI picks a colour that contrasts with the background.
+        """
+        return pulumi.get(self, "text")
+
+
+@pulumi.output_type
+class OptionsLegacyUserTagAccess(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "userAllow":
+            suggest = "user_allow"
+        elif key == "userAllowLists":
+            suggest = "user_allow_lists"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in OptionsLegacyUserTagAccess. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        OptionsLegacyUserTagAccess.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        OptionsLegacyUserTagAccess.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 user_allow: Optional[_builtins.str] = None,
+                 user_allow_lists: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param _builtins.str user_allow: Which tags users can use. Must be `none` (no tags) | `list` (tags in `user_allow_list`) | `existing` (tags in `user_allow_list` and tags already on guests) | `free` (any tag) (default is `free`).
+        :param Sequence[_builtins.str] user_allow_lists: Tags users can set or remove when `user_allow` is `list` or `existing`. Tags also in `registered_tags` still require `Sys.Modify` on `/`.
+        """
+        if user_allow is not None:
+            pulumi.set(__self__, "user_allow", user_allow)
+        if user_allow_lists is not None:
+            pulumi.set(__self__, "user_allow_lists", user_allow_lists)
+
+    @_builtins.property
+    @pulumi.getter(name="userAllow")
+    def user_allow(self) -> Optional[_builtins.str]:
+        """
+        Which tags users can use. Must be `none` (no tags) | `list` (tags in `user_allow_list`) | `existing` (tags in `user_allow_list` and tags already on guests) | `free` (any tag) (default is `free`).
+        """
+        return pulumi.get(self, "user_allow")
+
+    @_builtins.property
+    @pulumi.getter(name="userAllowLists")
+    def user_allow_lists(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Tags users can set or remove when `user_allow` is `list` or `existing`. Tags also in `registered_tags` still require `Sys.Modify` on `/`.
+        """
+        return pulumi.get(self, "user_allow_lists")
+
+
+@pulumi.output_type
 class OptionsNextId(dict):
     def __init__(__self__, *,
                  enforce: Optional[_builtins.bool] = None,
@@ -385,5 +546,159 @@ class OptionsNotify(dict):
         Cluster-wide notification settings for the replication target.
         """
         return pulumi.get(self, "replication_target")
+
+
+@pulumi.output_type
+class OptionsTagStyle(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "caseSensitive":
+            suggest = "case_sensitive"
+        elif key == "colorMap":
+            suggest = "color_map"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in OptionsTagStyle. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        OptionsTagStyle.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        OptionsTagStyle.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 case_sensitive: Optional[_builtins.bool] = None,
+                 color_map: Optional[Mapping[str, 'outputs.OptionsTagStyleColorMap']] = None,
+                 ordering: Optional[_builtins.str] = None,
+                 shape: Optional[_builtins.str] = None):
+        """
+        :param _builtins.bool case_sensitive: Whether filtering for unique tags on update is case-sensitive (default is `false`).
+        :param Mapping[str, 'OptionsTagStyleColorMapArgs'] color_map: Colour overrides for tags, keyed by tag name.
+        :param _builtins.str ordering: How tags are sorted in the web UI and on update. Must be `config` | `alphabetical` (default is `alphabetical`).
+        :param _builtins.str shape: How tags are drawn in the web UI resource tree. Must be `full` (the whole tag) | `circle` (a circle in the background colour) | `dense` (a small rectangle, useful when guests have many tags) | `none` (tags are not shown) (default is `circle`).
+        """
+        if case_sensitive is not None:
+            pulumi.set(__self__, "case_sensitive", case_sensitive)
+        if color_map is not None:
+            pulumi.set(__self__, "color_map", color_map)
+        if ordering is not None:
+            pulumi.set(__self__, "ordering", ordering)
+        if shape is not None:
+            pulumi.set(__self__, "shape", shape)
+
+    @_builtins.property
+    @pulumi.getter(name="caseSensitive")
+    def case_sensitive(self) -> Optional[_builtins.bool]:
+        """
+        Whether filtering for unique tags on update is case-sensitive (default is `false`).
+        """
+        return pulumi.get(self, "case_sensitive")
+
+    @_builtins.property
+    @pulumi.getter(name="colorMap")
+    def color_map(self) -> Optional[Mapping[str, 'outputs.OptionsTagStyleColorMap']]:
+        """
+        Colour overrides for tags, keyed by tag name.
+        """
+        return pulumi.get(self, "color_map")
+
+    @_builtins.property
+    @pulumi.getter
+    def ordering(self) -> Optional[_builtins.str]:
+        """
+        How tags are sorted in the web UI and on update. Must be `config` | `alphabetical` (default is `alphabetical`).
+        """
+        return pulumi.get(self, "ordering")
+
+    @_builtins.property
+    @pulumi.getter
+    def shape(self) -> Optional[_builtins.str]:
+        """
+        How tags are drawn in the web UI resource tree. Must be `full` (the whole tag) | `circle` (a circle in the background colour) | `dense` (a small rectangle, useful when guests have many tags) | `none` (tags are not shown) (default is `circle`).
+        """
+        return pulumi.get(self, "shape")
+
+
+@pulumi.output_type
+class OptionsTagStyleColorMap(dict):
+    def __init__(__self__, *,
+                 background: _builtins.str,
+                 text: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str background: Background colour, as 6 hexadecimal digits without a leading `#` (e.g. `c62828`).
+        :param _builtins.str text: Text colour, as 6 hexadecimal digits without a leading `#`. If unset, the web UI picks a colour that contrasts with the background.
+        """
+        pulumi.set(__self__, "background", background)
+        if text is not None:
+            pulumi.set(__self__, "text", text)
+
+    @_builtins.property
+    @pulumi.getter
+    def background(self) -> _builtins.str:
+        """
+        Background colour, as 6 hexadecimal digits without a leading `#` (e.g. `c62828`).
+        """
+        return pulumi.get(self, "background")
+
+    @_builtins.property
+    @pulumi.getter
+    def text(self) -> Optional[_builtins.str]:
+        """
+        Text colour, as 6 hexadecimal digits without a leading `#`. If unset, the web UI picks a colour that contrasts with the background.
+        """
+        return pulumi.get(self, "text")
+
+
+@pulumi.output_type
+class OptionsUserTagAccess(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "userAllow":
+            suggest = "user_allow"
+        elif key == "userAllowLists":
+            suggest = "user_allow_lists"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in OptionsUserTagAccess. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        OptionsUserTagAccess.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        OptionsUserTagAccess.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 user_allow: Optional[_builtins.str] = None,
+                 user_allow_lists: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param _builtins.str user_allow: Which tags users can use. Must be `none` (no tags) | `list` (tags in `user_allow_list`) | `existing` (tags in `user_allow_list` and tags already on guests) | `free` (any tag) (default is `free`).
+        :param Sequence[_builtins.str] user_allow_lists: Tags users can set or remove when `user_allow` is `list` or `existing`. Tags also in `registered_tags` still require `Sys.Modify` on `/`.
+        """
+        if user_allow is not None:
+            pulumi.set(__self__, "user_allow", user_allow)
+        if user_allow_lists is not None:
+            pulumi.set(__self__, "user_allow_lists", user_allow_lists)
+
+    @_builtins.property
+    @pulumi.getter(name="userAllow")
+    def user_allow(self) -> Optional[_builtins.str]:
+        """
+        Which tags users can use. Must be `none` (no tags) | `list` (tags in `user_allow_list`) | `existing` (tags in `user_allow_list` and tags already on guests) | `free` (any tag) (default is `free`).
+        """
+        return pulumi.get(self, "user_allow")
+
+    @_builtins.property
+    @pulumi.getter(name="userAllowLists")
+    def user_allow_lists(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Tags users can set or remove when `user_allow` is `list` or `existing`. Tags also in `registered_tags` still require `Sys.Modify` on `/`.
+        """
+        return pulumi.get(self, "user_allow_lists")
 
 

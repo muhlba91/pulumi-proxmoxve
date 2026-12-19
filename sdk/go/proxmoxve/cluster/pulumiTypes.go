@@ -622,6 +622,462 @@ func (o OptionsLegacyNotifyPtrOutput) ReplicationTarget() pulumi.StringPtrOutput
 	}).(pulumi.StringPtrOutput)
 }
 
+type OptionsLegacyTagStyle struct {
+	// Whether filtering for unique tags on update is case-sensitive (default is `false`).
+	CaseSensitive *bool `pulumi:"caseSensitive"`
+	// Colour overrides for tags, keyed by tag name.
+	ColorMap map[string]OptionsLegacyTagStyleColorMap `pulumi:"colorMap"`
+	// How tags are sorted in the web UI and on update. Must be `config` | `alphabetical` (default is `alphabetical`).
+	Ordering *string `pulumi:"ordering"`
+	// How tags are drawn in the web UI resource tree. Must be `full` (the whole tag) | `circle` (a circle in the background colour) | `dense` (a small rectangle, useful when guests have many tags) | `none` (tags are not shown) (default is `circle`).
+	Shape *string `pulumi:"shape"`
+}
+
+// OptionsLegacyTagStyleInput is an input type that accepts OptionsLegacyTagStyleArgs and OptionsLegacyTagStyleOutput values.
+// You can construct a concrete instance of `OptionsLegacyTagStyleInput` via:
+//
+//	OptionsLegacyTagStyleArgs{...}
+type OptionsLegacyTagStyleInput interface {
+	pulumi.Input
+
+	ToOptionsLegacyTagStyleOutput() OptionsLegacyTagStyleOutput
+	ToOptionsLegacyTagStyleOutputWithContext(context.Context) OptionsLegacyTagStyleOutput
+}
+
+type OptionsLegacyTagStyleArgs struct {
+	// Whether filtering for unique tags on update is case-sensitive (default is `false`).
+	CaseSensitive pulumi.BoolPtrInput `pulumi:"caseSensitive"`
+	// Colour overrides for tags, keyed by tag name.
+	ColorMap OptionsLegacyTagStyleColorMapMapInput `pulumi:"colorMap"`
+	// How tags are sorted in the web UI and on update. Must be `config` | `alphabetical` (default is `alphabetical`).
+	Ordering pulumi.StringPtrInput `pulumi:"ordering"`
+	// How tags are drawn in the web UI resource tree. Must be `full` (the whole tag) | `circle` (a circle in the background colour) | `dense` (a small rectangle, useful when guests have many tags) | `none` (tags are not shown) (default is `circle`).
+	Shape pulumi.StringPtrInput `pulumi:"shape"`
+}
+
+func (OptionsLegacyTagStyleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*OptionsLegacyTagStyle)(nil)).Elem()
+}
+
+func (i OptionsLegacyTagStyleArgs) ToOptionsLegacyTagStyleOutput() OptionsLegacyTagStyleOutput {
+	return i.ToOptionsLegacyTagStyleOutputWithContext(context.Background())
+}
+
+func (i OptionsLegacyTagStyleArgs) ToOptionsLegacyTagStyleOutputWithContext(ctx context.Context) OptionsLegacyTagStyleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OptionsLegacyTagStyleOutput)
+}
+
+func (i OptionsLegacyTagStyleArgs) ToOptionsLegacyTagStylePtrOutput() OptionsLegacyTagStylePtrOutput {
+	return i.ToOptionsLegacyTagStylePtrOutputWithContext(context.Background())
+}
+
+func (i OptionsLegacyTagStyleArgs) ToOptionsLegacyTagStylePtrOutputWithContext(ctx context.Context) OptionsLegacyTagStylePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OptionsLegacyTagStyleOutput).ToOptionsLegacyTagStylePtrOutputWithContext(ctx)
+}
+
+// OptionsLegacyTagStylePtrInput is an input type that accepts OptionsLegacyTagStyleArgs, OptionsLegacyTagStylePtr and OptionsLegacyTagStylePtrOutput values.
+// You can construct a concrete instance of `OptionsLegacyTagStylePtrInput` via:
+//
+//	        OptionsLegacyTagStyleArgs{...}
+//
+//	or:
+//
+//	        nil
+type OptionsLegacyTagStylePtrInput interface {
+	pulumi.Input
+
+	ToOptionsLegacyTagStylePtrOutput() OptionsLegacyTagStylePtrOutput
+	ToOptionsLegacyTagStylePtrOutputWithContext(context.Context) OptionsLegacyTagStylePtrOutput
+}
+
+type optionsLegacyTagStylePtrType OptionsLegacyTagStyleArgs
+
+func OptionsLegacyTagStylePtr(v *OptionsLegacyTagStyleArgs) OptionsLegacyTagStylePtrInput {
+	return (*optionsLegacyTagStylePtrType)(v)
+}
+
+func (*optionsLegacyTagStylePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**OptionsLegacyTagStyle)(nil)).Elem()
+}
+
+func (i *optionsLegacyTagStylePtrType) ToOptionsLegacyTagStylePtrOutput() OptionsLegacyTagStylePtrOutput {
+	return i.ToOptionsLegacyTagStylePtrOutputWithContext(context.Background())
+}
+
+func (i *optionsLegacyTagStylePtrType) ToOptionsLegacyTagStylePtrOutputWithContext(ctx context.Context) OptionsLegacyTagStylePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OptionsLegacyTagStylePtrOutput)
+}
+
+type OptionsLegacyTagStyleOutput struct{ *pulumi.OutputState }
+
+func (OptionsLegacyTagStyleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OptionsLegacyTagStyle)(nil)).Elem()
+}
+
+func (o OptionsLegacyTagStyleOutput) ToOptionsLegacyTagStyleOutput() OptionsLegacyTagStyleOutput {
+	return o
+}
+
+func (o OptionsLegacyTagStyleOutput) ToOptionsLegacyTagStyleOutputWithContext(ctx context.Context) OptionsLegacyTagStyleOutput {
+	return o
+}
+
+func (o OptionsLegacyTagStyleOutput) ToOptionsLegacyTagStylePtrOutput() OptionsLegacyTagStylePtrOutput {
+	return o.ToOptionsLegacyTagStylePtrOutputWithContext(context.Background())
+}
+
+func (o OptionsLegacyTagStyleOutput) ToOptionsLegacyTagStylePtrOutputWithContext(ctx context.Context) OptionsLegacyTagStylePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v OptionsLegacyTagStyle) *OptionsLegacyTagStyle {
+		return &v
+	}).(OptionsLegacyTagStylePtrOutput)
+}
+
+// Whether filtering for unique tags on update is case-sensitive (default is `false`).
+func (o OptionsLegacyTagStyleOutput) CaseSensitive() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v OptionsLegacyTagStyle) *bool { return v.CaseSensitive }).(pulumi.BoolPtrOutput)
+}
+
+// Colour overrides for tags, keyed by tag name.
+func (o OptionsLegacyTagStyleOutput) ColorMap() OptionsLegacyTagStyleColorMapMapOutput {
+	return o.ApplyT(func(v OptionsLegacyTagStyle) map[string]OptionsLegacyTagStyleColorMap { return v.ColorMap }).(OptionsLegacyTagStyleColorMapMapOutput)
+}
+
+// How tags are sorted in the web UI and on update. Must be `config` | `alphabetical` (default is `alphabetical`).
+func (o OptionsLegacyTagStyleOutput) Ordering() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OptionsLegacyTagStyle) *string { return v.Ordering }).(pulumi.StringPtrOutput)
+}
+
+// How tags are drawn in the web UI resource tree. Must be `full` (the whole tag) | `circle` (a circle in the background colour) | `dense` (a small rectangle, useful when guests have many tags) | `none` (tags are not shown) (default is `circle`).
+func (o OptionsLegacyTagStyleOutput) Shape() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OptionsLegacyTagStyle) *string { return v.Shape }).(pulumi.StringPtrOutput)
+}
+
+type OptionsLegacyTagStylePtrOutput struct{ *pulumi.OutputState }
+
+func (OptionsLegacyTagStylePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**OptionsLegacyTagStyle)(nil)).Elem()
+}
+
+func (o OptionsLegacyTagStylePtrOutput) ToOptionsLegacyTagStylePtrOutput() OptionsLegacyTagStylePtrOutput {
+	return o
+}
+
+func (o OptionsLegacyTagStylePtrOutput) ToOptionsLegacyTagStylePtrOutputWithContext(ctx context.Context) OptionsLegacyTagStylePtrOutput {
+	return o
+}
+
+func (o OptionsLegacyTagStylePtrOutput) Elem() OptionsLegacyTagStyleOutput {
+	return o.ApplyT(func(v *OptionsLegacyTagStyle) OptionsLegacyTagStyle {
+		if v != nil {
+			return *v
+		}
+		var ret OptionsLegacyTagStyle
+		return ret
+	}).(OptionsLegacyTagStyleOutput)
+}
+
+// Whether filtering for unique tags on update is case-sensitive (default is `false`).
+func (o OptionsLegacyTagStylePtrOutput) CaseSensitive() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *OptionsLegacyTagStyle) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.CaseSensitive
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Colour overrides for tags, keyed by tag name.
+func (o OptionsLegacyTagStylePtrOutput) ColorMap() OptionsLegacyTagStyleColorMapMapOutput {
+	return o.ApplyT(func(v *OptionsLegacyTagStyle) map[string]OptionsLegacyTagStyleColorMap {
+		if v == nil {
+			return nil
+		}
+		return v.ColorMap
+	}).(OptionsLegacyTagStyleColorMapMapOutput)
+}
+
+// How tags are sorted in the web UI and on update. Must be `config` | `alphabetical` (default is `alphabetical`).
+func (o OptionsLegacyTagStylePtrOutput) Ordering() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *OptionsLegacyTagStyle) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Ordering
+	}).(pulumi.StringPtrOutput)
+}
+
+// How tags are drawn in the web UI resource tree. Must be `full` (the whole tag) | `circle` (a circle in the background colour) | `dense` (a small rectangle, useful when guests have many tags) | `none` (tags are not shown) (default is `circle`).
+func (o OptionsLegacyTagStylePtrOutput) Shape() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *OptionsLegacyTagStyle) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Shape
+	}).(pulumi.StringPtrOutput)
+}
+
+type OptionsLegacyTagStyleColorMap struct {
+	// Background colour, as 6 hexadecimal digits without a leading `#` (e.g. `c62828`).
+	Background string `pulumi:"background"`
+	// Text colour, as 6 hexadecimal digits without a leading `#`. If unset, the web UI picks a colour that contrasts with the background.
+	Text *string `pulumi:"text"`
+}
+
+// OptionsLegacyTagStyleColorMapInput is an input type that accepts OptionsLegacyTagStyleColorMap and OptionsLegacyTagStyleColorMapOutput values.
+// You can construct a concrete instance of `OptionsLegacyTagStyleColorMapInput` via:
+//
+//	OptionsLegacyTagStyleColorMap{ "key": OptionsLegacyTagStyleColorArgs{...} }
+type OptionsLegacyTagStyleColorMapInput interface {
+	pulumi.Input
+
+	ToOptionsLegacyTagStyleColorMapOutput() OptionsLegacyTagStyleColorMapOutput
+	ToOptionsLegacyTagStyleColorMapOutputWithContext(context.Context) OptionsLegacyTagStyleColorMapOutput
+}
+
+type OptionsLegacyTagStyleColorMapArgs struct {
+	// Background colour, as 6 hexadecimal digits without a leading `#` (e.g. `c62828`).
+	Background pulumi.StringInput `pulumi:"background"`
+	// Text colour, as 6 hexadecimal digits without a leading `#`. If unset, the web UI picks a colour that contrasts with the background.
+	Text pulumi.StringPtrInput `pulumi:"text"`
+}
+
+func (OptionsLegacyTagStyleColorMapArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*OptionsLegacyTagStyleColorMap)(nil)).Elem()
+}
+
+func (i OptionsLegacyTagStyleColorMapArgs) ToOptionsLegacyTagStyleColorMapOutput() OptionsLegacyTagStyleColorMapOutput {
+	return i.ToOptionsLegacyTagStyleColorMapOutputWithContext(context.Background())
+}
+
+func (i OptionsLegacyTagStyleColorMapArgs) ToOptionsLegacyTagStyleColorMapOutputWithContext(ctx context.Context) OptionsLegacyTagStyleColorMapOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OptionsLegacyTagStyleColorMapOutput)
+}
+
+// OptionsLegacyTagStyleColorMapMapInput is an input type that accepts OptionsLegacyTagStyleColorMapMap and OptionsLegacyTagStyleColorMapMapOutput values.
+// You can construct a concrete instance of `OptionsLegacyTagStyleColorMapMapInput` via:
+//
+//	OptionsLegacyTagStyleColorMapMap{ "key": OptionsLegacyTagStyleColorMapArgs{...} }
+type OptionsLegacyTagStyleColorMapMapInput interface {
+	pulumi.Input
+
+	ToOptionsLegacyTagStyleColorMapMapOutput() OptionsLegacyTagStyleColorMapMapOutput
+	ToOptionsLegacyTagStyleColorMapMapOutputWithContext(context.Context) OptionsLegacyTagStyleColorMapMapOutput
+}
+
+type OptionsLegacyTagStyleColorMapMap map[string]OptionsLegacyTagStyleColorMapInput
+
+func (OptionsLegacyTagStyleColorMapMap) ElementType() reflect.Type {
+	return reflect.TypeOf((*map[string]OptionsLegacyTagStyleColorMap)(nil)).Elem()
+}
+
+func (i OptionsLegacyTagStyleColorMapMap) ToOptionsLegacyTagStyleColorMapMapOutput() OptionsLegacyTagStyleColorMapMapOutput {
+	return i.ToOptionsLegacyTagStyleColorMapMapOutputWithContext(context.Background())
+}
+
+func (i OptionsLegacyTagStyleColorMapMap) ToOptionsLegacyTagStyleColorMapMapOutputWithContext(ctx context.Context) OptionsLegacyTagStyleColorMapMapOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OptionsLegacyTagStyleColorMapMapOutput)
+}
+
+type OptionsLegacyTagStyleColorMapOutput struct{ *pulumi.OutputState }
+
+func (OptionsLegacyTagStyleColorMapOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OptionsLegacyTagStyleColorMap)(nil)).Elem()
+}
+
+func (o OptionsLegacyTagStyleColorMapOutput) ToOptionsLegacyTagStyleColorMapOutput() OptionsLegacyTagStyleColorMapOutput {
+	return o
+}
+
+func (o OptionsLegacyTagStyleColorMapOutput) ToOptionsLegacyTagStyleColorMapOutputWithContext(ctx context.Context) OptionsLegacyTagStyleColorMapOutput {
+	return o
+}
+
+// Background colour, as 6 hexadecimal digits without a leading `#` (e.g. `c62828`).
+func (o OptionsLegacyTagStyleColorMapOutput) Background() pulumi.StringOutput {
+	return o.ApplyT(func(v OptionsLegacyTagStyleColorMap) string { return v.Background }).(pulumi.StringOutput)
+}
+
+// Text colour, as 6 hexadecimal digits without a leading `#`. If unset, the web UI picks a colour that contrasts with the background.
+func (o OptionsLegacyTagStyleColorMapOutput) Text() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OptionsLegacyTagStyleColorMap) *string { return v.Text }).(pulumi.StringPtrOutput)
+}
+
+type OptionsLegacyTagStyleColorMapMapOutput struct{ *pulumi.OutputState }
+
+func (OptionsLegacyTagStyleColorMapMapOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*map[string]OptionsLegacyTagStyleColorMap)(nil)).Elem()
+}
+
+func (o OptionsLegacyTagStyleColorMapMapOutput) ToOptionsLegacyTagStyleColorMapMapOutput() OptionsLegacyTagStyleColorMapMapOutput {
+	return o
+}
+
+func (o OptionsLegacyTagStyleColorMapMapOutput) ToOptionsLegacyTagStyleColorMapMapOutputWithContext(ctx context.Context) OptionsLegacyTagStyleColorMapMapOutput {
+	return o
+}
+
+func (o OptionsLegacyTagStyleColorMapMapOutput) MapIndex(k pulumi.StringInput) OptionsLegacyTagStyleColorMapOutput {
+	return pulumi.All(o, k).ApplyT(func(vs []interface{}) OptionsLegacyTagStyleColorMap {
+		return vs[0].(map[string]OptionsLegacyTagStyleColorMap)[vs[1].(string)]
+	}).(OptionsLegacyTagStyleColorMapOutput)
+}
+
+type OptionsLegacyUserTagAccess struct {
+	// Which tags users can use. Must be `none` (no tags) | `list` (tags in `userAllowList`) | `existing` (tags in `userAllowList` and tags already on guests) | `free` (any tag) (default is `free`).
+	UserAllow *string `pulumi:"userAllow"`
+	// Tags users can set or remove when `userAllow` is `list` or `existing`. Tags also in `registeredTags` still require `Sys.Modify` on `/`.
+	UserAllowLists []string `pulumi:"userAllowLists"`
+}
+
+// OptionsLegacyUserTagAccessInput is an input type that accepts OptionsLegacyUserTagAccessArgs and OptionsLegacyUserTagAccessOutput values.
+// You can construct a concrete instance of `OptionsLegacyUserTagAccessInput` via:
+//
+//	OptionsLegacyUserTagAccessArgs{...}
+type OptionsLegacyUserTagAccessInput interface {
+	pulumi.Input
+
+	ToOptionsLegacyUserTagAccessOutput() OptionsLegacyUserTagAccessOutput
+	ToOptionsLegacyUserTagAccessOutputWithContext(context.Context) OptionsLegacyUserTagAccessOutput
+}
+
+type OptionsLegacyUserTagAccessArgs struct {
+	// Which tags users can use. Must be `none` (no tags) | `list` (tags in `userAllowList`) | `existing` (tags in `userAllowList` and tags already on guests) | `free` (any tag) (default is `free`).
+	UserAllow pulumi.StringPtrInput `pulumi:"userAllow"`
+	// Tags users can set or remove when `userAllow` is `list` or `existing`. Tags also in `registeredTags` still require `Sys.Modify` on `/`.
+	UserAllowLists pulumi.StringArrayInput `pulumi:"userAllowLists"`
+}
+
+func (OptionsLegacyUserTagAccessArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*OptionsLegacyUserTagAccess)(nil)).Elem()
+}
+
+func (i OptionsLegacyUserTagAccessArgs) ToOptionsLegacyUserTagAccessOutput() OptionsLegacyUserTagAccessOutput {
+	return i.ToOptionsLegacyUserTagAccessOutputWithContext(context.Background())
+}
+
+func (i OptionsLegacyUserTagAccessArgs) ToOptionsLegacyUserTagAccessOutputWithContext(ctx context.Context) OptionsLegacyUserTagAccessOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OptionsLegacyUserTagAccessOutput)
+}
+
+func (i OptionsLegacyUserTagAccessArgs) ToOptionsLegacyUserTagAccessPtrOutput() OptionsLegacyUserTagAccessPtrOutput {
+	return i.ToOptionsLegacyUserTagAccessPtrOutputWithContext(context.Background())
+}
+
+func (i OptionsLegacyUserTagAccessArgs) ToOptionsLegacyUserTagAccessPtrOutputWithContext(ctx context.Context) OptionsLegacyUserTagAccessPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OptionsLegacyUserTagAccessOutput).ToOptionsLegacyUserTagAccessPtrOutputWithContext(ctx)
+}
+
+// OptionsLegacyUserTagAccessPtrInput is an input type that accepts OptionsLegacyUserTagAccessArgs, OptionsLegacyUserTagAccessPtr and OptionsLegacyUserTagAccessPtrOutput values.
+// You can construct a concrete instance of `OptionsLegacyUserTagAccessPtrInput` via:
+//
+//	        OptionsLegacyUserTagAccessArgs{...}
+//
+//	or:
+//
+//	        nil
+type OptionsLegacyUserTagAccessPtrInput interface {
+	pulumi.Input
+
+	ToOptionsLegacyUserTagAccessPtrOutput() OptionsLegacyUserTagAccessPtrOutput
+	ToOptionsLegacyUserTagAccessPtrOutputWithContext(context.Context) OptionsLegacyUserTagAccessPtrOutput
+}
+
+type optionsLegacyUserTagAccessPtrType OptionsLegacyUserTagAccessArgs
+
+func OptionsLegacyUserTagAccessPtr(v *OptionsLegacyUserTagAccessArgs) OptionsLegacyUserTagAccessPtrInput {
+	return (*optionsLegacyUserTagAccessPtrType)(v)
+}
+
+func (*optionsLegacyUserTagAccessPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**OptionsLegacyUserTagAccess)(nil)).Elem()
+}
+
+func (i *optionsLegacyUserTagAccessPtrType) ToOptionsLegacyUserTagAccessPtrOutput() OptionsLegacyUserTagAccessPtrOutput {
+	return i.ToOptionsLegacyUserTagAccessPtrOutputWithContext(context.Background())
+}
+
+func (i *optionsLegacyUserTagAccessPtrType) ToOptionsLegacyUserTagAccessPtrOutputWithContext(ctx context.Context) OptionsLegacyUserTagAccessPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OptionsLegacyUserTagAccessPtrOutput)
+}
+
+type OptionsLegacyUserTagAccessOutput struct{ *pulumi.OutputState }
+
+func (OptionsLegacyUserTagAccessOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OptionsLegacyUserTagAccess)(nil)).Elem()
+}
+
+func (o OptionsLegacyUserTagAccessOutput) ToOptionsLegacyUserTagAccessOutput() OptionsLegacyUserTagAccessOutput {
+	return o
+}
+
+func (o OptionsLegacyUserTagAccessOutput) ToOptionsLegacyUserTagAccessOutputWithContext(ctx context.Context) OptionsLegacyUserTagAccessOutput {
+	return o
+}
+
+func (o OptionsLegacyUserTagAccessOutput) ToOptionsLegacyUserTagAccessPtrOutput() OptionsLegacyUserTagAccessPtrOutput {
+	return o.ToOptionsLegacyUserTagAccessPtrOutputWithContext(context.Background())
+}
+
+func (o OptionsLegacyUserTagAccessOutput) ToOptionsLegacyUserTagAccessPtrOutputWithContext(ctx context.Context) OptionsLegacyUserTagAccessPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v OptionsLegacyUserTagAccess) *OptionsLegacyUserTagAccess {
+		return &v
+	}).(OptionsLegacyUserTagAccessPtrOutput)
+}
+
+// Which tags users can use. Must be `none` (no tags) | `list` (tags in `userAllowList`) | `existing` (tags in `userAllowList` and tags already on guests) | `free` (any tag) (default is `free`).
+func (o OptionsLegacyUserTagAccessOutput) UserAllow() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OptionsLegacyUserTagAccess) *string { return v.UserAllow }).(pulumi.StringPtrOutput)
+}
+
+// Tags users can set or remove when `userAllow` is `list` or `existing`. Tags also in `registeredTags` still require `Sys.Modify` on `/`.
+func (o OptionsLegacyUserTagAccessOutput) UserAllowLists() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v OptionsLegacyUserTagAccess) []string { return v.UserAllowLists }).(pulumi.StringArrayOutput)
+}
+
+type OptionsLegacyUserTagAccessPtrOutput struct{ *pulumi.OutputState }
+
+func (OptionsLegacyUserTagAccessPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**OptionsLegacyUserTagAccess)(nil)).Elem()
+}
+
+func (o OptionsLegacyUserTagAccessPtrOutput) ToOptionsLegacyUserTagAccessPtrOutput() OptionsLegacyUserTagAccessPtrOutput {
+	return o
+}
+
+func (o OptionsLegacyUserTagAccessPtrOutput) ToOptionsLegacyUserTagAccessPtrOutputWithContext(ctx context.Context) OptionsLegacyUserTagAccessPtrOutput {
+	return o
+}
+
+func (o OptionsLegacyUserTagAccessPtrOutput) Elem() OptionsLegacyUserTagAccessOutput {
+	return o.ApplyT(func(v *OptionsLegacyUserTagAccess) OptionsLegacyUserTagAccess {
+		if v != nil {
+			return *v
+		}
+		var ret OptionsLegacyUserTagAccess
+		return ret
+	}).(OptionsLegacyUserTagAccessOutput)
+}
+
+// Which tags users can use. Must be `none` (no tags) | `list` (tags in `userAllowList`) | `existing` (tags in `userAllowList` and tags already on guests) | `free` (any tag) (default is `free`).
+func (o OptionsLegacyUserTagAccessPtrOutput) UserAllow() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *OptionsLegacyUserTagAccess) *string {
+		if v == nil {
+			return nil
+		}
+		return v.UserAllow
+	}).(pulumi.StringPtrOutput)
+}
+
+// Tags users can set or remove when `userAllow` is `list` or `existing`. Tags also in `registeredTags` still require `Sys.Modify` on `/`.
+func (o OptionsLegacyUserTagAccessPtrOutput) UserAllowLists() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *OptionsLegacyUserTagAccess) []string {
+		if v == nil {
+			return nil
+		}
+		return v.UserAllowLists
+	}).(pulumi.StringArrayOutput)
+}
+
 type OptionsNextId struct {
 	// Reject IDs for new guests outside of the configured `lower` and `upper` boundaries and, with `unique`, IDs that were used before. Unset boundaries default to `100` and `1000000`; `lower` is inclusive and `upper` exclusive. With `unique`, a guest with a fixed ID cannot be created again after it is destroyed, including when Terraform replaces it. Requires Proxmox VE 9.3+.
 	Enforce *bool `pulumi:"enforce"`
@@ -1048,6 +1504,462 @@ func (o OptionsNotifyPtrOutput) ReplicationTarget() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
+type OptionsTagStyle struct {
+	// Whether filtering for unique tags on update is case-sensitive (default is `false`).
+	CaseSensitive *bool `pulumi:"caseSensitive"`
+	// Colour overrides for tags, keyed by tag name.
+	ColorMap map[string]OptionsTagStyleColorMap `pulumi:"colorMap"`
+	// How tags are sorted in the web UI and on update. Must be `config` | `alphabetical` (default is `alphabetical`).
+	Ordering *string `pulumi:"ordering"`
+	// How tags are drawn in the web UI resource tree. Must be `full` (the whole tag) | `circle` (a circle in the background colour) | `dense` (a small rectangle, useful when guests have many tags) | `none` (tags are not shown) (default is `circle`).
+	Shape *string `pulumi:"shape"`
+}
+
+// OptionsTagStyleInput is an input type that accepts OptionsTagStyleArgs and OptionsTagStyleOutput values.
+// You can construct a concrete instance of `OptionsTagStyleInput` via:
+//
+//	OptionsTagStyleArgs{...}
+type OptionsTagStyleInput interface {
+	pulumi.Input
+
+	ToOptionsTagStyleOutput() OptionsTagStyleOutput
+	ToOptionsTagStyleOutputWithContext(context.Context) OptionsTagStyleOutput
+}
+
+type OptionsTagStyleArgs struct {
+	// Whether filtering for unique tags on update is case-sensitive (default is `false`).
+	CaseSensitive pulumi.BoolPtrInput `pulumi:"caseSensitive"`
+	// Colour overrides for tags, keyed by tag name.
+	ColorMap OptionsTagStyleColorMapMapInput `pulumi:"colorMap"`
+	// How tags are sorted in the web UI and on update. Must be `config` | `alphabetical` (default is `alphabetical`).
+	Ordering pulumi.StringPtrInput `pulumi:"ordering"`
+	// How tags are drawn in the web UI resource tree. Must be `full` (the whole tag) | `circle` (a circle in the background colour) | `dense` (a small rectangle, useful when guests have many tags) | `none` (tags are not shown) (default is `circle`).
+	Shape pulumi.StringPtrInput `pulumi:"shape"`
+}
+
+func (OptionsTagStyleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*OptionsTagStyle)(nil)).Elem()
+}
+
+func (i OptionsTagStyleArgs) ToOptionsTagStyleOutput() OptionsTagStyleOutput {
+	return i.ToOptionsTagStyleOutputWithContext(context.Background())
+}
+
+func (i OptionsTagStyleArgs) ToOptionsTagStyleOutputWithContext(ctx context.Context) OptionsTagStyleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OptionsTagStyleOutput)
+}
+
+func (i OptionsTagStyleArgs) ToOptionsTagStylePtrOutput() OptionsTagStylePtrOutput {
+	return i.ToOptionsTagStylePtrOutputWithContext(context.Background())
+}
+
+func (i OptionsTagStyleArgs) ToOptionsTagStylePtrOutputWithContext(ctx context.Context) OptionsTagStylePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OptionsTagStyleOutput).ToOptionsTagStylePtrOutputWithContext(ctx)
+}
+
+// OptionsTagStylePtrInput is an input type that accepts OptionsTagStyleArgs, OptionsTagStylePtr and OptionsTagStylePtrOutput values.
+// You can construct a concrete instance of `OptionsTagStylePtrInput` via:
+//
+//	        OptionsTagStyleArgs{...}
+//
+//	or:
+//
+//	        nil
+type OptionsTagStylePtrInput interface {
+	pulumi.Input
+
+	ToOptionsTagStylePtrOutput() OptionsTagStylePtrOutput
+	ToOptionsTagStylePtrOutputWithContext(context.Context) OptionsTagStylePtrOutput
+}
+
+type optionsTagStylePtrType OptionsTagStyleArgs
+
+func OptionsTagStylePtr(v *OptionsTagStyleArgs) OptionsTagStylePtrInput {
+	return (*optionsTagStylePtrType)(v)
+}
+
+func (*optionsTagStylePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**OptionsTagStyle)(nil)).Elem()
+}
+
+func (i *optionsTagStylePtrType) ToOptionsTagStylePtrOutput() OptionsTagStylePtrOutput {
+	return i.ToOptionsTagStylePtrOutputWithContext(context.Background())
+}
+
+func (i *optionsTagStylePtrType) ToOptionsTagStylePtrOutputWithContext(ctx context.Context) OptionsTagStylePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OptionsTagStylePtrOutput)
+}
+
+type OptionsTagStyleOutput struct{ *pulumi.OutputState }
+
+func (OptionsTagStyleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OptionsTagStyle)(nil)).Elem()
+}
+
+func (o OptionsTagStyleOutput) ToOptionsTagStyleOutput() OptionsTagStyleOutput {
+	return o
+}
+
+func (o OptionsTagStyleOutput) ToOptionsTagStyleOutputWithContext(ctx context.Context) OptionsTagStyleOutput {
+	return o
+}
+
+func (o OptionsTagStyleOutput) ToOptionsTagStylePtrOutput() OptionsTagStylePtrOutput {
+	return o.ToOptionsTagStylePtrOutputWithContext(context.Background())
+}
+
+func (o OptionsTagStyleOutput) ToOptionsTagStylePtrOutputWithContext(ctx context.Context) OptionsTagStylePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v OptionsTagStyle) *OptionsTagStyle {
+		return &v
+	}).(OptionsTagStylePtrOutput)
+}
+
+// Whether filtering for unique tags on update is case-sensitive (default is `false`).
+func (o OptionsTagStyleOutput) CaseSensitive() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v OptionsTagStyle) *bool { return v.CaseSensitive }).(pulumi.BoolPtrOutput)
+}
+
+// Colour overrides for tags, keyed by tag name.
+func (o OptionsTagStyleOutput) ColorMap() OptionsTagStyleColorMapMapOutput {
+	return o.ApplyT(func(v OptionsTagStyle) map[string]OptionsTagStyleColorMap { return v.ColorMap }).(OptionsTagStyleColorMapMapOutput)
+}
+
+// How tags are sorted in the web UI and on update. Must be `config` | `alphabetical` (default is `alphabetical`).
+func (o OptionsTagStyleOutput) Ordering() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OptionsTagStyle) *string { return v.Ordering }).(pulumi.StringPtrOutput)
+}
+
+// How tags are drawn in the web UI resource tree. Must be `full` (the whole tag) | `circle` (a circle in the background colour) | `dense` (a small rectangle, useful when guests have many tags) | `none` (tags are not shown) (default is `circle`).
+func (o OptionsTagStyleOutput) Shape() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OptionsTagStyle) *string { return v.Shape }).(pulumi.StringPtrOutput)
+}
+
+type OptionsTagStylePtrOutput struct{ *pulumi.OutputState }
+
+func (OptionsTagStylePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**OptionsTagStyle)(nil)).Elem()
+}
+
+func (o OptionsTagStylePtrOutput) ToOptionsTagStylePtrOutput() OptionsTagStylePtrOutput {
+	return o
+}
+
+func (o OptionsTagStylePtrOutput) ToOptionsTagStylePtrOutputWithContext(ctx context.Context) OptionsTagStylePtrOutput {
+	return o
+}
+
+func (o OptionsTagStylePtrOutput) Elem() OptionsTagStyleOutput {
+	return o.ApplyT(func(v *OptionsTagStyle) OptionsTagStyle {
+		if v != nil {
+			return *v
+		}
+		var ret OptionsTagStyle
+		return ret
+	}).(OptionsTagStyleOutput)
+}
+
+// Whether filtering for unique tags on update is case-sensitive (default is `false`).
+func (o OptionsTagStylePtrOutput) CaseSensitive() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *OptionsTagStyle) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.CaseSensitive
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Colour overrides for tags, keyed by tag name.
+func (o OptionsTagStylePtrOutput) ColorMap() OptionsTagStyleColorMapMapOutput {
+	return o.ApplyT(func(v *OptionsTagStyle) map[string]OptionsTagStyleColorMap {
+		if v == nil {
+			return nil
+		}
+		return v.ColorMap
+	}).(OptionsTagStyleColorMapMapOutput)
+}
+
+// How tags are sorted in the web UI and on update. Must be `config` | `alphabetical` (default is `alphabetical`).
+func (o OptionsTagStylePtrOutput) Ordering() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *OptionsTagStyle) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Ordering
+	}).(pulumi.StringPtrOutput)
+}
+
+// How tags are drawn in the web UI resource tree. Must be `full` (the whole tag) | `circle` (a circle in the background colour) | `dense` (a small rectangle, useful when guests have many tags) | `none` (tags are not shown) (default is `circle`).
+func (o OptionsTagStylePtrOutput) Shape() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *OptionsTagStyle) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Shape
+	}).(pulumi.StringPtrOutput)
+}
+
+type OptionsTagStyleColorMap struct {
+	// Background colour, as 6 hexadecimal digits without a leading `#` (e.g. `c62828`).
+	Background string `pulumi:"background"`
+	// Text colour, as 6 hexadecimal digits without a leading `#`. If unset, the web UI picks a colour that contrasts with the background.
+	Text *string `pulumi:"text"`
+}
+
+// OptionsTagStyleColorMapInput is an input type that accepts OptionsTagStyleColorMap and OptionsTagStyleColorMapOutput values.
+// You can construct a concrete instance of `OptionsTagStyleColorMapInput` via:
+//
+//	OptionsTagStyleColorMap{ "key": OptionsTagStyleColorArgs{...} }
+type OptionsTagStyleColorMapInput interface {
+	pulumi.Input
+
+	ToOptionsTagStyleColorMapOutput() OptionsTagStyleColorMapOutput
+	ToOptionsTagStyleColorMapOutputWithContext(context.Context) OptionsTagStyleColorMapOutput
+}
+
+type OptionsTagStyleColorMapArgs struct {
+	// Background colour, as 6 hexadecimal digits without a leading `#` (e.g. `c62828`).
+	Background pulumi.StringInput `pulumi:"background"`
+	// Text colour, as 6 hexadecimal digits without a leading `#`. If unset, the web UI picks a colour that contrasts with the background.
+	Text pulumi.StringPtrInput `pulumi:"text"`
+}
+
+func (OptionsTagStyleColorMapArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*OptionsTagStyleColorMap)(nil)).Elem()
+}
+
+func (i OptionsTagStyleColorMapArgs) ToOptionsTagStyleColorMapOutput() OptionsTagStyleColorMapOutput {
+	return i.ToOptionsTagStyleColorMapOutputWithContext(context.Background())
+}
+
+func (i OptionsTagStyleColorMapArgs) ToOptionsTagStyleColorMapOutputWithContext(ctx context.Context) OptionsTagStyleColorMapOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OptionsTagStyleColorMapOutput)
+}
+
+// OptionsTagStyleColorMapMapInput is an input type that accepts OptionsTagStyleColorMapMap and OptionsTagStyleColorMapMapOutput values.
+// You can construct a concrete instance of `OptionsTagStyleColorMapMapInput` via:
+//
+//	OptionsTagStyleColorMapMap{ "key": OptionsTagStyleColorMapArgs{...} }
+type OptionsTagStyleColorMapMapInput interface {
+	pulumi.Input
+
+	ToOptionsTagStyleColorMapMapOutput() OptionsTagStyleColorMapMapOutput
+	ToOptionsTagStyleColorMapMapOutputWithContext(context.Context) OptionsTagStyleColorMapMapOutput
+}
+
+type OptionsTagStyleColorMapMap map[string]OptionsTagStyleColorMapInput
+
+func (OptionsTagStyleColorMapMap) ElementType() reflect.Type {
+	return reflect.TypeOf((*map[string]OptionsTagStyleColorMap)(nil)).Elem()
+}
+
+func (i OptionsTagStyleColorMapMap) ToOptionsTagStyleColorMapMapOutput() OptionsTagStyleColorMapMapOutput {
+	return i.ToOptionsTagStyleColorMapMapOutputWithContext(context.Background())
+}
+
+func (i OptionsTagStyleColorMapMap) ToOptionsTagStyleColorMapMapOutputWithContext(ctx context.Context) OptionsTagStyleColorMapMapOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OptionsTagStyleColorMapMapOutput)
+}
+
+type OptionsTagStyleColorMapOutput struct{ *pulumi.OutputState }
+
+func (OptionsTagStyleColorMapOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OptionsTagStyleColorMap)(nil)).Elem()
+}
+
+func (o OptionsTagStyleColorMapOutput) ToOptionsTagStyleColorMapOutput() OptionsTagStyleColorMapOutput {
+	return o
+}
+
+func (o OptionsTagStyleColorMapOutput) ToOptionsTagStyleColorMapOutputWithContext(ctx context.Context) OptionsTagStyleColorMapOutput {
+	return o
+}
+
+// Background colour, as 6 hexadecimal digits without a leading `#` (e.g. `c62828`).
+func (o OptionsTagStyleColorMapOutput) Background() pulumi.StringOutput {
+	return o.ApplyT(func(v OptionsTagStyleColorMap) string { return v.Background }).(pulumi.StringOutput)
+}
+
+// Text colour, as 6 hexadecimal digits without a leading `#`. If unset, the web UI picks a colour that contrasts with the background.
+func (o OptionsTagStyleColorMapOutput) Text() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OptionsTagStyleColorMap) *string { return v.Text }).(pulumi.StringPtrOutput)
+}
+
+type OptionsTagStyleColorMapMapOutput struct{ *pulumi.OutputState }
+
+func (OptionsTagStyleColorMapMapOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*map[string]OptionsTagStyleColorMap)(nil)).Elem()
+}
+
+func (o OptionsTagStyleColorMapMapOutput) ToOptionsTagStyleColorMapMapOutput() OptionsTagStyleColorMapMapOutput {
+	return o
+}
+
+func (o OptionsTagStyleColorMapMapOutput) ToOptionsTagStyleColorMapMapOutputWithContext(ctx context.Context) OptionsTagStyleColorMapMapOutput {
+	return o
+}
+
+func (o OptionsTagStyleColorMapMapOutput) MapIndex(k pulumi.StringInput) OptionsTagStyleColorMapOutput {
+	return pulumi.All(o, k).ApplyT(func(vs []interface{}) OptionsTagStyleColorMap {
+		return vs[0].(map[string]OptionsTagStyleColorMap)[vs[1].(string)]
+	}).(OptionsTagStyleColorMapOutput)
+}
+
+type OptionsUserTagAccess struct {
+	// Which tags users can use. Must be `none` (no tags) | `list` (tags in `userAllowList`) | `existing` (tags in `userAllowList` and tags already on guests) | `free` (any tag) (default is `free`).
+	UserAllow *string `pulumi:"userAllow"`
+	// Tags users can set or remove when `userAllow` is `list` or `existing`. Tags also in `registeredTags` still require `Sys.Modify` on `/`.
+	UserAllowLists []string `pulumi:"userAllowLists"`
+}
+
+// OptionsUserTagAccessInput is an input type that accepts OptionsUserTagAccessArgs and OptionsUserTagAccessOutput values.
+// You can construct a concrete instance of `OptionsUserTagAccessInput` via:
+//
+//	OptionsUserTagAccessArgs{...}
+type OptionsUserTagAccessInput interface {
+	pulumi.Input
+
+	ToOptionsUserTagAccessOutput() OptionsUserTagAccessOutput
+	ToOptionsUserTagAccessOutputWithContext(context.Context) OptionsUserTagAccessOutput
+}
+
+type OptionsUserTagAccessArgs struct {
+	// Which tags users can use. Must be `none` (no tags) | `list` (tags in `userAllowList`) | `existing` (tags in `userAllowList` and tags already on guests) | `free` (any tag) (default is `free`).
+	UserAllow pulumi.StringPtrInput `pulumi:"userAllow"`
+	// Tags users can set or remove when `userAllow` is `list` or `existing`. Tags also in `registeredTags` still require `Sys.Modify` on `/`.
+	UserAllowLists pulumi.StringArrayInput `pulumi:"userAllowLists"`
+}
+
+func (OptionsUserTagAccessArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*OptionsUserTagAccess)(nil)).Elem()
+}
+
+func (i OptionsUserTagAccessArgs) ToOptionsUserTagAccessOutput() OptionsUserTagAccessOutput {
+	return i.ToOptionsUserTagAccessOutputWithContext(context.Background())
+}
+
+func (i OptionsUserTagAccessArgs) ToOptionsUserTagAccessOutputWithContext(ctx context.Context) OptionsUserTagAccessOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OptionsUserTagAccessOutput)
+}
+
+func (i OptionsUserTagAccessArgs) ToOptionsUserTagAccessPtrOutput() OptionsUserTagAccessPtrOutput {
+	return i.ToOptionsUserTagAccessPtrOutputWithContext(context.Background())
+}
+
+func (i OptionsUserTagAccessArgs) ToOptionsUserTagAccessPtrOutputWithContext(ctx context.Context) OptionsUserTagAccessPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OptionsUserTagAccessOutput).ToOptionsUserTagAccessPtrOutputWithContext(ctx)
+}
+
+// OptionsUserTagAccessPtrInput is an input type that accepts OptionsUserTagAccessArgs, OptionsUserTagAccessPtr and OptionsUserTagAccessPtrOutput values.
+// You can construct a concrete instance of `OptionsUserTagAccessPtrInput` via:
+//
+//	        OptionsUserTagAccessArgs{...}
+//
+//	or:
+//
+//	        nil
+type OptionsUserTagAccessPtrInput interface {
+	pulumi.Input
+
+	ToOptionsUserTagAccessPtrOutput() OptionsUserTagAccessPtrOutput
+	ToOptionsUserTagAccessPtrOutputWithContext(context.Context) OptionsUserTagAccessPtrOutput
+}
+
+type optionsUserTagAccessPtrType OptionsUserTagAccessArgs
+
+func OptionsUserTagAccessPtr(v *OptionsUserTagAccessArgs) OptionsUserTagAccessPtrInput {
+	return (*optionsUserTagAccessPtrType)(v)
+}
+
+func (*optionsUserTagAccessPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**OptionsUserTagAccess)(nil)).Elem()
+}
+
+func (i *optionsUserTagAccessPtrType) ToOptionsUserTagAccessPtrOutput() OptionsUserTagAccessPtrOutput {
+	return i.ToOptionsUserTagAccessPtrOutputWithContext(context.Background())
+}
+
+func (i *optionsUserTagAccessPtrType) ToOptionsUserTagAccessPtrOutputWithContext(ctx context.Context) OptionsUserTagAccessPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OptionsUserTagAccessPtrOutput)
+}
+
+type OptionsUserTagAccessOutput struct{ *pulumi.OutputState }
+
+func (OptionsUserTagAccessOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OptionsUserTagAccess)(nil)).Elem()
+}
+
+func (o OptionsUserTagAccessOutput) ToOptionsUserTagAccessOutput() OptionsUserTagAccessOutput {
+	return o
+}
+
+func (o OptionsUserTagAccessOutput) ToOptionsUserTagAccessOutputWithContext(ctx context.Context) OptionsUserTagAccessOutput {
+	return o
+}
+
+func (o OptionsUserTagAccessOutput) ToOptionsUserTagAccessPtrOutput() OptionsUserTagAccessPtrOutput {
+	return o.ToOptionsUserTagAccessPtrOutputWithContext(context.Background())
+}
+
+func (o OptionsUserTagAccessOutput) ToOptionsUserTagAccessPtrOutputWithContext(ctx context.Context) OptionsUserTagAccessPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v OptionsUserTagAccess) *OptionsUserTagAccess {
+		return &v
+	}).(OptionsUserTagAccessPtrOutput)
+}
+
+// Which tags users can use. Must be `none` (no tags) | `list` (tags in `userAllowList`) | `existing` (tags in `userAllowList` and tags already on guests) | `free` (any tag) (default is `free`).
+func (o OptionsUserTagAccessOutput) UserAllow() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OptionsUserTagAccess) *string { return v.UserAllow }).(pulumi.StringPtrOutput)
+}
+
+// Tags users can set or remove when `userAllow` is `list` or `existing`. Tags also in `registeredTags` still require `Sys.Modify` on `/`.
+func (o OptionsUserTagAccessOutput) UserAllowLists() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v OptionsUserTagAccess) []string { return v.UserAllowLists }).(pulumi.StringArrayOutput)
+}
+
+type OptionsUserTagAccessPtrOutput struct{ *pulumi.OutputState }
+
+func (OptionsUserTagAccessPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**OptionsUserTagAccess)(nil)).Elem()
+}
+
+func (o OptionsUserTagAccessPtrOutput) ToOptionsUserTagAccessPtrOutput() OptionsUserTagAccessPtrOutput {
+	return o
+}
+
+func (o OptionsUserTagAccessPtrOutput) ToOptionsUserTagAccessPtrOutputWithContext(ctx context.Context) OptionsUserTagAccessPtrOutput {
+	return o
+}
+
+func (o OptionsUserTagAccessPtrOutput) Elem() OptionsUserTagAccessOutput {
+	return o.ApplyT(func(v *OptionsUserTagAccess) OptionsUserTagAccess {
+		if v != nil {
+			return *v
+		}
+		var ret OptionsUserTagAccess
+		return ret
+	}).(OptionsUserTagAccessOutput)
+}
+
+// Which tags users can use. Must be `none` (no tags) | `list` (tags in `userAllowList`) | `existing` (tags in `userAllowList` and tags already on guests) | `free` (any tag) (default is `free`).
+func (o OptionsUserTagAccessPtrOutput) UserAllow() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *OptionsUserTagAccess) *string {
+		if v == nil {
+			return nil
+		}
+		return v.UserAllow
+	}).(pulumi.StringPtrOutput)
+}
+
+// Tags users can set or remove when `userAllow` is `list` or `existing`. Tags also in `registeredTags` still require `Sys.Modify` on `/`.
+func (o OptionsUserTagAccessPtrOutput) UserAllowLists() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *OptionsUserTagAccess) []string {
+		if v == nil {
+			return nil
+		}
+		return v.UserAllowLists
+	}).(pulumi.StringArrayOutput)
+}
+
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*FirewallLegacyLogRatelimitInput)(nil)).Elem(), FirewallLegacyLogRatelimitArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*FirewallLegacyLogRatelimitPtrInput)(nil)).Elem(), FirewallLegacyLogRatelimitArgs{})
@@ -1055,18 +1967,42 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*OptionsLegacyNextIdPtrInput)(nil)).Elem(), OptionsLegacyNextIdArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OptionsLegacyNotifyInput)(nil)).Elem(), OptionsLegacyNotifyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OptionsLegacyNotifyPtrInput)(nil)).Elem(), OptionsLegacyNotifyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OptionsLegacyTagStyleInput)(nil)).Elem(), OptionsLegacyTagStyleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OptionsLegacyTagStylePtrInput)(nil)).Elem(), OptionsLegacyTagStyleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OptionsLegacyTagStyleColorMapInput)(nil)).Elem(), OptionsLegacyTagStyleColorMapArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OptionsLegacyTagStyleColorMapMapInput)(nil)).Elem(), OptionsLegacyTagStyleColorMapMap{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OptionsLegacyUserTagAccessInput)(nil)).Elem(), OptionsLegacyUserTagAccessArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OptionsLegacyUserTagAccessPtrInput)(nil)).Elem(), OptionsLegacyUserTagAccessArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OptionsNextIdInput)(nil)).Elem(), OptionsNextIdArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OptionsNextIdPtrInput)(nil)).Elem(), OptionsNextIdArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OptionsNotifyInput)(nil)).Elem(), OptionsNotifyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OptionsNotifyPtrInput)(nil)).Elem(), OptionsNotifyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OptionsTagStyleInput)(nil)).Elem(), OptionsTagStyleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OptionsTagStylePtrInput)(nil)).Elem(), OptionsTagStyleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OptionsTagStyleColorMapInput)(nil)).Elem(), OptionsTagStyleColorMapArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OptionsTagStyleColorMapMapInput)(nil)).Elem(), OptionsTagStyleColorMapMap{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OptionsUserTagAccessInput)(nil)).Elem(), OptionsUserTagAccessArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OptionsUserTagAccessPtrInput)(nil)).Elem(), OptionsUserTagAccessArgs{})
 	pulumi.RegisterOutputType(FirewallLegacyLogRatelimitOutput{})
 	pulumi.RegisterOutputType(FirewallLegacyLogRatelimitPtrOutput{})
 	pulumi.RegisterOutputType(OptionsLegacyNextIdOutput{})
 	pulumi.RegisterOutputType(OptionsLegacyNextIdPtrOutput{})
 	pulumi.RegisterOutputType(OptionsLegacyNotifyOutput{})
 	pulumi.RegisterOutputType(OptionsLegacyNotifyPtrOutput{})
+	pulumi.RegisterOutputType(OptionsLegacyTagStyleOutput{})
+	pulumi.RegisterOutputType(OptionsLegacyTagStylePtrOutput{})
+	pulumi.RegisterOutputType(OptionsLegacyTagStyleColorMapOutput{})
+	pulumi.RegisterOutputType(OptionsLegacyTagStyleColorMapMapOutput{})
+	pulumi.RegisterOutputType(OptionsLegacyUserTagAccessOutput{})
+	pulumi.RegisterOutputType(OptionsLegacyUserTagAccessPtrOutput{})
 	pulumi.RegisterOutputType(OptionsNextIdOutput{})
 	pulumi.RegisterOutputType(OptionsNextIdPtrOutput{})
 	pulumi.RegisterOutputType(OptionsNotifyOutput{})
 	pulumi.RegisterOutputType(OptionsNotifyPtrOutput{})
+	pulumi.RegisterOutputType(OptionsTagStyleOutput{})
+	pulumi.RegisterOutputType(OptionsTagStylePtrOutput{})
+	pulumi.RegisterOutputType(OptionsTagStyleColorMapOutput{})
+	pulumi.RegisterOutputType(OptionsTagStyleColorMapMapOutput{})
+	pulumi.RegisterOutputType(OptionsUserTagAccessOutput{})
+	pulumi.RegisterOutputType(OptionsUserTagAccessPtrOutput{})
 }

@@ -12,9 +12,12 @@ import io.muehlbachler.pulumi.proxmoxve.cluster.OptionsLegacyArgs;
 import io.muehlbachler.pulumi.proxmoxve.cluster.inputs.OptionsLegacyState;
 import io.muehlbachler.pulumi.proxmoxve.cluster.outputs.OptionsLegacyNextId;
 import io.muehlbachler.pulumi.proxmoxve.cluster.outputs.OptionsLegacyNotify;
+import io.muehlbachler.pulumi.proxmoxve.cluster.outputs.OptionsLegacyTagStyle;
+import io.muehlbachler.pulumi.proxmoxve.cluster.outputs.OptionsLegacyUserTagAccess;
 import java.lang.Boolean;
 import java.lang.Integer;
 import java.lang.String;
+import java.util.List;
 import java.util.Optional;
 import javax.annotation.Nullable;
 
@@ -36,6 +39,9 @@ import javax.annotation.Nullable;
  * import io.muehlbachler.pulumi.proxmoxve.cluster.OptionsLegacyArgs;
  * import com.pulumi.proxmoxve.cluster.inputs.OptionsLegacyNextIdArgs;
  * import com.pulumi.proxmoxve.cluster.inputs.OptionsLegacyNotifyArgs;
+ * import com.pulumi.proxmoxve.cluster.inputs.OptionsLegacyTagStyleArgs;
+ * import com.pulumi.proxmoxve.cluster.inputs.OptionsLegacyTagStyleColorMapArgs;
+ * import com.pulumi.proxmoxve.cluster.inputs.OptionsLegacyUserTagAccessArgs;
  * import java.util.ArrayList;
  * import java.util.Arrays;
  * import java.util.Map;
@@ -69,6 +75,29 @@ import javax.annotation.Nullable;
  *                 .packageUpdatesTarget("default-matcher")
  *                 .packageReplication("always")
  *                 .packageReplicationTarget("default-matcher")
+ *                 .build())
+ *             .registeredTags(            
+ *                 "prod",
+ *                 "backup-exempt")
+ *             .tagStyle(OptionsLegacyTagStyleArgs.builder()
+ *                 .shape("full")
+ *                 .ordering("config")
+ *                 .caseSensitive(false)
+ *                 .colorMap(Map.ofEntries(
+ *                     Map.entry("prod", OptionsLegacyTagStyleColorMapArgs.builder()
+ *                         .background("c62828")
+ *                         .text("ffffff")
+ *                         .build()),
+ *                     Map.entry("dev", OptionsLegacyTagStyleColorMapArgs.builder()
+ *                         .background("2e7d32")
+ *                         .build())
+ *                 ))
+ *                 .build())
+ *             .userTagAccess(OptionsLegacyUserTagAccessArgs.builder()
+ *                 .userAllow("list")
+ *                 .userAllowLists(                
+ *                     "dev",
+ *                     "test")
  *                 .build())
  *             .build());
  * 
@@ -438,6 +467,48 @@ public class OptionsLegacy extends com.pulumi.resources.CustomResource {
      */
     public Output<Optional<OptionsLegacyNotify>> notify_() {
         return Codegen.optional(this.notify);
+    }
+    /**
+     * Tags that only users with the `Sys.Modify` privilege on `/` can set or remove. This also applies to tags listed in `user_tag_access.user_allow_list`.
+     * 
+     */
+    @Export(name="registeredTags", refs={List.class,String.class}, tree="[0,1]")
+    private Output</* @Nullable */ List<String>> registeredTags;
+
+    /**
+     * @return Tags that only users with the `Sys.Modify` privilege on `/` can set or remove. This also applies to tags listed in `user_tag_access.user_allow_list`.
+     * 
+     */
+    public Output<Optional<List<String>>> registeredTags() {
+        return Codegen.optional(this.registeredTags);
+    }
+    /**
+     * How guest tags are displayed and sorted.
+     * 
+     */
+    @Export(name="tagStyle", refs={OptionsLegacyTagStyle.class}, tree="[0]")
+    private Output</* @Nullable */ OptionsLegacyTagStyle> tagStyle;
+
+    /**
+     * @return How guest tags are displayed and sorted.
+     * 
+     */
+    public Output<Optional<OptionsLegacyTagStyle>> tagStyle() {
+        return Codegen.optional(this.tagStyle);
+    }
+    /**
+     * Which tags users without the `Sys.Modify` privilege on `/` can set or remove on the guests they manage.
+     * 
+     */
+    @Export(name="userTagAccess", refs={OptionsLegacyUserTagAccess.class}, tree="[0]")
+    private Output</* @Nullable */ OptionsLegacyUserTagAccess> userTagAccess;
+
+    /**
+     * @return Which tags users without the `Sys.Modify` privilege on `/` can set or remove on the guests they manage.
+     * 
+     */
+    public Output<Optional<OptionsLegacyUserTagAccess>> userTagAccess() {
+        return Codegen.optional(this.userTagAccess);
     }
 
     /**

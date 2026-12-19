@@ -63,9 +63,9 @@ type PluginLegacy struct {
 	// DNS plugin data.
 	Data pulumi.StringMapOutput `pulumi:"data"`
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-	// DNS plugin data, supplied as a [write-only argument](https://developer.hashicorp.com/terraform/language/resources/ephemeral/write-only) so credentials are never stored in Terraform state. Requires Terraform 1.11+. Mutually exclusive with `data`. Pair with `dataWoVersion` to push rotated values.
+	// DNS plugin data, supplied as a [write-only argument](https://developer.hashicorp.com/terraform/language/resources/ephemeral/write-only) so credentials are never stored in Terraform state. Requires Terraform 1.11+. Mutually exclusive with `data`. A rotation or removal is only detected when `dataWoVersion` is set.
 	DataWo pulumi.StringMapOutput `pulumi:"dataWo"`
-	// Version counter for `dataWo`. Because write-only values are not stored in state, Terraform cannot detect when `dataWo` changes; increment this value to signal a rotation and force the new `dataWo` to be sent.
+	// Version counter for `dataWo`. Because write-only values are not stored in state, Terraform cannot detect when `dataWo` changes. Increment this value to signal a rotation and force the new `dataWo` to be sent. Removing both arguments signals that the DNS plugin data should be deleted.
 	DataWoVersion pulumi.IntPtrOutput `pulumi:"dataWoVersion"`
 	// SHA1 digest of the current configuration. Prevent changes if current configuration file has a different digest. This can be used to prevent concurrent modifications.
 	Digest pulumi.StringOutput `pulumi:"digest"`
@@ -129,9 +129,9 @@ type pluginLegacyState struct {
 	// DNS plugin data.
 	Data map[string]string `pulumi:"data"`
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-	// DNS plugin data, supplied as a [write-only argument](https://developer.hashicorp.com/terraform/language/resources/ephemeral/write-only) so credentials are never stored in Terraform state. Requires Terraform 1.11+. Mutually exclusive with `data`. Pair with `dataWoVersion` to push rotated values.
+	// DNS plugin data, supplied as a [write-only argument](https://developer.hashicorp.com/terraform/language/resources/ephemeral/write-only) so credentials are never stored in Terraform state. Requires Terraform 1.11+. Mutually exclusive with `data`. A rotation or removal is only detected when `dataWoVersion` is set.
 	DataWo map[string]string `pulumi:"dataWo"`
-	// Version counter for `dataWo`. Because write-only values are not stored in state, Terraform cannot detect when `dataWo` changes; increment this value to signal a rotation and force the new `dataWo` to be sent.
+	// Version counter for `dataWo`. Because write-only values are not stored in state, Terraform cannot detect when `dataWo` changes. Increment this value to signal a rotation and force the new `dataWo` to be sent. Removing both arguments signals that the DNS plugin data should be deleted.
 	DataWoVersion *int `pulumi:"dataWoVersion"`
 	// SHA1 digest of the current configuration. Prevent changes if current configuration file has a different digest. This can be used to prevent concurrent modifications.
 	Digest *string `pulumi:"digest"`
@@ -149,9 +149,9 @@ type PluginLegacyState struct {
 	// DNS plugin data.
 	Data pulumi.StringMapInput
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-	// DNS plugin data, supplied as a [write-only argument](https://developer.hashicorp.com/terraform/language/resources/ephemeral/write-only) so credentials are never stored in Terraform state. Requires Terraform 1.11+. Mutually exclusive with `data`. Pair with `dataWoVersion` to push rotated values.
+	// DNS plugin data, supplied as a [write-only argument](https://developer.hashicorp.com/terraform/language/resources/ephemeral/write-only) so credentials are never stored in Terraform state. Requires Terraform 1.11+. Mutually exclusive with `data`. A rotation or removal is only detected when `dataWoVersion` is set.
 	DataWo pulumi.StringMapInput
-	// Version counter for `dataWo`. Because write-only values are not stored in state, Terraform cannot detect when `dataWo` changes; increment this value to signal a rotation and force the new `dataWo` to be sent.
+	// Version counter for `dataWo`. Because write-only values are not stored in state, Terraform cannot detect when `dataWo` changes. Increment this value to signal a rotation and force the new `dataWo` to be sent. Removing both arguments signals that the DNS plugin data should be deleted.
 	DataWoVersion pulumi.IntPtrInput
 	// SHA1 digest of the current configuration. Prevent changes if current configuration file has a different digest. This can be used to prevent concurrent modifications.
 	Digest pulumi.StringPtrInput
@@ -179,9 +179,9 @@ type pluginLegacyArgs struct {
 	// DNS plugin data.
 	Data map[string]string `pulumi:"data"`
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-	// DNS plugin data, supplied as a [write-only argument](https://developer.hashicorp.com/terraform/language/resources/ephemeral/write-only) so credentials are never stored in Terraform state. Requires Terraform 1.11+. Mutually exclusive with `data`. Pair with `dataWoVersion` to push rotated values.
+	// DNS plugin data, supplied as a [write-only argument](https://developer.hashicorp.com/terraform/language/resources/ephemeral/write-only) so credentials are never stored in Terraform state. Requires Terraform 1.11+. Mutually exclusive with `data`. A rotation or removal is only detected when `dataWoVersion` is set.
 	DataWo map[string]string `pulumi:"dataWo"`
-	// Version counter for `dataWo`. Because write-only values are not stored in state, Terraform cannot detect when `dataWo` changes; increment this value to signal a rotation and force the new `dataWo` to be sent.
+	// Version counter for `dataWo`. Because write-only values are not stored in state, Terraform cannot detect when `dataWo` changes. Increment this value to signal a rotation and force the new `dataWo` to be sent. Removing both arguments signals that the DNS plugin data should be deleted.
 	DataWoVersion *int `pulumi:"dataWoVersion"`
 	// SHA1 digest of the current configuration. Prevent changes if current configuration file has a different digest. This can be used to prevent concurrent modifications.
 	Digest *string `pulumi:"digest"`
@@ -200,9 +200,9 @@ type PluginLegacyArgs struct {
 	// DNS plugin data.
 	Data pulumi.StringMapInput
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-	// DNS plugin data, supplied as a [write-only argument](https://developer.hashicorp.com/terraform/language/resources/ephemeral/write-only) so credentials are never stored in Terraform state. Requires Terraform 1.11+. Mutually exclusive with `data`. Pair with `dataWoVersion` to push rotated values.
+	// DNS plugin data, supplied as a [write-only argument](https://developer.hashicorp.com/terraform/language/resources/ephemeral/write-only) so credentials are never stored in Terraform state. Requires Terraform 1.11+. Mutually exclusive with `data`. A rotation or removal is only detected when `dataWoVersion` is set.
 	DataWo pulumi.StringMapInput
-	// Version counter for `dataWo`. Because write-only values are not stored in state, Terraform cannot detect when `dataWo` changes; increment this value to signal a rotation and force the new `dataWo` to be sent.
+	// Version counter for `dataWo`. Because write-only values are not stored in state, Terraform cannot detect when `dataWo` changes. Increment this value to signal a rotation and force the new `dataWo` to be sent. Removing both arguments signals that the DNS plugin data should be deleted.
 	DataWoVersion pulumi.IntPtrInput
 	// SHA1 digest of the current configuration. Prevent changes if current configuration file has a different digest. This can be used to prevent concurrent modifications.
 	Digest pulumi.StringPtrInput
@@ -312,12 +312,12 @@ func (o PluginLegacyOutput) Data() pulumi.StringMapOutput {
 }
 
 // **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-// DNS plugin data, supplied as a [write-only argument](https://developer.hashicorp.com/terraform/language/resources/ephemeral/write-only) so credentials are never stored in Terraform state. Requires Terraform 1.11+. Mutually exclusive with `data`. Pair with `dataWoVersion` to push rotated values.
+// DNS plugin data, supplied as a [write-only argument](https://developer.hashicorp.com/terraform/language/resources/ephemeral/write-only) so credentials are never stored in Terraform state. Requires Terraform 1.11+. Mutually exclusive with `data`. A rotation or removal is only detected when `dataWoVersion` is set.
 func (o PluginLegacyOutput) DataWo() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *PluginLegacy) pulumi.StringMapOutput { return v.DataWo }).(pulumi.StringMapOutput)
 }
 
-// Version counter for `dataWo`. Because write-only values are not stored in state, Terraform cannot detect when `dataWo` changes; increment this value to signal a rotation and force the new `dataWo` to be sent.
+// Version counter for `dataWo`. Because write-only values are not stored in state, Terraform cannot detect when `dataWo` changes. Increment this value to signal a rotation and force the new `dataWo` to be sent. Removing both arguments signals that the DNS plugin data should be deleted.
 func (o PluginLegacyOutput) DataWoVersion() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *PluginLegacy) pulumi.IntPtrOutput { return v.DataWoVersion }).(pulumi.IntPtrOutput)
 }

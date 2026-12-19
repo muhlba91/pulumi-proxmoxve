@@ -246,6 +246,8 @@ class GroupLegacy(pulumi.CustomResource):
                  vm_id: pulumi.Input[Optional[_builtins.int]] = None,
                  __props__=None):
         """
+        > **Deprecated:** Use `cluster/firewall/security.Group` instead. This resource will be removed in v1.0.
+
         A security group is a collection of rules, defined at cluster level, which can
         be used in all VMs' rules. For example, you can define a group named “webserver”
         with rules to open the http and https ports.
@@ -311,6 +313,8 @@ class GroupLegacy(pulumi.CustomResource):
                  args: Optional[GroupLegacyArgs] = None,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
+        > **Deprecated:** Use `cluster/firewall/security.Group` instead. This resource will be removed in v1.0.
+
         A security group is a collection of rules, defined at cluster level, which can
         be used in all VMs' rules. For example, you can define a group named “webserver”
         with rules to open the http and https ports.

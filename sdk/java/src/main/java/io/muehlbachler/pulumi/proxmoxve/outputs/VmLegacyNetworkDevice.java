@@ -25,9 +25,11 @@ public final class VmLegacyNetworkDevice {
      */
     private @Nullable Boolean disconnected;
     /**
-     * @return Whether to enable the network device (defaults to `true`). Remove the `networkDevice` block from your configuration instead of setting `enabled = false`.
+     * @return Whether to enable the network device (defaults to `true`).
+     * Omit `enabled` for active devices. Use `enabled = false` to leave a slot empty without renumbering later network devices.
+     * For example, keep the first block disabled to leave `net0` empty and preserve `net1`.
      * 
-     * @deprecated The `enabled` attribute is deprecated and will be removed in a future release. Remove the `networkDevice` block from your configuration instead of setting `enabled = false`.
+     * @deprecated The `enabled` attribute is deprecated and will be removed in a future release. Omit `enabled` for active devices. Use `enabled = false` to leave a slot empty without renumbering later network devices.
      * 
      */
     @Deprecated
@@ -91,9 +93,11 @@ public final class VmLegacyNetworkDevice {
         return Optional.ofNullable(this.disconnected);
     }
     /**
-     * @return Whether to enable the network device (defaults to `true`). Remove the `networkDevice` block from your configuration instead of setting `enabled = false`.
+     * @return Whether to enable the network device (defaults to `true`).
+     * Omit `enabled` for active devices. Use `enabled = false` to leave a slot empty without renumbering later network devices.
+     * For example, keep the first block disabled to leave `net0` empty and preserve `net1`.
      * 
-     * @deprecated The `enabled` attribute is deprecated and will be removed in a future release. Remove the `networkDevice` block from your configuration instead of setting `enabled = false`.
+     * @deprecated The `enabled` attribute is deprecated and will be removed in a future release. Omit `enabled` for active devices. Use `enabled = false` to leave a slot empty without renumbering later network devices.
      * 
      */
     @Deprecated

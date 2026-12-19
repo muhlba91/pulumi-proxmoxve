@@ -99,7 +99,9 @@ namespace Pulumi.ProxmoxVE.Inputs
         /// The in-datastore path to the disk image.
         /// ***Experimental.*** Use to attach another VM's disks,
         /// or (as root only) host's filesystem paths (`DatastoreId` empty string).
-        /// See "*Example: Attached disks*".
+        /// See "*Example: Attached disks*". Changing it on an existing disk
+        /// attaches the new volume in place. The previous volume is detached,
+        /// not deleted. Set `Size` to the size of the new volume.
         /// </summary>
         [Input("pathInDatastore")]
         public Input<string>? PathInDatastore { get; set; }

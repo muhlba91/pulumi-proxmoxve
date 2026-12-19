@@ -36,6 +36,31 @@ import * as utilities from "../utilities";
  *         packageReplication: "always",
  *         packageReplicationTarget: "default-matcher",
  *     },
+ *     registeredTags: [
+ *         "prod",
+ *         "backup-exempt",
+ *     ],
+ *     tagStyle: {
+ *         shape: "full",
+ *         ordering: "config",
+ *         caseSensitive: false,
+ *         colorMap: {
+ *             prod: {
+ *                 background: "c62828",
+ *                 text: "ffffff",
+ *             },
+ *             dev: {
+ *                 background: "2e7d32",
+ *             },
+ *         },
+ *     },
+ *     userTagAccess: {
+ *         userAllow: "list",
+ *         userAllowLists: [
+ *             "dev",
+ *             "test",
+ *         ],
+ *     },
  * });
  * ```
  *
@@ -187,6 +212,18 @@ export class Options extends pulumi.CustomResource {
      * Cluster-wide notification settings.
      */
     declare public readonly notify: pulumi.Output<outputs.cluster.OptionsNotify | undefined>;
+    /**
+     * Tags that only users with the `Sys.Modify` privilege on `/` can set or remove. This also applies to tags listed in `user_tag_access.user_allow_list`.
+     */
+    declare public readonly registeredTags: pulumi.Output<string[] | undefined>;
+    /**
+     * How guest tags are displayed and sorted.
+     */
+    declare public readonly tagStyle: pulumi.Output<outputs.cluster.OptionsTagStyle | undefined>;
+    /**
+     * Which tags users without the `Sys.Modify` privilege on `/` can set or remove on the guests they manage.
+     */
+    declare public readonly userTagAccess: pulumi.Output<outputs.cluster.OptionsUserTagAccess | undefined>;
 
     /**
      * Create a Options resource with the given unique name, arguments, and options.
@@ -226,6 +263,9 @@ export class Options extends pulumi.CustomResource {
             resourceInputs["migrationType"] = state?.migrationType;
             resourceInputs["nextId"] = state?.nextId;
             resourceInputs["notify"] = state?.notify;
+            resourceInputs["registeredTags"] = state?.registeredTags;
+            resourceInputs["tagStyle"] = state?.tagStyle;
+            resourceInputs["userTagAccess"] = state?.userTagAccess;
         } else {
             const args = argsOrState as OptionsArgs | undefined;
             resourceInputs["bandwidthLimitClone"] = args?.bandwidthLimitClone;
@@ -253,6 +293,9 @@ export class Options extends pulumi.CustomResource {
             resourceInputs["migrationType"] = args?.migrationType;
             resourceInputs["nextId"] = args?.nextId;
             resourceInputs["notify"] = args?.notify;
+            resourceInputs["registeredTags"] = args?.registeredTags;
+            resourceInputs["tagStyle"] = args?.tagStyle;
+            resourceInputs["userTagAccess"] = args?.userTagAccess;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(Options.__pulumiType, name, resourceInputs, opts);
@@ -363,6 +406,18 @@ export interface OptionsState {
      * Cluster-wide notification settings.
      */
     notify?: pulumi.Input<inputs.cluster.OptionsNotify | undefined>;
+    /**
+     * Tags that only users with the `Sys.Modify` privilege on `/` can set or remove. This also applies to tags listed in `user_tag_access.user_allow_list`.
+     */
+    registeredTags?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * How guest tags are displayed and sorted.
+     */
+    tagStyle?: pulumi.Input<inputs.cluster.OptionsTagStyle | undefined>;
+    /**
+     * Which tags users without the `Sys.Modify` privilege on `/` can set or remove on the guests they manage.
+     */
+    userTagAccess?: pulumi.Input<inputs.cluster.OptionsUserTagAccess | undefined>;
 }
 
 /**
@@ -469,4 +524,16 @@ export interface OptionsArgs {
      * Cluster-wide notification settings.
      */
     notify?: pulumi.Input<inputs.cluster.OptionsNotify | undefined>;
+    /**
+     * Tags that only users with the `Sys.Modify` privilege on `/` can set or remove. This also applies to tags listed in `user_tag_access.user_allow_list`.
+     */
+    registeredTags?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * How guest tags are displayed and sorted.
+     */
+    tagStyle?: pulumi.Input<inputs.cluster.OptionsTagStyle | undefined>;
+    /**
+     * Which tags users without the `Sys.Modify` privilege on `/` can set or remove on the guests they manage.
+     */
+    userTagAccess?: pulumi.Input<inputs.cluster.OptionsUserTagAccess | undefined>;
 }

@@ -48,6 +48,38 @@ namespace Pulumi.ProxmoxVE.Cluster
     ///             PackageReplication = "always",
     ///             PackageReplicationTarget = "default-matcher",
     ///         },
+    ///         RegisteredTags = new[]
+    ///         {
+    ///             "prod",
+    ///             "backup-exempt",
+    ///         },
+    ///         TagStyle = new ProxmoxVE.Cluster.Inputs.OptionsLegacyTagStyleArgs
+    ///         {
+    ///             Shape = "full",
+    ///             Ordering = "config",
+    ///             CaseSensitive = false,
+    ///             ColorMap = 
+    ///             {
+    ///                 { "prod", new ProxmoxVE.Cluster.Inputs.OptionsLegacyTagStyleColorMapArgs
+    ///                 {
+    ///                     Background = "c62828",
+    ///                     Text = "ffffff",
+    ///                 } },
+    ///                 { "dev", new ProxmoxVE.Cluster.Inputs.OptionsLegacyTagStyleColorMapArgs
+    ///                 {
+    ///                     Background = "2e7d32",
+    ///                 } },
+    ///             },
+    ///         },
+    ///         UserTagAccess = new ProxmoxVE.Cluster.Inputs.OptionsLegacyUserTagAccessArgs
+    ///         {
+    ///             UserAllow = "list",
+    ///             UserAllowLists = new[]
+    ///             {
+    ///                 "dev",
+    ///                 "test",
+    ///             },
+    ///         },
     ///     });
     /// 
     /// });
@@ -214,6 +246,24 @@ namespace Pulumi.ProxmoxVE.Cluster
         /// </summary>
         [Output("notify")]
         public Output<Outputs.OptionsLegacyNotify?> Notify { get; private set; } = null!;
+
+        /// <summary>
+        /// Tags that only users with the `Sys.Modify` privilege on `/` can set or remove. This also applies to tags listed in `user_tag_access.user_allow_list`.
+        /// </summary>
+        [Output("registeredTags")]
+        public Output<ImmutableArray<string>> RegisteredTags { get; private set; } = null!;
+
+        /// <summary>
+        /// How guest tags are displayed and sorted.
+        /// </summary>
+        [Output("tagStyle")]
+        public Output<Outputs.OptionsLegacyTagStyle?> TagStyle { get; private set; } = null!;
+
+        /// <summary>
+        /// Which tags users without the `Sys.Modify` privilege on `/` can set or remove on the guests they manage.
+        /// </summary>
+        [Output("userTagAccess")]
+        public Output<Outputs.OptionsLegacyUserTagAccess?> UserTagAccess { get; private set; } = null!;
 
 
         /// <summary>
@@ -412,6 +462,30 @@ namespace Pulumi.ProxmoxVE.Cluster
         [Input("notify")]
         public Input<Inputs.OptionsLegacyNotifyArgs>? Notify { get; set; }
 
+        [Input("registeredTags")]
+        private InputList<string>? _registeredTags;
+
+        /// <summary>
+        /// Tags that only users with the `Sys.Modify` privilege on `/` can set or remove. This also applies to tags listed in `user_tag_access.user_allow_list`.
+        /// </summary>
+        public InputList<string> RegisteredTags
+        {
+            get => _registeredTags ?? (_registeredTags = new InputList<string>());
+            set => _registeredTags = value;
+        }
+
+        /// <summary>
+        /// How guest tags are displayed and sorted.
+        /// </summary>
+        [Input("tagStyle")]
+        public Input<Inputs.OptionsLegacyTagStyleArgs>? TagStyle { get; set; }
+
+        /// <summary>
+        /// Which tags users without the `Sys.Modify` privilege on `/` can set or remove on the guests they manage.
+        /// </summary>
+        [Input("userTagAccess")]
+        public Input<Inputs.OptionsLegacyUserTagAccessArgs>? UserTagAccess { get; set; }
+
         public OptionsLegacyArgs()
         {
         }
@@ -569,6 +643,30 @@ namespace Pulumi.ProxmoxVE.Cluster
         /// </summary>
         [Input("notify")]
         public Input<Inputs.OptionsLegacyNotifyGetArgs>? Notify { get; set; }
+
+        [Input("registeredTags")]
+        private InputList<string>? _registeredTags;
+
+        /// <summary>
+        /// Tags that only users with the `Sys.Modify` privilege on `/` can set or remove. This also applies to tags listed in `user_tag_access.user_allow_list`.
+        /// </summary>
+        public InputList<string> RegisteredTags
+        {
+            get => _registeredTags ?? (_registeredTags = new InputList<string>());
+            set => _registeredTags = value;
+        }
+
+        /// <summary>
+        /// How guest tags are displayed and sorted.
+        /// </summary>
+        [Input("tagStyle")]
+        public Input<Inputs.OptionsLegacyTagStyleGetArgs>? TagStyle { get; set; }
+
+        /// <summary>
+        /// Which tags users without the `Sys.Modify` privilege on `/` can set or remove on the guests they manage.
+        /// </summary>
+        [Input("userTagAccess")]
+        public Input<Inputs.OptionsLegacyUserTagAccessGetArgs>? UserTagAccess { get; set; }
 
         public OptionsLegacyState()
         {

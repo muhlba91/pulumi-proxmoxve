@@ -12,6 +12,9 @@ from .applier import *
 if typing.TYPE_CHECKING:
     import pulumi_proxmoxve.network.linux as __linux
     linux = __linux
+    import pulumi_proxmoxve.network.ovs as __ovs
+    ovs = __ovs
 else:
     linux = _utilities.lazy_import('pulumi_proxmoxve.network.linux')
+    ovs = _utilities.lazy_import('pulumi_proxmoxve.network.ovs')
 

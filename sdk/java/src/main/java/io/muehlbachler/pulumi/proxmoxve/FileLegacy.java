@@ -312,6 +312,59 @@ import javax.annotation.Nullable;
  * the file will be deleted as if it did not exist before. If you want to prevent
  * the resource from replacing the file, set `overwrite` to `false`.
  * 
+ * ### Source File Changes
+ * 
+ * On every plan the provider compares the `sourceFile` with what it recorded when
+ * the file was uploaded, and plans to replace the file when they differ:
+ * 
+ * - For a local file it compares the modification time and the size. It does not
+ *   read the content, so a new modification time alone replaces the file, for
+ *   example after `touch` or in a fresh `git clone`.
+ * - For a URL it sends a `HEAD` request and compares the `Last-Modified`,
+ *   `Content-Length` and `ETag` headers. The comparison runs only when the server
+ *   sent both `Last-Modified` and `ETag` at upload.
+ * 
+ * A local file that no longer exists, or a URL that answers with an error status,
+ * is not a change.
+ * 
+ * &gt; Replacing the file also replaces every resource that takes the file `id` in
+ * an attribute that forces replacement, such as `initialization.user_data_file_id`
+ * of a VM or `operating_system.template_file_id` of a container.
+ * 
+ * To keep the uploaded file when the source changes, ignore the `changed` flag:
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import io.muehlbachler.pulumi.proxmoxve.FileLegacy;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *         var cloudConfig = new FileLegacy("cloudConfig");
+ * 
+ *     }
+ * }
+ * }
+ * </pre>
+ * 
+ * For a small file such as a cloud-init snippet, `sourceRaw` with
+ * `data = file(&#34;...&#34;)` follows the content of the file and not its modification
+ * time.
+ * 
  * ## Import
  * 
  * Instances can be imported using the `nodeName`, `datastoreId`, `contentType`

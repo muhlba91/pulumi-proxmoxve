@@ -1401,7 +1401,9 @@ export interface VmLegacyDisk {
      * The in-datastore path to the disk image.
      * ***Experimental.*** Use to attach another VM's disks,
      * or (as root only) host's filesystem paths (`datastoreId` empty string).
-     * See "*Example: Attached disks*".
+     * See "*Example: Attached disks*". Changing it on an existing disk
+     * attaches the new volume in place. The previous volume is detached,
+     * not deleted. Set `size` to the size of the new volume.
      */
     pathInDatastore?: pulumi.Input<string | undefined>;
     /**
@@ -1719,9 +1721,11 @@ export interface VmLegacyNetworkDevice {
      */
     disconnected?: pulumi.Input<boolean | undefined>;
     /**
-     * Whether to enable the network device (defaults to `true`). Remove the `networkDevice` block from your configuration instead of setting `enabled = false`.
+     * Whether to enable the network device (defaults to `true`).
+     * Omit `enabled` for active devices. Use `enabled = false` to leave a slot empty without renumbering later network devices.
+     * For example, keep the first block disabled to leave `net0` empty and preserve `net1`.
      *
-     * @deprecated The `enabled` attribute is deprecated and will be removed in a future release. Remove the `networkDevice` block from your configuration instead of setting `enabled = false`.
+     * @deprecated The `enabled` attribute is deprecated and will be removed in a future release. Omit `enabled` for active devices. Use `enabled = false` to leave a slot empty without renumbering later network devices.
      */
     enabled?: pulumi.Input<boolean | undefined>;
     /**
@@ -2772,6 +2776,47 @@ export namespace cluster {
         replicationTarget?: pulumi.Input<string | undefined>;
     }
 
+    export interface OptionsLegacyTagStyle {
+        /**
+         * Whether filtering for unique tags on update is case-sensitive (default is `false`).
+         */
+        caseSensitive?: pulumi.Input<boolean | undefined>;
+        /**
+         * Colour overrides for tags, keyed by tag name.
+         */
+        colorMap?: pulumi.Input<{[key: string]: pulumi.Input<inputs.cluster.OptionsLegacyTagStyleColorMap>} | undefined>;
+        /**
+         * How tags are sorted in the web UI and on update. Must be `config` | `alphabetical` (default is `alphabetical`).
+         */
+        ordering?: pulumi.Input<string | undefined>;
+        /**
+         * How tags are drawn in the web UI resource tree. Must be `full` (the whole tag) | `circle` (a circle in the background colour) | `dense` (a small rectangle, useful when guests have many tags) | `none` (tags are not shown) (default is `circle`).
+         */
+        shape?: pulumi.Input<string | undefined>;
+    }
+
+    export interface OptionsLegacyTagStyleColorMap {
+        /**
+         * Background colour, as 6 hexadecimal digits without a leading `#` (e.g. `c62828`).
+         */
+        background: pulumi.Input<string>;
+        /**
+         * Text colour, as 6 hexadecimal digits without a leading `#`. If unset, the web UI picks a colour that contrasts with the background.
+         */
+        text?: pulumi.Input<string | undefined>;
+    }
+
+    export interface OptionsLegacyUserTagAccess {
+        /**
+         * Which tags users can use. Must be `none` (no tags) | `list` (tags in `userAllowList`) | `existing` (tags in `userAllowList` and tags already on guests) | `free` (any tag) (default is `free`).
+         */
+        userAllow?: pulumi.Input<string | undefined>;
+        /**
+         * Tags users can set or remove when `userAllow` is `list` or `existing`. Tags also in `registeredTags` still require `Sys.Modify` on `/`.
+         */
+        userAllowLists?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
     export interface OptionsNextId {
         /**
          * Reject IDs for new guests outside of the configured `lower` and `upper` boundaries and, with `unique`, IDs that were used before. Unset boundaries default to `100` and `1000000`; `lower` is inclusive and `upper` exclusive. With `unique`, a guest with a fixed ID cannot be created again after it is destroyed, including when Terraform replaces it. Requires Proxmox VE 9.3+.
@@ -2816,6 +2861,47 @@ export namespace cluster {
          * Cluster-wide notification settings for the replication target.
          */
         replicationTarget?: pulumi.Input<string | undefined>;
+    }
+
+    export interface OptionsTagStyle {
+        /**
+         * Whether filtering for unique tags on update is case-sensitive (default is `false`).
+         */
+        caseSensitive?: pulumi.Input<boolean | undefined>;
+        /**
+         * Colour overrides for tags, keyed by tag name.
+         */
+        colorMap?: pulumi.Input<{[key: string]: pulumi.Input<inputs.cluster.OptionsTagStyleColorMap>} | undefined>;
+        /**
+         * How tags are sorted in the web UI and on update. Must be `config` | `alphabetical` (default is `alphabetical`).
+         */
+        ordering?: pulumi.Input<string | undefined>;
+        /**
+         * How tags are drawn in the web UI resource tree. Must be `full` (the whole tag) | `circle` (a circle in the background colour) | `dense` (a small rectangle, useful when guests have many tags) | `none` (tags are not shown) (default is `circle`).
+         */
+        shape?: pulumi.Input<string | undefined>;
+    }
+
+    export interface OptionsTagStyleColorMap {
+        /**
+         * Background colour, as 6 hexadecimal digits without a leading `#` (e.g. `c62828`).
+         */
+        background: pulumi.Input<string>;
+        /**
+         * Text colour, as 6 hexadecimal digits without a leading `#`. If unset, the web UI picks a colour that contrasts with the background.
+         */
+        text?: pulumi.Input<string | undefined>;
+    }
+
+    export interface OptionsUserTagAccess {
+        /**
+         * Which tags users can use. Must be `none` (no tags) | `list` (tags in `userAllowList`) | `existing` (tags in `userAllowList` and tags already on guests) | `free` (any tag) (default is `free`).
+         */
+        userAllow?: pulumi.Input<string | undefined>;
+        /**
+         * Tags users can set or remove when `userAllow` is `list` or `existing`. Tags also in `registeredTags` still require `Sys.Modify` on `/`.
+         */
+        userAllowLists?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     }
     export namespace firewall {
         export namespace security {
@@ -2899,6 +2985,57 @@ export namespace cluster {
                  * Rule type (`in`, `out`, `forward`).
                  */
                 type?: pulumi.Input<string | undefined>;
+            }
+
+            export interface GroupRule {
+                /**
+                 * Rule action (`ACCEPT`, `DROP`, `REJECT`).
+                 */
+                action: pulumi.Input<string>;
+                /**
+                 * Rule comment. Must not start or end with whitespace, or be `-`, because PVE does not store such comments as written.
+                 */
+                comment?: pulumi.Input<string | undefined>;
+                /**
+                 * Restrict packet destination address. Each entry can be a single IP address, an IP set ('+ipsetname'), an IP alias definition, an address range like '20.34.101.207-201.3.9.99', or a network. Do not mix IPv4 and IPv6 addresses.
+                 */
+                dests?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+                /**
+                 * Restrict TCP/UDP destination port. Each entry is a service name or a port number (0-65535), as defined in '/etc/services', or a port range like '80:85'.
+                 */
+                dports?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+                /**
+                 * Enable this rule. Defaults to `true`.
+                 */
+                enabled?: pulumi.Input<boolean | undefined>;
+                /**
+                 * Log level for this rule (`emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog`).
+                 */
+                log?: pulumi.Input<string | undefined>;
+                /**
+                 * Use predefined standard macro.
+                 */
+                macro?: pulumi.Input<string | undefined>;
+                /**
+                 * Position of the rule in the security group.
+                 */
+                pos?: pulumi.Input<number | undefined>;
+                /**
+                 * Restrict packet protocol. You can use protocol names or simple numbers (0-255), as defined in '/etc/protocols'.
+                 */
+                proto?: pulumi.Input<string | undefined>;
+                /**
+                 * Restrict packet source address. Each entry can be a single IP address, an IP set ('+ipsetname'), an IP alias definition, an address range like '20.34.101.207-201.3.9.99', or a network. Do not mix IPv4 and IPv6 addresses.
+                 */
+                sources?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+                /**
+                 * Restrict TCP/UDP source port. Each entry is a service name or a port number (0-65535), as defined in '/etc/services', or a port range like '80:85'.
+                 */
+                sports?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+                /**
+                 * Rule type (`in`, `out`, `forward`).
+                 */
+                type: pulumi.Input<string>;
             }
         }
     }

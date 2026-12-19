@@ -51,7 +51,7 @@ public final class PluginLegacyArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-     * DNS plugin data, supplied as a [write-only argument](https://developer.hashicorp.com/terraform/language/resources/ephemeral/write-only) so credentials are never stored in Terraform state. Requires Terraform 1.11+. Mutually exclusive with `data`. Pair with `dataWoVersion` to push rotated values.
+     * DNS plugin data, supplied as a [write-only argument](https://developer.hashicorp.com/terraform/language/resources/ephemeral/write-only) so credentials are never stored in Terraform state. Requires Terraform 1.11+. Mutually exclusive with `data`. A rotation or removal is only detected when `dataWoVersion` is set.
      * 
      */
     @Import(name="dataWo")
@@ -59,7 +59,7 @@ public final class PluginLegacyArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-     * DNS plugin data, supplied as a [write-only argument](https://developer.hashicorp.com/terraform/language/resources/ephemeral/write-only) so credentials are never stored in Terraform state. Requires Terraform 1.11+. Mutually exclusive with `data`. Pair with `dataWoVersion` to push rotated values.
+     * DNS plugin data, supplied as a [write-only argument](https://developer.hashicorp.com/terraform/language/resources/ephemeral/write-only) so credentials are never stored in Terraform state. Requires Terraform 1.11+. Mutually exclusive with `data`. A rotation or removal is only detected when `dataWoVersion` is set.
      * 
      */
     public Optional<Output<Map<String,String>>> dataWo() {
@@ -67,14 +67,14 @@ public final class PluginLegacyArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Version counter for `dataWo`. Because write-only values are not stored in state, Terraform cannot detect when `dataWo` changes; increment this value to signal a rotation and force the new `dataWo` to be sent.
+     * Version counter for `dataWo`. Because write-only values are not stored in state, Terraform cannot detect when `dataWo` changes. Increment this value to signal a rotation and force the new `dataWo` to be sent. Removing both arguments signals that the DNS plugin data should be deleted.
      * 
      */
     @Import(name="dataWoVersion")
     private @Nullable Output<Integer> dataWoVersion;
 
     /**
-     * @return Version counter for `dataWo`. Because write-only values are not stored in state, Terraform cannot detect when `dataWo` changes; increment this value to signal a rotation and force the new `dataWo` to be sent.
+     * @return Version counter for `dataWo`. Because write-only values are not stored in state, Terraform cannot detect when `dataWo` changes. Increment this value to signal a rotation and force the new `dataWo` to be sent. Removing both arguments signals that the DNS plugin data should be deleted.
      * 
      */
     public Optional<Output<Integer>> dataWoVersion() {
@@ -216,7 +216,7 @@ public final class PluginLegacyArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param dataWo **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-         * DNS plugin data, supplied as a [write-only argument](https://developer.hashicorp.com/terraform/language/resources/ephemeral/write-only) so credentials are never stored in Terraform state. Requires Terraform 1.11+. Mutually exclusive with `data`. Pair with `dataWoVersion` to push rotated values.
+         * DNS plugin data, supplied as a [write-only argument](https://developer.hashicorp.com/terraform/language/resources/ephemeral/write-only) so credentials are never stored in Terraform state. Requires Terraform 1.11+. Mutually exclusive with `data`. A rotation or removal is only detected when `dataWoVersion` is set.
          * 
          * @return builder
          * 
@@ -228,7 +228,7 @@ public final class PluginLegacyArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param dataWo **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-         * DNS plugin data, supplied as a [write-only argument](https://developer.hashicorp.com/terraform/language/resources/ephemeral/write-only) so credentials are never stored in Terraform state. Requires Terraform 1.11+. Mutually exclusive with `data`. Pair with `dataWoVersion` to push rotated values.
+         * DNS plugin data, supplied as a [write-only argument](https://developer.hashicorp.com/terraform/language/resources/ephemeral/write-only) so credentials are never stored in Terraform state. Requires Terraform 1.11+. Mutually exclusive with `data`. A rotation or removal is only detected when `dataWoVersion` is set.
          * 
          * @return builder
          * 
@@ -238,7 +238,7 @@ public final class PluginLegacyArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dataWoVersion Version counter for `dataWo`. Because write-only values are not stored in state, Terraform cannot detect when `dataWo` changes; increment this value to signal a rotation and force the new `dataWo` to be sent.
+         * @param dataWoVersion Version counter for `dataWo`. Because write-only values are not stored in state, Terraform cannot detect when `dataWo` changes. Increment this value to signal a rotation and force the new `dataWo` to be sent. Removing both arguments signals that the DNS plugin data should be deleted.
          * 
          * @return builder
          * 
@@ -249,7 +249,7 @@ public final class PluginLegacyArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dataWoVersion Version counter for `dataWo`. Because write-only values are not stored in state, Terraform cannot detect when `dataWo` changes; increment this value to signal a rotation and force the new `dataWo` to be sent.
+         * @param dataWoVersion Version counter for `dataWo`. Because write-only values are not stored in state, Terraform cannot detect when `dataWo` changes. Increment this value to signal a rotation and force the new `dataWo` to be sent. Removing both arguments signals that the DNS plugin data should be deleted.
          * 
          * @return builder
          * 

@@ -3149,7 +3149,9 @@ class VmLegacyDisk(dict):
         :param _builtins.str path_in_datastore: The in-datastore path to the disk image.
                ***Experimental.*** Use to attach another VM's disks,
                or (as root only) host's filesystem paths (`datastore_id` empty string).
-               See "*Example: Attached disks*".
+               See "*Example: Attached disks*". Changing it on an existing disk
+               attaches the new volume in place. The previous volume is detached,
+               not deleted. Set `size` to the size of the new volume.
         :param _builtins.int queues: The number of I/O queues for this disk, `2` or
                greater. Only supported for SCSI disks, and applied by Proxmox only
                when `scsi_hardware` is set to `virtio-scsi-single`. A change requires
@@ -3307,7 +3309,9 @@ class VmLegacyDisk(dict):
         The in-datastore path to the disk image.
         ***Experimental.*** Use to attach another VM's disks,
         or (as root only) host's filesystem paths (`datastore_id` empty string).
-        See "*Example: Attached disks*".
+        See "*Example: Attached disks*". Changing it on an existing disk
+        attaches the new volume in place. The previous volume is detached,
+        not deleted. Set `size` to the size of the new volume.
         """
         return pulumi.get(self, "path_in_datastore")
 
@@ -4264,7 +4268,9 @@ class VmLegacyNetworkDevice(dict):
         """
         :param _builtins.str bridge: The name of the network bridge (defaults to `vmbr0`).
         :param _builtins.bool disconnected: Whether to disconnect the network device from the network (defaults to `false`).
-        :param _builtins.bool enabled: Whether to enable the network device (defaults to `true`). Remove the `network_device` block from your configuration instead of setting `enabled = false`.
+        :param _builtins.bool enabled: Whether to enable the network device (defaults to `true`).
+               Omit `enabled` for active devices. Use `enabled = false` to leave a slot empty without renumbering later network devices.
+               For example, keep the first block disabled to leave `net0` empty and preserve `net1`.
         :param _builtins.bool firewall: Whether this interface's firewall rules should be used (defaults to `false`).
         :param _builtins.str mac_address: The MAC address.
         :param _builtins.str model: The network device model (defaults to `virtio`).
@@ -4317,10 +4323,12 @@ class VmLegacyNetworkDevice(dict):
 
     @_builtins.property
     @pulumi.getter
-    @_utilities.deprecated("""The `enabled` attribute is deprecated and will be removed in a future release. Remove the `network_device` block from your configuration instead of setting `enabled = false`.""")
+    @_utilities.deprecated("""The `enabled` attribute is deprecated and will be removed in a future release. Omit `enabled` for active devices. Use `enabled = false` to leave a slot empty without renumbering later network devices.""")
     def enabled(self) -> Optional[_builtins.bool]:
         """
-        Whether to enable the network device (defaults to `true`). Remove the `network_device` block from your configuration instead of setting `enabled = false`.
+        Whether to enable the network device (defaults to `true`).
+        Omit `enabled` for active devices. Use `enabled = false` to leave a slot empty without renumbering later network devices.
+        For example, keep the first block disabled to leave `net0` empty and preserve `net1`.
         """
         return pulumi.get(self, "enabled")
 

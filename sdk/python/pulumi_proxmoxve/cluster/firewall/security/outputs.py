@@ -16,6 +16,8 @@ from .... import _utilities
 
 __all__ = [
     'GroupLegacyRule',
+    'GroupRule',
+    'GetGroupsGroupResult',
 ]
 
 @pulumi.output_type
@@ -254,5 +256,183 @@ class GroupLegacyRule(dict):
         Rule type (`in`, `out`, `forward`).
         """
         return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class GroupRule(dict):
+    def __init__(__self__, *,
+                 action: _builtins.str,
+                 type: _builtins.str,
+                 comment: Optional[_builtins.str] = None,
+                 dests: Optional[Sequence[_builtins.str]] = None,
+                 dports: Optional[Sequence[_builtins.str]] = None,
+                 enabled: Optional[_builtins.bool] = None,
+                 log: Optional[_builtins.str] = None,
+                 macro: Optional[_builtins.str] = None,
+                 pos: Optional[_builtins.int] = None,
+                 proto: Optional[_builtins.str] = None,
+                 sources: Optional[Sequence[_builtins.str]] = None,
+                 sports: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param _builtins.str action: Rule action (`ACCEPT`, `DROP`, `REJECT`).
+        :param _builtins.str type: Rule type (`in`, `out`, `forward`).
+        :param _builtins.str comment: Rule comment. Must not start or end with whitespace, or be `-`, because PVE does not store such comments as written.
+        :param Sequence[_builtins.str] dests: Restrict packet destination address. Each entry can be a single IP address, an IP set ('+ipsetname'), an IP alias definition, an address range like '20.34.101.207-201.3.9.99', or a network. Do not mix IPv4 and IPv6 addresses.
+        :param Sequence[_builtins.str] dports: Restrict TCP/UDP destination port. Each entry is a service name or a port number (0-65535), as defined in '/etc/services', or a port range like '80:85'.
+        :param _builtins.bool enabled: Enable this rule. Defaults to `true`.
+        :param _builtins.str log: Log level for this rule (`emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog`).
+        :param _builtins.str macro: Use predefined standard macro.
+        :param _builtins.int pos: Position of the rule in the security group.
+        :param _builtins.str proto: Restrict packet protocol. You can use protocol names or simple numbers (0-255), as defined in '/etc/protocols'.
+        :param Sequence[_builtins.str] sources: Restrict packet source address. Each entry can be a single IP address, an IP set ('+ipsetname'), an IP alias definition, an address range like '20.34.101.207-201.3.9.99', or a network. Do not mix IPv4 and IPv6 addresses.
+        :param Sequence[_builtins.str] sports: Restrict TCP/UDP source port. Each entry is a service name or a port number (0-65535), as defined in '/etc/services', or a port range like '80:85'.
+        """
+        pulumi.set(__self__, "action", action)
+        pulumi.set(__self__, "type", type)
+        if comment is not None:
+            pulumi.set(__self__, "comment", comment)
+        if dests is not None:
+            pulumi.set(__self__, "dests", dests)
+        if dports is not None:
+            pulumi.set(__self__, "dports", dports)
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+        if log is not None:
+            pulumi.set(__self__, "log", log)
+        if macro is not None:
+            pulumi.set(__self__, "macro", macro)
+        if pos is not None:
+            pulumi.set(__self__, "pos", pos)
+        if proto is not None:
+            pulumi.set(__self__, "proto", proto)
+        if sources is not None:
+            pulumi.set(__self__, "sources", sources)
+        if sports is not None:
+            pulumi.set(__self__, "sports", sports)
+
+    @_builtins.property
+    @pulumi.getter
+    def action(self) -> _builtins.str:
+        """
+        Rule action (`ACCEPT`, `DROP`, `REJECT`).
+        """
+        return pulumi.get(self, "action")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        Rule type (`in`, `out`, `forward`).
+        """
+        return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter
+    def comment(self) -> Optional[_builtins.str]:
+        """
+        Rule comment. Must not start or end with whitespace, or be `-`, because PVE does not store such comments as written.
+        """
+        return pulumi.get(self, "comment")
+
+    @_builtins.property
+    @pulumi.getter
+    def dests(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Restrict packet destination address. Each entry can be a single IP address, an IP set ('+ipsetname'), an IP alias definition, an address range like '20.34.101.207-201.3.9.99', or a network. Do not mix IPv4 and IPv6 addresses.
+        """
+        return pulumi.get(self, "dests")
+
+    @_builtins.property
+    @pulumi.getter
+    def dports(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Restrict TCP/UDP destination port. Each entry is a service name or a port number (0-65535), as defined in '/etc/services', or a port range like '80:85'.
+        """
+        return pulumi.get(self, "dports")
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> Optional[_builtins.bool]:
+        """
+        Enable this rule. Defaults to `true`.
+        """
+        return pulumi.get(self, "enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def log(self) -> Optional[_builtins.str]:
+        """
+        Log level for this rule (`emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog`).
+        """
+        return pulumi.get(self, "log")
+
+    @_builtins.property
+    @pulumi.getter
+    def macro(self) -> Optional[_builtins.str]:
+        """
+        Use predefined standard macro.
+        """
+        return pulumi.get(self, "macro")
+
+    @_builtins.property
+    @pulumi.getter
+    def pos(self) -> Optional[_builtins.int]:
+        """
+        Position of the rule in the security group.
+        """
+        return pulumi.get(self, "pos")
+
+    @_builtins.property
+    @pulumi.getter
+    def proto(self) -> Optional[_builtins.str]:
+        """
+        Restrict packet protocol. You can use protocol names or simple numbers (0-255), as defined in '/etc/protocols'.
+        """
+        return pulumi.get(self, "proto")
+
+    @_builtins.property
+    @pulumi.getter
+    def sources(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Restrict packet source address. Each entry can be a single IP address, an IP set ('+ipsetname'), an IP alias definition, an address range like '20.34.101.207-201.3.9.99', or a network. Do not mix IPv4 and IPv6 addresses.
+        """
+        return pulumi.get(self, "sources")
+
+    @_builtins.property
+    @pulumi.getter
+    def sports(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Restrict TCP/UDP source port. Each entry is a service name or a port number (0-65535), as defined in '/etc/services', or a port range like '80:85'.
+        """
+        return pulumi.get(self, "sports")
+
+
+@pulumi.output_type
+class GetGroupsGroupResult(dict):
+    def __init__(__self__, *,
+                 comment: _builtins.str,
+                 name: _builtins.str):
+        """
+        :param _builtins.str comment: Security group comment. Empty when not set.
+        :param _builtins.str name: Security group name.
+        """
+        pulumi.set(__self__, "comment", comment)
+        pulumi.set(__self__, "name", name)
+
+    @_builtins.property
+    @pulumi.getter
+    def comment(self) -> _builtins.str:
+        """
+        Security group comment. Empty when not set.
+        """
+        return pulumi.get(self, "comment")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Security group name.
+        """
+        return pulumi.get(self, "name")
 
 

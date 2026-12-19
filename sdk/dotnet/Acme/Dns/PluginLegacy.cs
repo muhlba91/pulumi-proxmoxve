@@ -64,13 +64,13 @@ namespace Pulumi.ProxmoxVE.Acme.Dns
 
         /// <summary>
         /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-        /// DNS plugin data, supplied as a [write-only argument](https://developer.hashicorp.com/terraform/language/resources/ephemeral/write-only) so credentials are never stored in Terraform state. Requires Terraform 1.11+. Mutually exclusive with `Data`. Pair with `DataWoVersion` to push rotated values.
+        /// DNS plugin data, supplied as a [write-only argument](https://developer.hashicorp.com/terraform/language/resources/ephemeral/write-only) so credentials are never stored in Terraform state. Requires Terraform 1.11+. Mutually exclusive with `Data`. A rotation or removal is only detected when `DataWoVersion` is set.
         /// </summary>
         [Output("dataWo")]
         public Output<ImmutableDictionary<string, string>?> DataWo { get; private set; } = null!;
 
         /// <summary>
-        /// Version counter for `DataWo`. Because write-only values are not stored in state, Terraform cannot detect when `DataWo` changes; increment this value to signal a rotation and force the new `DataWo` to be sent.
+        /// Version counter for `DataWo`. Because write-only values are not stored in state, Terraform cannot detect when `DataWo` changes. Increment this value to signal a rotation and force the new `DataWo` to be sent. Removing both arguments signals that the DNS plugin data should be deleted.
         /// </summary>
         [Output("dataWoVersion")]
         public Output<int?> DataWoVersion { get; private set; } = null!;
@@ -178,7 +178,7 @@ namespace Pulumi.ProxmoxVE.Acme.Dns
 
         /// <summary>
         /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-        /// DNS plugin data, supplied as a [write-only argument](https://developer.hashicorp.com/terraform/language/resources/ephemeral/write-only) so credentials are never stored in Terraform state. Requires Terraform 1.11+. Mutually exclusive with `Data`. Pair with `DataWoVersion` to push rotated values.
+        /// DNS plugin data, supplied as a [write-only argument](https://developer.hashicorp.com/terraform/language/resources/ephemeral/write-only) so credentials are never stored in Terraform state. Requires Terraform 1.11+. Mutually exclusive with `Data`. A rotation or removal is only detected when `DataWoVersion` is set.
         /// </summary>
         public InputMap<string> DataWo
         {
@@ -191,7 +191,7 @@ namespace Pulumi.ProxmoxVE.Acme.Dns
         }
 
         /// <summary>
-        /// Version counter for `DataWo`. Because write-only values are not stored in state, Terraform cannot detect when `DataWo` changes; increment this value to signal a rotation and force the new `DataWo` to be sent.
+        /// Version counter for `DataWo`. Because write-only values are not stored in state, Terraform cannot detect when `DataWo` changes. Increment this value to signal a rotation and force the new `DataWo` to be sent. Removing both arguments signals that the DNS plugin data should be deleted.
         /// </summary>
         [Input("dataWoVersion")]
         public Input<int>? DataWoVersion { get; set; }
@@ -255,7 +255,7 @@ namespace Pulumi.ProxmoxVE.Acme.Dns
 
         /// <summary>
         /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-        /// DNS plugin data, supplied as a [write-only argument](https://developer.hashicorp.com/terraform/language/resources/ephemeral/write-only) so credentials are never stored in Terraform state. Requires Terraform 1.11+. Mutually exclusive with `Data`. Pair with `DataWoVersion` to push rotated values.
+        /// DNS plugin data, supplied as a [write-only argument](https://developer.hashicorp.com/terraform/language/resources/ephemeral/write-only) so credentials are never stored in Terraform state. Requires Terraform 1.11+. Mutually exclusive with `Data`. A rotation or removal is only detected when `DataWoVersion` is set.
         /// </summary>
         public InputMap<string> DataWo
         {
@@ -268,7 +268,7 @@ namespace Pulumi.ProxmoxVE.Acme.Dns
         }
 
         /// <summary>
-        /// Version counter for `DataWo`. Because write-only values are not stored in state, Terraform cannot detect when `DataWo` changes; increment this value to signal a rotation and force the new `DataWo` to be sent.
+        /// Version counter for `DataWo`. Because write-only values are not stored in state, Terraform cannot detect when `DataWo` changes. Increment this value to signal a rotation and force the new `DataWo` to be sent. Removing both arguments signals that the DNS plugin data should be deleted.
         /// </summary>
         [Input("dataWoVersion")]
         public Input<int>? DataWoVersion { get; set; }

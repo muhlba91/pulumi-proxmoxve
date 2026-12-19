@@ -7,9 +7,12 @@ import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import io.muehlbachler.pulumi.proxmoxve.cluster.inputs.OptionsNextIdArgs;
 import io.muehlbachler.pulumi.proxmoxve.cluster.inputs.OptionsNotifyArgs;
+import io.muehlbachler.pulumi.proxmoxve.cluster.inputs.OptionsTagStyleArgs;
+import io.muehlbachler.pulumi.proxmoxve.cluster.inputs.OptionsUserTagAccessArgs;
 import java.lang.Boolean;
 import java.lang.Integer;
 import java.lang.String;
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -394,6 +397,51 @@ public final class OptionsState extends com.pulumi.resources.ResourceArgs {
         return Optional.ofNullable(this.notify);
     }
 
+    /**
+     * Tags that only users with the `Sys.Modify` privilege on `/` can set or remove. This also applies to tags listed in `user_tag_access.user_allow_list`.
+     * 
+     */
+    @Import(name="registeredTags")
+    private @Nullable Output<List<String>> registeredTags;
+
+    /**
+     * @return Tags that only users with the `Sys.Modify` privilege on `/` can set or remove. This also applies to tags listed in `user_tag_access.user_allow_list`.
+     * 
+     */
+    public Optional<Output<List<String>>> registeredTags() {
+        return Optional.ofNullable(this.registeredTags);
+    }
+
+    /**
+     * How guest tags are displayed and sorted.
+     * 
+     */
+    @Import(name="tagStyle")
+    private @Nullable Output<OptionsTagStyleArgs> tagStyle;
+
+    /**
+     * @return How guest tags are displayed and sorted.
+     * 
+     */
+    public Optional<Output<OptionsTagStyleArgs>> tagStyle() {
+        return Optional.ofNullable(this.tagStyle);
+    }
+
+    /**
+     * Which tags users without the `Sys.Modify` privilege on `/` can set or remove on the guests they manage.
+     * 
+     */
+    @Import(name="userTagAccess")
+    private @Nullable Output<OptionsUserTagAccessArgs> userTagAccess;
+
+    /**
+     * @return Which tags users without the `Sys.Modify` privilege on `/` can set or remove on the guests they manage.
+     * 
+     */
+    public Optional<Output<OptionsUserTagAccessArgs>> userTagAccess() {
+        return Optional.ofNullable(this.userTagAccess);
+    }
+
     private OptionsState() {}
 
     private OptionsState(OptionsState $) {
@@ -422,6 +470,9 @@ public final class OptionsState extends com.pulumi.resources.ResourceArgs {
         this.migrationType = $.migrationType;
         this.nextId = $.nextId;
         this.notify = $.notify;
+        this.registeredTags = $.registeredTags;
+        this.tagStyle = $.tagStyle;
+        this.userTagAccess = $.userTagAccess;
     }
 
     public static Builder builder() {
@@ -965,6 +1016,79 @@ public final class OptionsState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder notify_(OptionsNotifyArgs notify) {
             return notify_(Output.of(notify));
+        }
+
+        /**
+         * @param registeredTags Tags that only users with the `Sys.Modify` privilege on `/` can set or remove. This also applies to tags listed in `user_tag_access.user_allow_list`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder registeredTags(@Nullable Output<List<String>> registeredTags) {
+            $.registeredTags = registeredTags;
+            return this;
+        }
+
+        /**
+         * @param registeredTags Tags that only users with the `Sys.Modify` privilege on `/` can set or remove. This also applies to tags listed in `user_tag_access.user_allow_list`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder registeredTags(List<String> registeredTags) {
+            return registeredTags(Output.of(registeredTags));
+        }
+
+        /**
+         * @param registeredTags Tags that only users with the `Sys.Modify` privilege on `/` can set or remove. This also applies to tags listed in `user_tag_access.user_allow_list`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder registeredTags(String... registeredTags) {
+            return registeredTags(List.of(registeredTags));
+        }
+
+        /**
+         * @param tagStyle How guest tags are displayed and sorted.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder tagStyle(@Nullable Output<OptionsTagStyleArgs> tagStyle) {
+            $.tagStyle = tagStyle;
+            return this;
+        }
+
+        /**
+         * @param tagStyle How guest tags are displayed and sorted.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder tagStyle(OptionsTagStyleArgs tagStyle) {
+            return tagStyle(Output.of(tagStyle));
+        }
+
+        /**
+         * @param userTagAccess Which tags users without the `Sys.Modify` privilege on `/` can set or remove on the guests they manage.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder userTagAccess(@Nullable Output<OptionsUserTagAccessArgs> userTagAccess) {
+            $.userTagAccess = userTagAccess;
+            return this;
+        }
+
+        /**
+         * @param userTagAccess Which tags users without the `Sys.Modify` privilege on `/` can set or remove on the guests they manage.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder userTagAccess(OptionsUserTagAccessArgs userTagAccess) {
+            return userTagAccess(Output.of(userTagAccess));
         }
 
         public OptionsState build() {

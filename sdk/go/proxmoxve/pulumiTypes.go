@@ -8066,7 +8066,9 @@ type VmLegacyDisk struct {
 	// The in-datastore path to the disk image.
 	// ***Experimental.*** Use to attach another VM's disks,
 	// or (as root only) host's filesystem paths (`datastoreId` empty string).
-	// See "*Example: Attached disks*".
+	// See "*Example: Attached disks*". Changing it on an existing disk
+	// attaches the new volume in place. The previous volume is detached,
+	// not deleted. Set `size` to the size of the new volume.
 	PathInDatastore *string `pulumi:"pathInDatastore"`
 	// The number of I/O queues for this disk, `2` or
 	// greater. Only supported for SCSI disks, and applied by Proxmox only
@@ -8146,7 +8148,9 @@ type VmLegacyDiskArgs struct {
 	// The in-datastore path to the disk image.
 	// ***Experimental.*** Use to attach another VM's disks,
 	// or (as root only) host's filesystem paths (`datastoreId` empty string).
-	// See "*Example: Attached disks*".
+	// See "*Example: Attached disks*". Changing it on an existing disk
+	// attaches the new volume in place. The previous volume is detached,
+	// not deleted. Set `size` to the size of the new volume.
 	PathInDatastore pulumi.StringPtrInput `pulumi:"pathInDatastore"`
 	// The number of I/O queues for this disk, `2` or
 	// greater. Only supported for SCSI disks, and applied by Proxmox only
@@ -8295,7 +8299,9 @@ func (o VmLegacyDiskOutput) Iothread() pulumi.BoolPtrOutput {
 // The in-datastore path to the disk image.
 // ***Experimental.*** Use to attach another VM's disks,
 // or (as root only) host's filesystem paths (`datastoreId` empty string).
-// See "*Example: Attached disks*".
+// See "*Example: Attached disks*". Changing it on an existing disk
+// attaches the new volume in place. The previous volume is detached,
+// not deleted. Set `size` to the size of the new volume.
 func (o VmLegacyDiskOutput) PathInDatastore() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v VmLegacyDisk) *string { return v.PathInDatastore }).(pulumi.StringPtrOutput)
 }
@@ -10488,9 +10494,11 @@ type VmLegacyNetworkDevice struct {
 	Bridge *string `pulumi:"bridge"`
 	// Whether to disconnect the network device from the network (defaults to `false`).
 	Disconnected *bool `pulumi:"disconnected"`
-	// Whether to enable the network device (defaults to `true`). Remove the `networkDevice` block from your configuration instead of setting `enabled = false`.
+	// Whether to enable the network device (defaults to `true`).
+	// Omit `enabled` for active devices. Use `enabled = false` to leave a slot empty without renumbering later network devices.
+	// For example, keep the first block disabled to leave `net0` empty and preserve `net1`.
 	//
-	// Deprecated: The `enabled` attribute is deprecated and will be removed in a future release. Remove the `networkDevice` block from your configuration instead of setting `enabled = false`.
+	// Deprecated: The `enabled` attribute is deprecated and will be removed in a future release. Omit `enabled` for active devices. Use `enabled = false` to leave a slot empty without renumbering later network devices.
 	Enabled *bool `pulumi:"enabled"`
 	// Whether this interface's firewall rules should be used (defaults to `false`).
 	Firewall *bool `pulumi:"firewall"`
@@ -10528,9 +10536,11 @@ type VmLegacyNetworkDeviceArgs struct {
 	Bridge pulumi.StringPtrInput `pulumi:"bridge"`
 	// Whether to disconnect the network device from the network (defaults to `false`).
 	Disconnected pulumi.BoolPtrInput `pulumi:"disconnected"`
-	// Whether to enable the network device (defaults to `true`). Remove the `networkDevice` block from your configuration instead of setting `enabled = false`.
+	// Whether to enable the network device (defaults to `true`).
+	// Omit `enabled` for active devices. Use `enabled = false` to leave a slot empty without renumbering later network devices.
+	// For example, keep the first block disabled to leave `net0` empty and preserve `net1`.
 	//
-	// Deprecated: The `enabled` attribute is deprecated and will be removed in a future release. Remove the `networkDevice` block from your configuration instead of setting `enabled = false`.
+	// Deprecated: The `enabled` attribute is deprecated and will be removed in a future release. Omit `enabled` for active devices. Use `enabled = false` to leave a slot empty without renumbering later network devices.
 	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
 	// Whether this interface's firewall rules should be used (defaults to `false`).
 	Firewall pulumi.BoolPtrInput `pulumi:"firewall"`
@@ -10613,9 +10623,11 @@ func (o VmLegacyNetworkDeviceOutput) Disconnected() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v VmLegacyNetworkDevice) *bool { return v.Disconnected }).(pulumi.BoolPtrOutput)
 }
 
-// Whether to enable the network device (defaults to `true`). Remove the `networkDevice` block from your configuration instead of setting `enabled = false`.
+// Whether to enable the network device (defaults to `true`).
+// Omit `enabled` for active devices. Use `enabled = false` to leave a slot empty without renumbering later network devices.
+// For example, keep the first block disabled to leave `net0` empty and preserve `net1`.
 //
-// Deprecated: The `enabled` attribute is deprecated and will be removed in a future release. Remove the `networkDevice` block from your configuration instead of setting `enabled = false`.
+// Deprecated: The `enabled` attribute is deprecated and will be removed in a future release. Omit `enabled` for active devices. Use `enabled = false` to leave a slot empty without renumbering later network devices.
 func (o VmLegacyNetworkDeviceOutput) Enabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v VmLegacyNetworkDevice) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
 }

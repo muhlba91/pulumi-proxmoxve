@@ -279,6 +279,14 @@ _utilities.register(
  },
  {
   "pkg": "proxmoxve",
+  "mod": "cluster/firewall/security/group",
+  "fqn": "pulumi_proxmoxve.cluster.firewall.security",
+  "classes": {
+   "proxmoxve:cluster/firewall/security/group:Group": "Group"
+  }
+ },
+ {
+  "pkg": "proxmoxve",
   "mod": "cluster/firewall/security/groupLegacy",
   "fqn": "pulumi_proxmoxve.cluster.firewall.security",
   "classes": {
@@ -659,6 +667,30 @@ _utilities.register(
   "fqn": "pulumi_proxmoxve.network.linux",
   "classes": {
    "proxmoxve:network/linux/vlanLegacy:VlanLegacy": "VlanLegacy"
+  }
+ },
+ {
+  "pkg": "proxmoxve",
+  "mod": "network/ovs/bond",
+  "fqn": "pulumi_proxmoxve.network.ovs",
+  "classes": {
+   "proxmoxve:network/ovs/bond:Bond": "Bond"
+  }
+ },
+ {
+  "pkg": "proxmoxve",
+  "mod": "network/ovs/bridge",
+  "fqn": "pulumi_proxmoxve.network.ovs",
+  "classes": {
+   "proxmoxve:network/ovs/bridge:Bridge": "Bridge"
+  }
+ },
+ {
+  "pkg": "proxmoxve",
+  "mod": "network/ovs/intport",
+  "fqn": "pulumi_proxmoxve.network.ovs",
+  "classes": {
+   "proxmoxve:network/ovs/intport:Intport": "Intport"
   }
  },
  {

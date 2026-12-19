@@ -296,9 +296,319 @@ func (o GroupLegacyRuleArrayOutput) Index(i pulumi.IntInput) GroupLegacyRuleOutp
 	}).(GroupLegacyRuleOutput)
 }
 
+type GroupRule struct {
+	// Rule action (`ACCEPT`, `DROP`, `REJECT`).
+	Action string `pulumi:"action"`
+	// Rule comment. Must not start or end with whitespace, or be `-`, because PVE does not store such comments as written.
+	Comment *string `pulumi:"comment"`
+	// Restrict packet destination address. Each entry can be a single IP address, an IP set ('+ipsetname'), an IP alias definition, an address range like '20.34.101.207-201.3.9.99', or a network. Do not mix IPv4 and IPv6 addresses.
+	Dests []string `pulumi:"dests"`
+	// Restrict TCP/UDP destination port. Each entry is a service name or a port number (0-65535), as defined in '/etc/services', or a port range like '80:85'.
+	Dports []string `pulumi:"dports"`
+	// Enable this rule. Defaults to `true`.
+	Enabled *bool `pulumi:"enabled"`
+	// Log level for this rule (`emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog`).
+	Log *string `pulumi:"log"`
+	// Use predefined standard macro.
+	Macro *string `pulumi:"macro"`
+	// Position of the rule in the security group.
+	Pos *int `pulumi:"pos"`
+	// Restrict packet protocol. You can use protocol names or simple numbers (0-255), as defined in '/etc/protocols'.
+	Proto *string `pulumi:"proto"`
+	// Restrict packet source address. Each entry can be a single IP address, an IP set ('+ipsetname'), an IP alias definition, an address range like '20.34.101.207-201.3.9.99', or a network. Do not mix IPv4 and IPv6 addresses.
+	Sources []string `pulumi:"sources"`
+	// Restrict TCP/UDP source port. Each entry is a service name or a port number (0-65535), as defined in '/etc/services', or a port range like '80:85'.
+	Sports []string `pulumi:"sports"`
+	// Rule type (`in`, `out`, `forward`).
+	Type string `pulumi:"type"`
+}
+
+// GroupRuleInput is an input type that accepts GroupRuleArgs and GroupRuleOutput values.
+// You can construct a concrete instance of `GroupRuleInput` via:
+//
+//	GroupRuleArgs{...}
+type GroupRuleInput interface {
+	pulumi.Input
+
+	ToGroupRuleOutput() GroupRuleOutput
+	ToGroupRuleOutputWithContext(context.Context) GroupRuleOutput
+}
+
+type GroupRuleArgs struct {
+	// Rule action (`ACCEPT`, `DROP`, `REJECT`).
+	Action pulumi.StringInput `pulumi:"action"`
+	// Rule comment. Must not start or end with whitespace, or be `-`, because PVE does not store such comments as written.
+	Comment pulumi.StringPtrInput `pulumi:"comment"`
+	// Restrict packet destination address. Each entry can be a single IP address, an IP set ('+ipsetname'), an IP alias definition, an address range like '20.34.101.207-201.3.9.99', or a network. Do not mix IPv4 and IPv6 addresses.
+	Dests pulumi.StringArrayInput `pulumi:"dests"`
+	// Restrict TCP/UDP destination port. Each entry is a service name or a port number (0-65535), as defined in '/etc/services', or a port range like '80:85'.
+	Dports pulumi.StringArrayInput `pulumi:"dports"`
+	// Enable this rule. Defaults to `true`.
+	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
+	// Log level for this rule (`emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog`).
+	Log pulumi.StringPtrInput `pulumi:"log"`
+	// Use predefined standard macro.
+	Macro pulumi.StringPtrInput `pulumi:"macro"`
+	// Position of the rule in the security group.
+	Pos pulumi.IntPtrInput `pulumi:"pos"`
+	// Restrict packet protocol. You can use protocol names or simple numbers (0-255), as defined in '/etc/protocols'.
+	Proto pulumi.StringPtrInput `pulumi:"proto"`
+	// Restrict packet source address. Each entry can be a single IP address, an IP set ('+ipsetname'), an IP alias definition, an address range like '20.34.101.207-201.3.9.99', or a network. Do not mix IPv4 and IPv6 addresses.
+	Sources pulumi.StringArrayInput `pulumi:"sources"`
+	// Restrict TCP/UDP source port. Each entry is a service name or a port number (0-65535), as defined in '/etc/services', or a port range like '80:85'.
+	Sports pulumi.StringArrayInput `pulumi:"sports"`
+	// Rule type (`in`, `out`, `forward`).
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (GroupRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GroupRule)(nil)).Elem()
+}
+
+func (i GroupRuleArgs) ToGroupRuleOutput() GroupRuleOutput {
+	return i.ToGroupRuleOutputWithContext(context.Background())
+}
+
+func (i GroupRuleArgs) ToGroupRuleOutputWithContext(ctx context.Context) GroupRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GroupRuleOutput)
+}
+
+// GroupRuleArrayInput is an input type that accepts GroupRuleArray and GroupRuleArrayOutput values.
+// You can construct a concrete instance of `GroupRuleArrayInput` via:
+//
+//	GroupRuleArray{ GroupRuleArgs{...} }
+type GroupRuleArrayInput interface {
+	pulumi.Input
+
+	ToGroupRuleArrayOutput() GroupRuleArrayOutput
+	ToGroupRuleArrayOutputWithContext(context.Context) GroupRuleArrayOutput
+}
+
+type GroupRuleArray []GroupRuleInput
+
+func (GroupRuleArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GroupRule)(nil)).Elem()
+}
+
+func (i GroupRuleArray) ToGroupRuleArrayOutput() GroupRuleArrayOutput {
+	return i.ToGroupRuleArrayOutputWithContext(context.Background())
+}
+
+func (i GroupRuleArray) ToGroupRuleArrayOutputWithContext(ctx context.Context) GroupRuleArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GroupRuleArrayOutput)
+}
+
+type GroupRuleOutput struct{ *pulumi.OutputState }
+
+func (GroupRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GroupRule)(nil)).Elem()
+}
+
+func (o GroupRuleOutput) ToGroupRuleOutput() GroupRuleOutput {
+	return o
+}
+
+func (o GroupRuleOutput) ToGroupRuleOutputWithContext(ctx context.Context) GroupRuleOutput {
+	return o
+}
+
+// Rule action (`ACCEPT`, `DROP`, `REJECT`).
+func (o GroupRuleOutput) Action() pulumi.StringOutput {
+	return o.ApplyT(func(v GroupRule) string { return v.Action }).(pulumi.StringOutput)
+}
+
+// Rule comment. Must not start or end with whitespace, or be `-`, because PVE does not store such comments as written.
+func (o GroupRuleOutput) Comment() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GroupRule) *string { return v.Comment }).(pulumi.StringPtrOutput)
+}
+
+// Restrict packet destination address. Each entry can be a single IP address, an IP set ('+ipsetname'), an IP alias definition, an address range like '20.34.101.207-201.3.9.99', or a network. Do not mix IPv4 and IPv6 addresses.
+func (o GroupRuleOutput) Dests() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GroupRule) []string { return v.Dests }).(pulumi.StringArrayOutput)
+}
+
+// Restrict TCP/UDP destination port. Each entry is a service name or a port number (0-65535), as defined in '/etc/services', or a port range like '80:85'.
+func (o GroupRuleOutput) Dports() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GroupRule) []string { return v.Dports }).(pulumi.StringArrayOutput)
+}
+
+// Enable this rule. Defaults to `true`.
+func (o GroupRuleOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GroupRule) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+}
+
+// Log level for this rule (`emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`, `nolog`).
+func (o GroupRuleOutput) Log() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GroupRule) *string { return v.Log }).(pulumi.StringPtrOutput)
+}
+
+// Use predefined standard macro.
+func (o GroupRuleOutput) Macro() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GroupRule) *string { return v.Macro }).(pulumi.StringPtrOutput)
+}
+
+// Position of the rule in the security group.
+func (o GroupRuleOutput) Pos() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v GroupRule) *int { return v.Pos }).(pulumi.IntPtrOutput)
+}
+
+// Restrict packet protocol. You can use protocol names or simple numbers (0-255), as defined in '/etc/protocols'.
+func (o GroupRuleOutput) Proto() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GroupRule) *string { return v.Proto }).(pulumi.StringPtrOutput)
+}
+
+// Restrict packet source address. Each entry can be a single IP address, an IP set ('+ipsetname'), an IP alias definition, an address range like '20.34.101.207-201.3.9.99', or a network. Do not mix IPv4 and IPv6 addresses.
+func (o GroupRuleOutput) Sources() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GroupRule) []string { return v.Sources }).(pulumi.StringArrayOutput)
+}
+
+// Restrict TCP/UDP source port. Each entry is a service name or a port number (0-65535), as defined in '/etc/services', or a port range like '80:85'.
+func (o GroupRuleOutput) Sports() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GroupRule) []string { return v.Sports }).(pulumi.StringArrayOutput)
+}
+
+// Rule type (`in`, `out`, `forward`).
+func (o GroupRuleOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GroupRule) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type GroupRuleArrayOutput struct{ *pulumi.OutputState }
+
+func (GroupRuleArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GroupRule)(nil)).Elem()
+}
+
+func (o GroupRuleArrayOutput) ToGroupRuleArrayOutput() GroupRuleArrayOutput {
+	return o
+}
+
+func (o GroupRuleArrayOutput) ToGroupRuleArrayOutputWithContext(ctx context.Context) GroupRuleArrayOutput {
+	return o
+}
+
+func (o GroupRuleArrayOutput) Index(i pulumi.IntInput) GroupRuleOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GroupRule {
+		return vs[0].([]GroupRule)[vs[1].(int)]
+	}).(GroupRuleOutput)
+}
+
+type GetGroupsGroup struct {
+	// Security group comment. Empty when not set.
+	Comment string `pulumi:"comment"`
+	// Security group name.
+	Name string `pulumi:"name"`
+}
+
+// GetGroupsGroupInput is an input type that accepts GetGroupsGroupArgs and GetGroupsGroupOutput values.
+// You can construct a concrete instance of `GetGroupsGroupInput` via:
+//
+//	GetGroupsGroupArgs{...}
+type GetGroupsGroupInput interface {
+	pulumi.Input
+
+	ToGetGroupsGroupOutput() GetGroupsGroupOutput
+	ToGetGroupsGroupOutputWithContext(context.Context) GetGroupsGroupOutput
+}
+
+type GetGroupsGroupArgs struct {
+	// Security group comment. Empty when not set.
+	Comment pulumi.StringInput `pulumi:"comment"`
+	// Security group name.
+	Name pulumi.StringInput `pulumi:"name"`
+}
+
+func (GetGroupsGroupArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetGroupsGroup)(nil)).Elem()
+}
+
+func (i GetGroupsGroupArgs) ToGetGroupsGroupOutput() GetGroupsGroupOutput {
+	return i.ToGetGroupsGroupOutputWithContext(context.Background())
+}
+
+func (i GetGroupsGroupArgs) ToGetGroupsGroupOutputWithContext(ctx context.Context) GetGroupsGroupOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetGroupsGroupOutput)
+}
+
+// GetGroupsGroupArrayInput is an input type that accepts GetGroupsGroupArray and GetGroupsGroupArrayOutput values.
+// You can construct a concrete instance of `GetGroupsGroupArrayInput` via:
+//
+//	GetGroupsGroupArray{ GetGroupsGroupArgs{...} }
+type GetGroupsGroupArrayInput interface {
+	pulumi.Input
+
+	ToGetGroupsGroupArrayOutput() GetGroupsGroupArrayOutput
+	ToGetGroupsGroupArrayOutputWithContext(context.Context) GetGroupsGroupArrayOutput
+}
+
+type GetGroupsGroupArray []GetGroupsGroupInput
+
+func (GetGroupsGroupArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetGroupsGroup)(nil)).Elem()
+}
+
+func (i GetGroupsGroupArray) ToGetGroupsGroupArrayOutput() GetGroupsGroupArrayOutput {
+	return i.ToGetGroupsGroupArrayOutputWithContext(context.Background())
+}
+
+func (i GetGroupsGroupArray) ToGetGroupsGroupArrayOutputWithContext(ctx context.Context) GetGroupsGroupArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetGroupsGroupArrayOutput)
+}
+
+type GetGroupsGroupOutput struct{ *pulumi.OutputState }
+
+func (GetGroupsGroupOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetGroupsGroup)(nil)).Elem()
+}
+
+func (o GetGroupsGroupOutput) ToGetGroupsGroupOutput() GetGroupsGroupOutput {
+	return o
+}
+
+func (o GetGroupsGroupOutput) ToGetGroupsGroupOutputWithContext(ctx context.Context) GetGroupsGroupOutput {
+	return o
+}
+
+// Security group comment. Empty when not set.
+func (o GetGroupsGroupOutput) Comment() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGroupsGroup) string { return v.Comment }).(pulumi.StringOutput)
+}
+
+// Security group name.
+func (o GetGroupsGroupOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGroupsGroup) string { return v.Name }).(pulumi.StringOutput)
+}
+
+type GetGroupsGroupArrayOutput struct{ *pulumi.OutputState }
+
+func (GetGroupsGroupArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetGroupsGroup)(nil)).Elem()
+}
+
+func (o GetGroupsGroupArrayOutput) ToGetGroupsGroupArrayOutput() GetGroupsGroupArrayOutput {
+	return o
+}
+
+func (o GetGroupsGroupArrayOutput) ToGetGroupsGroupArrayOutputWithContext(ctx context.Context) GetGroupsGroupArrayOutput {
+	return o
+}
+
+func (o GetGroupsGroupArrayOutput) Index(i pulumi.IntInput) GetGroupsGroupOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetGroupsGroup {
+		return vs[0].([]GetGroupsGroup)[vs[1].(int)]
+	}).(GetGroupsGroupOutput)
+}
+
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GroupLegacyRuleInput)(nil)).Elem(), GroupLegacyRuleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GroupLegacyRuleArrayInput)(nil)).Elem(), GroupLegacyRuleArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GroupRuleInput)(nil)).Elem(), GroupRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GroupRuleArrayInput)(nil)).Elem(), GroupRuleArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetGroupsGroupInput)(nil)).Elem(), GetGroupsGroupArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetGroupsGroupArrayInput)(nil)).Elem(), GetGroupsGroupArray{})
 	pulumi.RegisterOutputType(GroupLegacyRuleOutput{})
 	pulumi.RegisterOutputType(GroupLegacyRuleArrayOutput{})
+	pulumi.RegisterOutputType(GroupRuleOutput{})
+	pulumi.RegisterOutputType(GroupRuleArrayOutput{})
+	pulumi.RegisterOutputType(GetGroupsGroupOutput{})
+	pulumi.RegisterOutputType(GetGroupsGroupArrayOutput{})
 }
