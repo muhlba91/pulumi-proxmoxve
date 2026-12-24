@@ -7,7 +7,7 @@ replace github.com/hashicorp/terraform-plugin-sdk/v2 => github.com/pulumi/terraf
 require (
 	github.com/bpg/terraform-provider-proxmox v0.127.0
 	github.com/ettle/strcase v0.2.0
-	github.com/pulumi/pulumi-terraform-bridge/v3 v3.145.0
+	github.com/pulumi/pulumi-terraform-bridge/v3 v3.146.0
 	github.com/pulumi/pulumi/sdk/v3 v3.283.0
 )
 
@@ -181,7 +181,7 @@ require (
 	github.com/pulumi/pulumi-hcl v0.20.6 // indirect
 	github.com/pulumi/pulumi-java v1.40.6 // indirect
 	github.com/pulumi/pulumi-yaml v1.40.0 // indirect
-	github.com/pulumi/pulumi/pkg/v3 v3.280.0 // indirect
+	github.com/pulumi/pulumi/pkg/v3 v3.283.0 // indirect
 	github.com/pulumi/terraform-diff-reader v0.0.2 // indirect
 	github.com/rivo/uniseg v0.4.7 // indirect
 	github.com/rogpeppe/go-internal v1.16.0 // indirect
