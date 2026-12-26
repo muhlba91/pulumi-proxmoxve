@@ -1,6 +1,24 @@
 # Changelog
 
 
+## [8.9.1](https://github.com/muhlba91/pulumi-proxmoxve/compare/v8.9.0...v8.9.1) (2026-12-26)
+
+
+### Miscellaneous Chores
+
+* **deps:** update dependency fnox to v1.55.0 ([ca74316](https://github.com/muhlba91/pulumi-proxmoxve/commit/ca7431647bf64a91562afaa6c2c0b5df8d4c3234))
+* **deps:** update dependency goreleaser to v2.20.7 ([f885d81](https://github.com/muhlba91/pulumi-proxmoxve/commit/f885d81da4ea3a8eed2c0476600db105b99be75e))
+* **deps:** update dependency pulumi to v3.282.0 ([d3a1766](https://github.com/muhlba91/pulumi-proxmoxve/commit/d3a17665a5191e19ac205b2ec37fdc90cafd350d))
+* **deps:** update dependency pulumi to v3.283.0 ([c3bbc18](https://github.com/muhlba91/pulumi-proxmoxve/commit/c3bbc18a475bae64a97062c4290bc5fe1e03e9b5))
+* **deps:** update dependency rumdl to v0.4.3 ([eec2fd6](https://github.com/muhlba91/pulumi-proxmoxve/commit/eec2fd6b479eb3f5ddd80d1dcd9574c91a96f0d9))
+* **deps:** update dependency rumdl to v0.4.4 ([ac2b136](https://github.com/muhlba91/pulumi-proxmoxve/commit/ac2b1364fc8b63f30bce7ec3992f676ea847da80))
+* **deps:** update dependency vault to v2.2.3 ([04139f6](https://github.com/muhlba91/pulumi-proxmoxve/commit/04139f62057ab478d1cf28acae2ed68968c32a5d))
+* **deps:** update golangci/golangci-lint-action action to v10 ([087ad53](https://github.com/muhlba91/pulumi-proxmoxve/commit/087ad538ff4601d59fb30f42a1a6baf340373030))
+* **deps:** update jdx/mise-action action to v5.7.0 ([76d20b9](https://github.com/muhlba91/pulumi-proxmoxve/commit/76d20b9e4f9415ba0d06a68d139b679522d2acec))
+* **deps:** update module github.com/pulumi/pulumi-terraform-bridge/v3 to v3.146.0 ([f5ec2af](https://github.com/muhlba91/pulumi-proxmoxve/commit/f5ec2af7edbf28d92d72c77c001744a0e9146ad8))
+* **deps:** update module github.com/pulumi/pulumi/sdk/v3 to v3.282.0 ([1f3f25d](https://github.com/muhlba91/pulumi-proxmoxve/commit/1f3f25d0eaf4a0a46feba8e3b8df2f8d2e180eac))
+* **deps:** update module github.com/pulumi/pulumi/sdk/v3 to v3.283.0 ([c27babc](https://github.com/muhlba91/pulumi-proxmoxve/commit/c27babc5b3d6f83aa37ff21cdb5d3c29f05b3bfd))
+
 ## [8.9.0](https://github.com/muhlba91/pulumi-proxmoxve/compare/v8.8.1...v8.9.0) (2026-12-19)
 
 
