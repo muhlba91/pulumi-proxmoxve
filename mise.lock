@@ -177,26 +177,26 @@ backend = "npm:@yarnpkg/cli-dist"
 specifiers = ["4.19.0"]
 
 [[tools.pulumi]]
-version = "3.283.0"
+version = "3.284.0"
 backend = "aqua:pulumi/pulumi"
-specifiers = ["3.283.0"]
+specifiers = ["3.284.0"]
 
 [tools.pulumi."platforms.linux-arm64"]
-checksum = "sha256:d1dd36430d08b408d4564651e412d0ba81b57c1ebc9db2dbffb89d6fab6e609c"
-url = "https://github.com/pulumi/pulumi/releases/download/v3.283.0/pulumi-v3.283.0-linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/pulumi/pulumi/releases/assets/923134613"
+checksum = "sha256:c6fb7d0578c8ec1b8064114b61d11208bc4cf99decbee20e174361709bbca6eb"
+url = "https://github.com/pulumi/pulumi/releases/download/v3.284.0/pulumi-v3.284.0-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/pulumi/pulumi/releases/assets/967239140"
 provenance = "cosign"
 
 [tools.pulumi."platforms.linux-x64"]
-checksum = "sha256:4b7eb35ecf9491ef3bb8f61a2c84f28ebdef07b8a04c53140f4550e364039125"
-url = "https://github.com/pulumi/pulumi/releases/download/v3.283.0/pulumi-v3.283.0-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/pulumi/pulumi/releases/assets/923135005"
+checksum = "sha256:99a2fbfe3ba54abc18f9be7683344a584ac0d16e1ae388ed4cc285847461e85b"
+url = "https://github.com/pulumi/pulumi/releases/download/v3.284.0/pulumi-v3.284.0-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/pulumi/pulumi/releases/assets/967239754"
 provenance = "cosign"
 
 [tools.pulumi."platforms.macos-arm64"]
-checksum = "sha256:fe65cbb4641b1562882e3878cc807d38eb8f66d3389d8045ff57e2b07475c354"
-url = "https://github.com/pulumi/pulumi/releases/download/v3.283.0/pulumi-v3.283.0-darwin-arm64.tar.gz"
-url_api = "https://api.github.com/repos/pulumi/pulumi/releases/assets/923132017"
+checksum = "sha256:5d2e9b8574d2cef9578496067db6ebc23b9b8010b38dc986c621a7da1ef2c2f3"
+url = "https://github.com/pulumi/pulumi/releases/download/v3.284.0/pulumi-v3.284.0-darwin-arm64.tar.gz"
+url_api = "https://api.github.com/repos/pulumi/pulumi/releases/assets/967238361"
 provenance = "cosign"
 
 [[tools.python]]
