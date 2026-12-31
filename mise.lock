@@ -31,25 +31,25 @@ backend = "core:dotnet"
 specifiers = ["8.0.426"]
 
 [[tools.fnox]]
-version = "1.58.0"
+version = "1.59.0"
 backend = "packslip:github.com/jdx/fnox"
-specifiers = ["v1.58.0"]
+specifiers = ["v1.59.0"]
 
 [tools.fnox."platforms.linux-arm64"]
-checksum = "sha256:85242931788373dbeda43bb4f4a318fd8ac74a7a9e6b0c938bdc07189d73819c"
-url = "https://github.com/jdx/fnox/releases/download/v1.58.0/fnox-aarch64-unknown-linux-gnu.tar.gz"
+checksum = "sha256:5aefaca7f8e1f54e2c29b2029749ae903e683f807374d161d826158751765952"
+url = "https://github.com/jdx/fnox/releases/download/v1.59.0/fnox-aarch64-unknown-linux-gnu.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/fnox/.github/workflows/release.yml"
 repository_ids = { repository = "1078762196" }
 
 [tools.fnox."platforms.linux-x64"]
-checksum = "sha256:83951ff1a7fa56ca659c9af547a21de329f5d3c2ad414d94ca199a438f554db2"
-url = "https://github.com/jdx/fnox/releases/download/v1.58.0/fnox-x86_64-unknown-linux-gnu.tar.gz"
+checksum = "sha256:bed79fd1566a919a9ffb1177589a519447dc86d94b2a9eaca8c1df52598e5a15"
+url = "https://github.com/jdx/fnox/releases/download/v1.59.0/fnox-x86_64-unknown-linux-gnu.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/fnox/.github/workflows/release.yml"
 repository_ids = { repository = "1078762196" }
 
 [tools.fnox."platforms.macos-arm64"]
-checksum = "sha256:4e9c1293d6c5901072839a1475932551d77c9c684602a5c963d3f781a513dfbd"
-url = "https://github.com/jdx/fnox/releases/download/v1.58.0/fnox-aarch64-apple-darwin.tar.gz"
+checksum = "sha256:114e02c175505c35fa7930aa6a977d9e9cbf8719f2937f4ab74061012bddb0ff"
+url = "https://github.com/jdx/fnox/releases/download/v1.59.0/fnox-aarch64-apple-darwin.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/fnox/.github/workflows/release.yml"
 repository_ids = { repository = "1078762196" }
 
