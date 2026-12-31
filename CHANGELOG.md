@@ -1,6 +1,38 @@
 # Changelog
 
 
+## [8.9.1](https://github.com/muhlba91/pulumi-proxmoxve/compare/v8.9.0...v8.9.1) (2026-12-31)
+
+
+### Miscellaneous Chores
+
+* **deps:** update dependency fnox to v1.55.0 ([ca74316](https://github.com/muhlba91/pulumi-proxmoxve/commit/ca7431647bf64a91562afaa6c2c0b5df8d4c3234))
+* **deps:** update dependency fnox to v1.57.0 ([bc4da88](https://github.com/muhlba91/pulumi-proxmoxve/commit/bc4da88033ab95ba0c9296998185879a46085c16))
+* **deps:** update dependency fnox to v1.58.0 ([ec2fee2](https://github.com/muhlba91/pulumi-proxmoxve/commit/ec2fee20ee285328ed536241b2c96f089b2835cf))
+* **deps:** update dependency fnox to v1.59.0 ([f330687](https://github.com/muhlba91/pulumi-proxmoxve/commit/f3306871819f4bb18a546be0364bd49fb072c184))
+* **deps:** update dependency goreleaser to v2.20.7 ([f885d81](https://github.com/muhlba91/pulumi-proxmoxve/commit/f885d81da4ea3a8eed2c0476600db105b99be75e))
+* **deps:** update dependency pulumi to v3.282.0 ([d3a1766](https://github.com/muhlba91/pulumi-proxmoxve/commit/d3a17665a5191e19ac205b2ec37fdc90cafd350d))
+* **deps:** update dependency pulumi to v3.283.0 ([c3bbc18](https://github.com/muhlba91/pulumi-proxmoxve/commit/c3bbc18a475bae64a97062c4290bc5fe1e03e9b5))
+* **deps:** update dependency pulumi to v3.284.0 ([5e3c1dc](https://github.com/muhlba91/pulumi-proxmoxve/commit/5e3c1dc4e5e8c7315aa1d6e641794fe92eb3dd14))
+* **deps:** update dependency rumdl to v0.4.3 ([eec2fd6](https://github.com/muhlba91/pulumi-proxmoxve/commit/eec2fd6b479eb3f5ddd80d1dcd9574c91a96f0d9))
+* **deps:** update dependency rumdl to v0.4.4 ([ac2b136](https://github.com/muhlba91/pulumi-proxmoxve/commit/ac2b1364fc8b63f30bce7ec3992f676ea847da80))
+* **deps:** update dependency rumdl to v0.4.5 ([d53db87](https://github.com/muhlba91/pulumi-proxmoxve/commit/d53db87289e7884c94ed614a2a875e8b91a9beea))
+* **deps:** update dependency rumdl to v0.5.0 ([0d7b733](https://github.com/muhlba91/pulumi-proxmoxve/commit/0d7b7336c243e688e0b9a4860715c5d8664e975c))
+* **deps:** update dependency vault to v2.2.3 ([04139f6](https://github.com/muhlba91/pulumi-proxmoxve/commit/04139f62057ab478d1cf28acae2ed68968c32a5d))
+* **deps:** update golangci/golangci-lint-action action to v10 ([087ad53](https://github.com/muhlba91/pulumi-proxmoxve/commit/087ad538ff4601d59fb30f42a1a6baf340373030))
+* **deps:** update jdx/mise-action action to v5.7.0 ([76d20b9](https://github.com/muhlba91/pulumi-proxmoxve/commit/76d20b9e4f9415ba0d06a68d139b679522d2acec))
+* **deps:** update jdx/mise-action action to v5.7.1 ([28c8687](https://github.com/muhlba91/pulumi-proxmoxve/commit/28c868792645db240c31b4d3a842e74c10df7a38))
+* **deps:** update jdx/mise-action action to v5.8.0 ([f5ab65e](https://github.com/muhlba91/pulumi-proxmoxve/commit/f5ab65e859ff875c835a58448023345c3f5d9ebd))
+* **deps:** update jdx/mise-action action to v5.9.0 ([41a0ef0](https://github.com/muhlba91/pulumi-proxmoxve/commit/41a0ef0a482400f4c3032c263c8487fd78f717c4))
+* **deps:** update module github.com/pulumi/pulumi-terraform-bridge/v3 to v3.146.0 ([f5ec2af](https://github.com/muhlba91/pulumi-proxmoxve/commit/f5ec2af7edbf28d92d72c77c001744a0e9146ad8))
+* **deps:** update module github.com/pulumi/pulumi/sdk/v3 to v3.282.0 ([1f3f25d](https://github.com/muhlba91/pulumi-proxmoxve/commit/1f3f25d0eaf4a0a46feba8e3b8df2f8d2e180eac))
+* **deps:** update module github.com/pulumi/pulumi/sdk/v3 to v3.283.0 ([c27babc](https://github.com/muhlba91/pulumi-proxmoxve/commit/c27babc5b3d6f83aa37ff21cdb5d3c29f05b3bfd))
+* **deps:** update module github.com/pulumi/pulumi/sdk/v3 to v3.284.0 ([e171b45](https://github.com/muhlba91/pulumi-proxmoxve/commit/e171b4503554ad09f615d04bf4ca661ff8970d1d))
+* **deps:** update module go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc to v1.48.0 [security] ([de0ee30](https://github.com/muhlba91/pulumi-proxmoxve/commit/de0ee305f4f282af9bc0afdf10904c006536fe03))
+* **deps:** update module go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp to v1.48.0 [security] ([59f2475](https://github.com/muhlba91/pulumi-proxmoxve/commit/59f247529155635d0ff23607448b39b093464678))
+* **deps:** update module go.opentelemetry.io/otel/exporters/otlp/otlptrace to v1.48.0 [security] ([145ecb7](https://github.com/muhlba91/pulumi-proxmoxve/commit/145ecb77780f886aa0d6909eea3a917a40f5ac07))
+* **deps:** update module go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc to v1.48.0 [security] ([a169843](https://github.com/muhlba91/pulumi-proxmoxve/commit/a1698435e534f7e75aff8204d5b401b124eec1a4))
+
 ## [8.9.0](https://github.com/muhlba91/pulumi-proxmoxve/compare/v8.8.1...v8.9.0) (2026-12-19)
 
 
